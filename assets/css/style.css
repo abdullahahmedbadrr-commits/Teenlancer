@@ -1445,3 +1445,20 @@ img[src*="logo-dark"],img[src*="logo-light"],img[src*="logo-mark"]{max-width:non
   .navbar .nav-toggle{width:40px;height:40px}
 }
 .hero .float-user{margin-top:96px}
+
+/* Bento mobile v6 */
+@media (max-width:960px){
+  .bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto;grid-auto-flow:row dense}
+  .bento .tile-visual{grid-column:1/-1;grid-row:auto;order:-1;min-height:0}
+  .bento .tile:not(.tile-visual){min-height:170px;gap:18px}
+}
+@media (max-width:560px){
+  .bento{gap:12px}
+  .bento .tile{padding:20px}
+  .bento .tile:not(.tile-visual){min-height:150px}
+  .bento .tile .num{font-size:44px}
+  .bento .tile .lbl{font-size:13.5px;line-height:1.5}
+  .bento .tile .tile-ic{font-size:26px}
+  .bento .code-card{font-size:12px;overflow-x:auto;white-space:nowrap}
+}
+@media (max-width:960px){.bento .tile-visual{gap:18px}}
