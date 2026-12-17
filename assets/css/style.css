@@ -1397,3 +1397,9 @@ html[data-theme=dark] .b-brand{color:#B9A5FF}
 @media (max-width:960px){.hp-body{grid-template-columns:minmax(0,1fr)}.hp-side{display:none}.hp-f1,.hp-f2{display:none}.hp-cols{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:640px){.hp-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.hp-stat:nth-child(3){display:none}.hero-preview{margin-top:36px}}
 @media (prefers-reduced-motion:reduce){.hp-frame{transform:none}}
+
+/* Logo: never squeeze, always keep proportions */
+.brand,.auth-logo,.sidebar .brand{flex-shrink:0;display:inline-flex;align-items:center}
+img[src*="logo-dark"],img[src*="logo-light"],img[src*="logo-mark"]{max-width:none;object-fit:contain;flex-shrink:0}
+.navbar .brand img{height:26px;width:auto}
+@media (max-width:420px){.navbar .brand img{height:22px}.navbar{padding-inline-start:16px}.nav-actions .btn-ghost{display:none}}
