@@ -5,6 +5,9 @@
 <title>العقد — متجر إلكتروني لمخبز — Teenlancers</title>
 <link rel="icon" href="assets/img/logo-mark.png">
 <link rel="stylesheet" href="assets/css/style.css">
+<meta name="theme-color" content="#F6F3EC">
+<script>(function(){try{var d=document.documentElement,t=localStorage.getItem('tl_theme'),l=localStorage.getItem('tl_lang');if(!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';d.dataset.theme=t||'light';if(l==='en'){d.lang='en';d.dir='ltr';d.classList.add('i18n-pending');setTimeout(function(){d.classList.remove('i18n-pending')},1500)}}catch(e){}})()</script>
+
 </head>
 <body data-role="teen" data-page="contract.html">
 <div class="app"><div class="main"><div class="content">
@@ -14,7 +17,7 @@
       <h1>متجر إلكتروني لمخبز «فينو»</h1>
       <p>بين <b style="color:var(--ink)">يوسف.dev</b> و <b style="color:var(--ink)">Nile Digital</b> · بدأ 2 ديسمبر 2026</p>
     </div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap"><a href="messages.html" class="btn btn-light"><i class="ph ph-chat-circle-dots"></i>المحادثة</a><button class="btn btn-danger" data-open="dispute-modal"><i class="ph ph-scales"></i>فتح نزاع</button></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><a href="messages.html" class="btn btn-light"><i class="ph ph-chat-circle-dots"></i>المحادثة</a><button class="btn btn-light" data-open="dispute-modal"><i class="ph ph-headset"></i>تواصل مع الدعم</button></div>
   </div>
 
   <div class="grid g-side" style="align-items:start">
@@ -58,14 +61,14 @@
         <div class="list">
           <div class="list-item"><div class="li-ic" style="background:var(--green-soft);color:#14945A"><i class="ph ph-coins"></i></div><div class="grow"><h5>تحرير 1,080 ج لولي الأمر (بعد عمولة 120 ج)</h5><small>9 ديسمبر · 3:20 م</small></div></div>
           <div class="list-item"><div class="li-ic" style="background:var(--blue-soft);color:var(--blue)"><i class="ph ph-check-square"></i></div><div class="grow"><h5>Nile Digital قبلت مرحلة «تصميم الواجهات»</h5><small>9 ديسمبر · 3:18 م</small></div></div>
-          <div class="list-item"><div class="li-ic" style="background:var(--amber-soft);color:#A87300"><i class="ph ph-lock-key"></i></div><div class="grow"><h5>حجز 4,000 ج في Escrow</h5><small>2 ديسمبر · 11:05 ص</small></div></div>
+          <div class="list-item"><div class="li-ic" style="background:var(--amber-soft);color:#A87300"><i class="ph ph-lock-key"></i></div><div class="grow"><h5>حجز 4,000 ج لحين التسليم</h5><small>2 ديسمبر · 11:05 ص</small></div></div>
         </div>
       </div>
     </div>
 
     <aside>
       <div class="escrow" style="margin-bottom:16px">
-        <div style="display:flex;align-items:center;gap:8px;color:#C3C7D1;font-size:14px;margin-bottom:6px"><i class="ph ph-lock-key" style="color:var(--amber);font-size:20px"></i>المحجوز في Escrow</div>
+        <div style="display:flex;align-items:center;gap:8px;color:#C3C7D1;font-size:14px;margin-bottom:6px"><i class="ph ph-lock-key" style="color:var(--amber);font-size:20px"></i>المحجوز لحين التسليم</div>
         <div class="amt">2,800 ج</div>
         <div style="margin-top:16px">
           <div class="escrow-row"><span>قيمة العقد</span><b>4,000 ج</b></div>
@@ -95,12 +98,12 @@
 </div></div></div>
 
 <div class="modal" id="dispute-modal"><div class="modal-card">
-  <div class="mh"><h3>فتح نزاع على مرحلة</h3><button class="icon-btn" data-close><i class="ph ph-x"></i></button></div>
-  <div class="notice n-amber" style="margin-bottom:16px"><i class="ph ph-info"></i><div>فريق الدعم هيراجع المحادثات والتسليمات ويقرر: تحرير المبلغ، إرجاعه، أو تقسيمه. القرار نهائي ومسجّل.</div></div>
+  <div class="mh"><h3>تواصل مع الدعم</h3><button class="icon-btn" data-close><i class="ph ph-x"></i></button></div>
+  <div class="notice n-amber" style="margin-bottom:16px"><i class="ph ph-info"></i><div>فريق الدعم هيراجع طلبك ويرد عليك خلال ساعات، وتقدر تتابع الرد من الإشعارات.</div></div>
   <div class="field"><label>المرحلة</label><select class="select" data-icon="ph-flag-checkered"><option data-icon="ph-code">2. برمجة المتجر ولوحة التحكم</option></select></div>
-  <div class="field"><label>سبب النزاع</label><select class="select" data-icon="ph-warning-circle"><option data-icon="ph-file-x">التسليم غير مطابق للمتفق عليه</option><option data-icon="ph-clock-countdown">تأخير في التسليم</option><option data-icon="ph-chat-slash">الطرف الآخر لا يستجيب</option><option data-icon="ph-dots-three-circle">أخرى</option></select></div>
+  <div class="field"><label>نوع المشكلة</label><select class="select" data-icon="ph-warning-circle"><option data-icon="ph-file-x">التسليم غير مطابق للمتفق عليه</option><option data-icon="ph-clock-countdown">تأخير في التسليم</option><option data-icon="ph-chat-slash">الطرف الآخر لا يستجيب</option><option data-icon="ph-wallet">استفسار عن الدفع</option><option data-icon="ph-dots-three-circle">أخرى</option></select></div>
   <div class="field"><label>التفاصيل</label><textarea class="textarea" placeholder="اشرح المشكلة بالتفصيل..."></textarea></div>
-  <button class="btn btn-danger btn-block" data-close data-toast="تم فتح النزاع وإبلاغ فريق الدعم"><i class="ph ph-scales"></i>إرسال النزاع</button>
+  <button class="btn btn-dark btn-block" data-close data-toast="تم إرسال طلبك لفريق الدعم"><i class="ph ph-paper-plane-tilt"></i>إرسال للدعم</button>
 </div></div>
 
 <div class="modal" id="review-modal"><div class="modal-card">
@@ -112,5 +115,8 @@
 <script src="assets/js/app.js"></script>
 <script src="assets/js/ui.js"></script>
 <script src="assets/js/platform.js"></script>
+<script src="assets/js/i18n-en.js"></script>
+<script src="assets/js/prefs.js"></script>
+<script src="assets/js/ai.js"></script>
 </body>
 </html>

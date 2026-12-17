@@ -5,47 +5,48 @@
       label: 'حساب Teenager', name: 'يوسف أحمد', initials: 'ي', color: 'av-blue', sub: 'خريج 3C · تطوير المواقع',
       groups: [
         { title: 'الرئيسية', items: [
-          ['teen-dashboard.html', 'ph-squares-four', 'لوحة التحكم'],
+          ['teen-dashboard.html', 'ph-house', 'الرئيسية'],
           ['community.html', 'ph-users-four', 'المجتمع', 'جديد'],
-          ['jobs.html', 'ph-briefcase', 'الطلبات المتاحة', '12'],
-          ['create-gig.html', 'ph-storefront', 'خدماتي'],
+          ['market.html', 'ph-storefront', 'السوق'],
+          ['jobs.html', 'ph-briefcase', 'الطلبات', '12'],
+          ['create-gig.html', 'ph-package', 'خدماتي'],
+          ['messages.html', 'ph-chats-circle', 'المحادثات', '3'],
           ['contract.html', 'ph-handshake', 'العقود'],
-          ['messages.html', 'ph-chats-circle', 'الرسائل', '3'],
         ]},
-        { title: 'التعلم والنمو', items: [
+        { title: 'التعلم', items: [
           ['courses.html', 'ph-books', 'الكورسات'],
           ['my-courses.html', 'ph-bookmarks', 'كورساتي'],
-          ['course.html', 'ph-video-camera', 'الجلسات المباشرة'],
-          ['consultations.html', 'ph-lightbulb', 'الاستشارات التقنية'],
+          ['course.html', 'ph-broadcast', 'الويبينارات'],
+          ['consultations.html', 'ph-chat-centered-dots', 'اسأل خبير'],
         ]},
         { title: 'الحساب', items: [
           ['wallet.html', 'ph-wallet', 'المحفظة'],
           ['notifications.html', 'ph-bell', 'الإشعارات', '3'],
-          ['profile.html', 'ph-user-circle', 'بروفايلي العام'],
+          ['profile.html', 'ph-user-circle', 'البروفايل'],
           ['settings.html', 'ph-gear-six', 'الإعدادات'],
         ]},
       ],
-      promo: { t: 'الجلسة القادمة من الكورس', p: 'السبت 19 ديسمبر · 6:00 م', a: 'احجز مكانك', h: 'course.html' },
-      mobile: [['teen-dashboard.html','ph-squares-four','الرئيسية'],['community.html','ph-users-four','المجتمع'],['jobs.html','ph-briefcase','الطلبات'],['my-courses.html','ph-books','كورساتي'],['messages.html','ph-chats-circle','الرسائل']]
+      promo: { t: 'الويبينار القادم', p: 'السبت 19 ديسمبر · 6:00 م', a: 'احجز مكانك', h: 'course.html' },
+      mobile: [['teen-dashboard.html','ph-house','الرئيسية'],['community.html','ph-users-four','المجتمع'],['jobs.html','ph-briefcase','الطلبات'],['courses.html','ph-books','الكورسات'],['messages.html','ph-chats-circle','المحادثات']]
     },
     client: {
       label: 'حساب Client', name: 'سارة محمود', initials: 'س', color: 'av-orange', sub: 'شركة Nile Digital',
       groups: [
         { title: 'الرئيسية', items: [
-          ['client-dashboard.html', 'ph-squares-four', 'لوحة التحكم'],
-          ['post-job.html', 'ph-plus-circle', 'انشر طلبًا جديدًا'],
-          ['marketplace.html', 'ph-magnifying-glass', 'تصفح المواهب'],
+          ['client-dashboard.html', 'ph-house', 'الرئيسية'],
+          ['community.html?as=client', 'ph-users-four', 'المجتمع'],
+          ['market.html?as=client', 'ph-storefront', 'السوق'],
+          ['post-job.html', 'ph-plus-circle', 'طلب جديد'],
+          ['messages.html?as=client', 'ph-chats-circle', 'المحادثات', '2'],
           ['contract.html?as=client', 'ph-handshake', 'العقود والمدفوعات'],
-          ['messages.html?as=client', 'ph-chats-circle', 'الرسائل', '2'],
         ]},
         { title: 'الحساب', items: [
-          ['community.html?as=client', 'ph-users-four', 'مجتمع المواهب'],
           ['notifications.html?as=client', 'ph-bell', 'الإشعارات'],
           ['settings.html?as=client', 'ph-gear-six', 'الإعدادات'],
         ]},
       ],
-      promo: { t: 'كل مدفوعاتك محمية', p: 'المبلغ محجوز في Escrow حتى تقبل التسليم.', a: 'كيف يعمل؟', h: 'index.html#safety' },
-      mobile: [['client-dashboard.html','ph-squares-four','الرئيسية'],['post-job.html','ph-plus-circle','طلب جديد'],['marketplace.html','ph-magnifying-glass','المواهب'],['contract.html?as=client','ph-handshake','العقود'],['messages.html?as=client','ph-chats-circle','الرسائل']]
+      promo: { t: 'كل مدفوعاتك محمية', p: 'المبلغ محجوز بأمان حتى تقبل التسليم.', a: 'كيف يعمل؟', h: 'index.html#safety' },
+      mobile: [['client-dashboard.html','ph-house','الرئيسية'],['post-job.html','ph-plus-circle','طلب جديد'],['market.html?as=client','ph-storefront','السوق'],['contract.html?as=client','ph-handshake','العقود'],['messages.html?as=client','ph-chats-circle','الرسائل']]
     },
     admin: {
       label: 'فريق المنصة', name: 'م. أحمد خلاف', initials: 'AK', color: 'av-dark', sub: 'Admin · صلاحيات كاملة',
@@ -56,7 +57,7 @@
           ['admin.html#moderation', 'ph-check-square-offset', 'مراجعة المحتوى', '8'],
           ['admin.html#orders', 'ph-receipt', 'الطلبات والعقود'],
           ['admin.html#payments', 'ph-wallet', 'المدفوعات'],
-          ['admin.html#disputes', 'ph-scales', 'النزاعات', '2'],
+          ['admin.html#disputes', 'ph-headset', 'طلبات الدعم', '2'],
         ]},
         { title: 'البرامج', items: [
           ['admin.html#course', 'ph-video-camera', 'الكورس'],
@@ -72,11 +73,11 @@
         ]},
       ],
       promo: null,
-      mobile: [['admin.html#overview','ph-chart-pie-slice','نظرة'],['admin.html#users','ph-users-three','المستخدمين'],['admin.html#moderation','ph-check-square-offset','المراجعة'],['admin.html#disputes','ph-scales','النزاعات'],['admin.html#settings','ph-gear-six','الإعدادات']]
+      mobile: [['admin.html#overview','ph-chart-pie-slice','نظرة'],['admin.html#users','ph-users-three','المستخدمين'],['admin.html#moderation','ph-check-square-offset','المراجعة'],['admin.html#disputes','ph-headset','الدعم'],['admin.html#settings','ph-gear-six','الإعدادات']]
     }
   };
 
-  const SHARED_PAGES = ['contract.html', 'messages.html', 'settings.html', 'notifications.html', 'community.html'];
+  const SHARED_PAGES = ['contract.html', 'messages.html', 'settings.html', 'notifications.html', 'community.html', 'market.html'];
   const ALIAS = { 'course-detail.html': 'courses.html', 'learn.html': 'my-courses.html' };
   function buildShell() {
     const body = document.body;
@@ -119,12 +120,15 @@
       <button class="icon-btn menu-btn" data-toggle-sidebar aria-label="القائمة"><i class="ph ph-list"></i></button>
       <div class="search input-icon"><i class="ph ph-magnifying-glass"></i><input class="input" placeholder="ابحث عن خدمة، طلب، أو مستخدم..."></div>
       <div class="spacer"></div>
+      <div class="prefs" data-prefs></div>
       <button class="icon-btn" aria-label="الإشعارات" data-open="notif-modal"><i class="ph ph-bell"></i><span class="dot"></span></button>
       <a href="messages.html${role !== 'teen' ? '?as=' + role : ''}" class="icon-btn" aria-label="الرسائل"><i class="ph ph-chat-circle-dots"></i></a>
       <a href="${role === 'admin' ? 'admin.html#settings' : 'settings.html' + (role !== 'teen' ? '?as=' + role : '')}" class="user-pill" title="الإعدادات"><div class="avatar av-sm ${cfg.color}">${cfg.initials}</div><span>${cfg.name}</span><i class="ph ph-caret-down" style="font-size:13px;color:var(--muted)"></i></a>`;
 
     const main = document.querySelector('.main');
     main.prepend(topbar);
+    const sn = sidebar.querySelector('.side-nav');
+    const pill = document.createElement('span'); pill.className = 'side-pill'; sn.prepend(pill);
     document.querySelector('.app').prepend(sidebar);
 
     const bd = document.createElement('div'); bd.className = 'backdrop'; bd.id = 'backdrop';
@@ -203,7 +207,7 @@
     // Admin: open tab from hash
     const hashTabs = root.querySelector('[data-tabs][data-hash]');
     if (hashTabs) {
-      const go = () => { const h = location.hash.slice(1); const b = hashTabs.querySelector(`[data-tab="${h}"]`); if (b) b.click(); document.querySelectorAll('.side-nav a, .mobile-nav a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === 'admin.html#' + (h || 'overview'))); };
+      const go = () => { const h = location.hash.slice(1); const b = hashTabs.querySelector(`[data-tab="${h}"]`); if (b) b.click(); document.querySelectorAll('.side-nav a, .mobile-nav a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === 'admin.html#' + (h || 'overview'))); window.tlMovePill && tlMovePill(); };
       window.__hashGo = go; if (!window.__hashBound) { window.__hashBound = true; window.addEventListener('hashchange', () => window.__hashGo && window.__hashGo()); } go();
     }
 
@@ -325,6 +329,20 @@
   }
   window.tlInitPage = initPage;
 
+
+  function movePill(instant) {
+    const sn = document.querySelector('.side-nav'); if (!sn) return;
+    const pill = sn.querySelector('.side-pill'); const a = sn.querySelector('a.active');
+    if (!pill) return;
+    if (!a) { pill.style.opacity = 0; return; }
+    if (instant) pill.style.transition = 'none';
+    pill.style.opacity = 1;
+    pill.style.height = a.offsetHeight + 'px';
+    pill.style.transform = `translateY(${a.offsetTop}px)`;
+    if (instant) { pill.offsetHeight; pill.style.transition = ''; }
+  }
+  window.tlMovePill = movePill;
+
   // ---------- Smooth in-app navigation (no full page reload) ----------
   const SHARED = SHARED_PAGES;
   function currentRole() { return document.body.dataset.activeRole || document.body.dataset.role; }
@@ -339,6 +357,7 @@
       if (on && f === 'admin.html') on = (h.hash || '#overview') === (u.hash || '#overview');
       a.classList.toggle('active', on);
     });
+    movePill();
   }
   let navigating = false;
   async function navigate(url, push = true) {
@@ -355,8 +374,7 @@
       const file = new URL(url, location.href).pathname.split('/').pop();
       const okRole = nb.dataset.role === role || (SHARED.includes(file) && nb.dataset.role);
       if (!nextContent || !okRole) { location.href = url; return; }
-      content.classList.add('swap-out');
-      await new Promise(r => setTimeout(r, 120));
+      const swap = () => {
       // page-level modals
       document.querySelectorAll('body > .modal:not(#notif-modal)').forEach(m => m.remove());
       doc.querySelectorAll('body > .modal').forEach(m => document.body.appendChild(document.importNode(m, true)));
@@ -375,9 +393,19 @@
       window.tlUI && tlUI.init(document);
       window.tlUI && tlUI.animate && tlUI.animate(content);
       window.tlPlatform && tlPlatform.init(document);
-      content.classList.remove('swap-out');
-      content.classList.add('swap-in');
-      setTimeout(() => content.classList.remove('swap-in'), 320);
+      window.tlI18n && tlI18n.apply(document.body);
+      };
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (document.startViewTransition && !reduce) {
+        await document.startViewTransition(swap).finished.catch(() => {});
+      } else {
+        content.classList.add('swap-out');
+        await new Promise(r => setTimeout(r, 110));
+        swap();
+        content.classList.remove('swap-out');
+        content.classList.add('swap-in');
+        setTimeout(() => content.classList.remove('swap-in'), 320);
+      }
     } catch (err) {
       location.href = url;
     } finally { navigating = false; }
@@ -393,6 +421,7 @@
       if (u.origin !== location.origin || !/\.html$/.test(u.pathname)) return;
       if (u.pathname === location.pathname && u.search === location.search) return; // same page (hash links)
       e.preventDefault();
+      if (a.closest('.side-nav, .mobile-nav')) { syncNav(u.href); }
       navigate(u.href);
     });
     window.addEventListener('popstate', () => navigate(location.href, false));
@@ -400,6 +429,9 @@
 
   // Build the shell right away (script is at the end of <body>) so there is no flash
   buildShell();
+  movePill(true);
+  window.addEventListener('resize', () => movePill(true));
+  document.fonts && document.fonts.ready.then(() => movePill(true));
 
   document.addEventListener('DOMContentLoaded', () => {
     enablePjax();

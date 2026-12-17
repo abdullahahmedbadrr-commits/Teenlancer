@@ -5,6 +5,9 @@
 <title>لوحة التحكم — Teenlancers</title>
 <link rel="icon" href="assets/img/logo-mark.png">
 <link rel="stylesheet" href="assets/css/style.css">
+<meta name="theme-color" content="#F6F3EC">
+<script>(function(){try{var d=document.documentElement,t=localStorage.getItem('tl_theme'),l=localStorage.getItem('tl_lang');if(!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';d.dataset.theme=t||'light';if(l==='en'){d.lang='en';d.dir='ltr';d.classList.add('i18n-pending');setTimeout(function(){d.classList.remove('i18n-pending')},1500)}}catch(e){}})()</script>
+
 </head>
 <body data-role="teen" data-page="teen-dashboard.html">
 <div class="app">
@@ -26,11 +29,16 @@
 
       <div class="grid g-4" style="margin-bottom:16px">
         <div class="stat" style="background:var(--blue);color:#fff"><div class="s-ic"><i class="ph ph-wallet"></i></div><span class="s-trend"><i class="ph ph-trend-up"></i>+18%</span><div><div class="s-val">6,850 ج</div><div class="s-lbl">إجمالي الأرباح</div></div></div>
-        <div class="stat" style="background:var(--green)"><div class="s-ic"><i class="ph ph-lock-key"></i></div><div><div class="s-val">3,200 ج</div><div class="s-lbl">محجوز في Escrow</div></div></div>
+        <div class="stat" style="background:var(--green)"><div class="s-ic"><i class="ph ph-lock-key"></i></div><div><div class="s-val">3,200 ج</div><div class="s-lbl">محجوز لحين التسليم</div></div></div>
         <div class="stat" style="background:var(--yellow)"><div class="s-ic"><i class="ph ph-handshake"></i></div><div><div class="s-val">3</div><div class="s-lbl">عقود نشطة</div></div></div>
         <div class="stat white"><div class="s-ic"><i class="ph ph-star" style="color:var(--amber)"></i></div><div><div class="s-val">4.9</div><div class="s-lbl muted">تقييمك (38)</div></div></div>
       </div>
 
+      <div class="ai-hero" style="margin-bottom:16px">
+        <div class="ai-hero-ic"><i class="ph-fill ph-sparkle"></i></div>
+        <div style="flex:1;min-width:220px"><h4>Teenlancers AI</h4><p>مساعدك الذكي: يكتبلك وصف خدمة، يسعّر شغلك، ويكتب Proposal في ثواني.</p></div>
+        <div class="ai-hero-chips"><button class="chip" data-ai-open="gig"><i class="ph ph-storefront"></i>وصف خدمة</button><button class="chip" data-ai-open="price"><i class="ph ph-coins"></i>اقترح سعر</button><button class="chip" data-ai-open="proposal"><i class="ph ph-paper-plane-tilt"></i>اكتب Proposal</button></div>
+      </div>
       <div class="grid g-2" style="margin-bottom:16px">
         <a href="learn.html#l8" class="card" style="display:flex;gap:16px;align-items:center">
           <div style="position:relative;width:150px;flex-shrink:0;border-radius:16px;overflow:hidden;aspect-ratio:16/9"><img src="assets/media/lesson-3.jpg" alt="" style="width:100%;height:100%;object-fit:cover"><span class="vp-big" style="position:absolute;width:40px;height:40px;font-size:16px"><i class="ph-fill ph-play"></i></span></div>
@@ -95,5 +103,8 @@
 <script src="assets/js/app.js"></script>
 <script src="assets/js/ui.js"></script>
 <script src="assets/js/platform.js"></script>
+<script src="assets/js/i18n-en.js"></script>
+<script src="assets/js/prefs.js"></script>
+<script src="assets/js/ai.js"></script>
 </body>
 </html>

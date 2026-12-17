@@ -295,6 +295,20 @@
 
   /* ---------------- Settings ---------------- */
   function settings(root) {
+    const ls = $('#lang-select', root);
+    if (ls && !ls.dataset.ready) {
+      ls.dataset.ready = '1';
+      ls.value = document.documentElement.lang === 'en' ? 'en' : 'ar'; ls.dispatchEvent(new Event('change'));
+      ls.addEventListener('change', () => { const want = ls.value; if ((document.documentElement.lang === 'en' ? 'en' : 'ar') !== want) window.tlI18n && tlI18n.setLang(want, true); });
+      let saved = null; try { saved = localStorage.getItem('tl_theme_mode'); } catch (e) {}
+      const cur = saved || document.documentElement.dataset.theme || 'light';
+      const r = $(`input[name=theme][value="${cur}"]`, root); if (r) r.checked = true;
+      $$('input[name=theme]', root).forEach((i) => i.addEventListener('change', () => {
+        let t = i.value; try { localStorage.setItem('tl_theme_mode', t); } catch (e) {}
+        if (t === 'system') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        window.tlI18n && tlI18n.setTheme(t, true); toast(i.value === 'dark' ? 'تم تفعيل الوضع الداكن' : i.value === 'light' ? 'تم تفعيل الوضع الفاتح' : 'المظهر حسب الجهاز', 'ph-palette');
+      }));
+    }
     const av = $('#avatar-file', root); if (!av || av.dataset.ready) return; av.dataset.ready = '1';
     av.addEventListener('change', () => { const f = av.files[0]; if (!f) return; const url = URL.createObjectURL(f); const el = $('#avatar-preview', root); el.style.backgroundImage = `url(${url})`; el.textContent = ''; toast('تم تحديث الصورة'); });
     const bio = $('#bio', root), cnt = $('#bio-count', root);
@@ -317,9 +331,39 @@
     count();
   }
 
+  /* ---------------- Landing / blog motion ---------------- */
+  function landing(root) {
+    if (document.body.dataset.landingReady) return;
+    const isPublic = !document.body.dataset.role;
+    if (!isPublic) return;
+    document.body.dataset.landingReady = '1';
+    // hero product preview: tilts upright as you scroll (like Apple)
+    const hp = $('#hero-preview .hp-frame');
+    if (hp && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const tilt = () => { const r = hp.getBoundingClientRect(); const p = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight * .9))); hp.style.setProperty('--tilt', (14 * (1 - p)).toFixed(2) + 'deg'); hp.style.setProperty('--sc', (.94 + .06 * p).toFixed(3)); };
+      addEventListener('scroll', tilt, { passive: true }); tilt();
+    }
+    // reading progress + toc
+    const bar = $('.read-progress span');
+    const links = $$('.toc a');
+    const heads = links.map((a) => $(a.getAttribute('href'))).filter(Boolean);
+    if (bar || links.length) {
+      const onScroll = () => {
+        const h = document.documentElement; const p = h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight);
+        if (bar) bar.style.width = (p * 100) + '%';
+        let cur = 0; heads.forEach((el, i) => { if (el.getBoundingClientRect().top < 160) cur = i; });
+        links.forEach((a, i) => a.classList.toggle('on', i === cur));
+      };
+      addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    }
+    // blog search
+    const bs = $('#blog-search');
+    if (bs) bs.addEventListener('input', () => { const q = bs.value.trim().toLowerCase(); $$('#blog-grid .bcard').forEach((c) => { c.style.display = !q || c.textContent.toLowerCase().includes(q) ? '' : 'none'; }); });
+  }
+
   function init(root = document) {
     $$('.vplayer', root).forEach((b) => { if (!b.closest('.learn') && !b.closest('.promo-box')) player(b); });
-    learn(root); quiz(root); reviews(root); promo(root); filters(root); community(root); settings(root); notifications(root);
+    landing(root); learn(root); quiz(root); reviews(root); promo(root); filters(root); community(root); settings(root); notifications(root);
   }
   window.tlPlatform = { init };
   document.addEventListener('DOMContentLoaded', () => init(document));

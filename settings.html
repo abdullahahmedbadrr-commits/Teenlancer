@@ -5,6 +5,9 @@
 <title>الإعدادات — Teenlancers</title>
 <link rel="icon" href="assets/img/logo-mark.png">
 <link rel="stylesheet" href="assets/css/style.css">
+<meta name="theme-color" content="#F6F3EC">
+<script>(function(){try{var d=document.documentElement,t=localStorage.getItem('tl_theme'),l=localStorage.getItem('tl_lang');if(!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';d.dataset.theme=t||'light';if(l==='en'){d.lang='en';d.dir='ltr';d.classList.add('i18n-pending');setTimeout(function(){d.classList.remove('i18n-pending')},1500)}}catch(e){}})()</script>
+
 </head>
 <body data-role="teen" data-page="settings.html">
 <div class="app"><div class="main"><div class="content">
@@ -62,7 +65,7 @@
     </div>
     <div class="tab-panel" id="s-privacy"><div class="set-sec"><h3>الخصوصية</h3><p class="muted">تحكم في اللي بيظهر عنك.</p><div class="set-row"><div><b>إظهار البروفايل في نتائج البحث</b><small>الـ Clients يقدروا يلاقوك ويدعوك لطلبات</small></div><label class="switch"><input type="checkbox" checked><span></span></label></div><div class="set-row"><div><b>إظهار حالة الاتصال</b><small>نقطة خضرا لما تكون أونلاين</small></div><label class="switch"><input type="checkbox"><span></span></label></div><div class="set-row"><div><b>السماح بالرسائل من المجتمع</b><small>رسائل من خريجين تانيين</small></div><label class="switch"><input type="checkbox"><span></span></label></div><div class="set-row"><div><b>تحميل بياناتي</b><small>نسخة من كل بياناتك على المنصة</small></div><button class="btn btn-light btn-xs" data-toast="هيوصلك الملف على الإيميل خلال 24 ساعة"><i class="ph ph-download-simple"></i>طلب نسخة</button></div></div></div>
     <div class="tab-panel" id="s-guardian"><div class="set-sec"><h3>ولي الأمر</h3><p class="muted">بيانات ولي الأمر وحالة الموافقة.</p><div class="mat"><div class="avatar">أ</div><div style="flex:1"><b style="font-size:14.5px">أحمد محمود · الأب</b><br><small class="muted"><span class="ltr">+20 10•••••789</span></small></div><span class="badge b-amber"><i class="ph ph-hourglass"></i>في انتظار الموافقة</span></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-dark btn-sm" data-toast="تم إعادة إرسال رابط الموافقة"><i class="ph ph-paper-plane-tilt"></i>إعادة إرسال الرابط</button><a href="guardian-consent.html" class="btn btn-light btn-sm"><i class="ph ph-eye"></i>شوف صفحة الموافقة</a></div></div></div>
-    <div class="tab-panel" id="s-pref"><div class="set-sec"><h3>اللغة والمظهر</h3><p class="muted">الواجهة الإنجليزية جاية قريب.</p><div class="row"><div class="field"><label>اللغة</label><select class="select" data-icon="ph-translate"><option data-icon="ph-translate">العربية</option><option data-icon="ph-globe" disabled>English (قريبًا)</option></select></div><div class="field"><label>المنطقة الزمنية</label><select class="select" data-icon="ph-globe-hemisphere-east"><option>القاهرة (GMT+2)</option><option>الرياض (GMT+3)</option><option>دبي (GMT+4)</option></select></div></div><label style="font-weight:600;font-size:14px;display:block;margin-bottom:8px">المظهر</label><div class="grid g-3"><div class="option"><input type="radio" name="theme" id="th1" checked><label for="th1"><i class="ph ph-sun"></i>فاتح</label></div><div class="option"><input type="radio" name="theme" id="th2"><label for="th2"><i class="ph ph-moon"></i>داكن (قريبًا)</label></div><div class="option"><input type="radio" name="theme" id="th3"><label for="th3"><i class="ph ph-desktop"></i>حسب الجهاز</label></div></div></div></div>
+    <div class="tab-panel" id="s-pref"><div class="set-sec"><h3>اللغة والمظهر</h3><p class="muted">اختار لغة الواجهة ومظهرها.</p><div class="row"><div class="field"><label>اللغة</label><select class="select" data-icon="ph-globe" id="lang-select"><option value="ar" data-icon="ph-globe">العربية</option><option value="en" data-icon="ph-globe">English</option></select></div><div class="field"><label>المنطقة الزمنية</label><select class="select" data-icon="ph-globe-hemisphere-east"><option>القاهرة (GMT+2)</option><option>الرياض (GMT+3)</option><option>دبي (GMT+4)</option></select></div></div><label style="font-weight:600;font-size:14px;display:block;margin-bottom:8px">المظهر</label><div class="grid g-3"><div class="option"><input type="radio" name="theme" id="th1" value="light"><label for="th1"><i class="ph ph-sun"></i>فاتح</label></div><div class="option"><input type="radio" name="theme" id="th2" value="dark"><label for="th2"><i class="ph ph-moon"></i>داكن</label></div><div class="option"><input type="radio" name="theme" id="th3" value="system"><label for="th3"><i class="ph ph-desktop"></i>حسب الجهاز</label></div></div></div></div>
   </div>
 </div>
 </div></div></div>
@@ -70,5 +73,8 @@
 <script src="assets/js/app.js"></script>
 <script src="assets/js/ui.js"></script>
 <script src="assets/js/platform.js"></script>
+<script src="assets/js/i18n-en.js"></script>
+<script src="assets/js/prefs.js"></script>
+<script src="assets/js/ai.js"></script>
 </body>
 </html>

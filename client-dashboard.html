@@ -5,6 +5,9 @@
 <title>لوحة تحكم الـ Client — Teenlancers</title>
 <link rel="icon" href="assets/img/logo-mark.png">
 <link rel="stylesheet" href="assets/css/style.css">
+<meta name="theme-color" content="#F6F3EC">
+<script>(function(){try{var d=document.documentElement,t=localStorage.getItem('tl_theme'),l=localStorage.getItem('tl_lang');if(!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';d.dataset.theme=t||'light';if(l==='en'){d.lang='en';d.dir='ltr';d.classList.add('i18n-pending');setTimeout(function(){d.classList.remove('i18n-pending')},1500)}}catch(e){}})()</script>
+
 </head>
 <body data-role="client" data-page="client-dashboard.html">
 <div class="app"><div class="main"><div class="content">
@@ -16,7 +19,7 @@
   <div class="grid g-4" style="margin-bottom:16px">
     <div class="stat" style="background:var(--orange);color:#fff"><div class="s-ic"><i class="ph ph-briefcase"></i></div><div><div class="s-val">4</div><div class="s-lbl">طلبات مفتوحة</div></div></div>
     <div class="stat" style="background:var(--blue);color:#fff"><div class="s-ic"><i class="ph ph-handshake"></i></div><div><div class="s-val">3</div><div class="s-lbl">عقود نشطة</div></div></div>
-    <div class="stat" style="background:var(--yellow)"><div class="s-ic"><i class="ph ph-lock-key"></i></div><div><div class="s-val">6,300 ج</div><div class="s-lbl">محجوز في Escrow</div></div></div>
+    <div class="stat" style="background:var(--yellow)"><div class="s-ic"><i class="ph ph-lock-key"></i></div><div><div class="s-val">6,300 ج</div><div class="s-lbl">محجوز لحين التسليم</div></div></div>
     <div class="stat white"><div class="s-ic"><i class="ph ph-paper-plane-tilt" style="color:var(--blue)"></i></div><div><div class="s-val">19</div><div class="s-lbl muted">عرض جديد</div></div></div>
   </div>
 
@@ -72,5 +75,8 @@
 <script src="assets/js/app.js"></script>
 <script src="assets/js/ui.js"></script>
 <script src="assets/js/platform.js"></script>
+<script src="assets/js/i18n-en.js"></script>
+<script src="assets/js/prefs.js"></script>
+<script src="assets/js/ai.js"></script>
 </body>
 </html>

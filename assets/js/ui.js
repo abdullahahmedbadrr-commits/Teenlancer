@@ -237,6 +237,10 @@
   /* ---------------- Date picker ---------------- */
   const AR_MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
   const AR_DAYS = ['س','ح','ن','ث','ر','خ','ج']; // week starts Saturday
+  const EN_MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const EN_DAYS = ['Sa','Su','Mo','Tu','We','Th','Fr'];
+  const isEn = () => document.documentElement.lang === 'en';
+  const MONTHS = () => (isEn() ? EN_MONTHS : AR_MONTHS);
   const pad = (n) => String(n).padStart(2, '0');
   const iso = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
   const parseISO = (v) => { const m = /^(\d{4})-(\d{2})(?:-(\d{2}))?$/.exec(v || ''); return m ? new Date(+m[1], +m[2] - 1, +(m[3] || 1)) : null; };
@@ -266,9 +270,10 @@
     let view = sel ? new Date(sel) : (isBirth ? new Date(today.getFullYear() - 15, 0, 1) : new Date(today));
     view.setDate(1);
     let mode = monthMode ? 'months' : 'days';
-    const fmt = (d) => monthMode ? `${AR_MONTHS[d.getMonth()]} ${d.getFullYear()}` : `${d.getDate()} ${AR_MONTHS[d.getMonth()]} ${d.getFullYear()}`;
-    const draw = () => { btn.innerHTML = `<i class="${icon} dd-lead"></i><span class="dd-value${sel ? '' : ' ph-hold'}">${sel ? fmt(sel) : (monthMode ? 'اختر الشهر' : (isBirth ? 'اختر تاريخ ميلادك' : 'اختر التاريخ'))}</span><i class="ph-bold ph-caret-down dd-caret"></i>`; };
+    const fmt = (d) => monthMode ? `${MONTHS()[d.getMonth()]} ${d.getFullYear()}` : (isEn() ? `${MONTHS()[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}` : `${d.getDate()} ${MONTHS()[d.getMonth()]} ${d.getFullYear()}`);
+    const draw = () => { btn.innerHTML = `<i class="${icon} dd-lead"></i><span class="dd-value${sel ? '' : ' ph-hold'}">${sel ? fmt(sel) : (isEn() ? (monthMode ? 'Choose month' : (isBirth ? 'Choose your date of birth' : 'Choose a date')) : (monthMode ? 'اختر الشهر' : (isBirth ? 'اختر تاريخ ميلادك' : 'اختر التاريخ')))}</span><i class="ph-bold ph-caret-down dd-caret"></i>`; };
     draw();
+    wrap._redraw = draw;
     const menu = document.createElement('div');
     menu.className = 'dd-menu dp-menu'; menu.setAttribute('role', 'dialog');
     const out = (d) => (min && d < min) || (max && d > max);
@@ -277,10 +282,10 @@
       let head = '', body = '';
       if (mode === 'days') {
         head = `<button type="button" class="dp-nav" data-a="prev" aria-label="الشهر السابق"><i class="ph-bold ph-caret-right"></i></button>
-          <div class="dp-title"><button type="button" data-a="months">${AR_MONTHS[m]}</button><button type="button" data-a="years">${y}</button></div>
+          <div class="dp-title"><button type="button" data-a="months">${MONTHS()[m]}</button><button type="button" data-a="years">${y}</button></div>
           <button type="button" class="dp-nav" data-a="next" aria-label="الشهر التالي"><i class="ph-bold ph-caret-left"></i></button>`;
         const first = new Date(y, m, 1), offset = (first.getDay() + 1) % 7, days = new Date(y, m + 1, 0).getDate();
-        body = `<div class="dp-grid dp-days">${AR_DAYS.map((d) => `<span class="dp-dow">${d}</span>`).join('')}`;
+        body = `<div class="dp-grid dp-days">${(isEn() ? EN_DAYS : AR_DAYS).map((d) => `<span class="dp-dow">${d}</span>`).join('')}`;
         for (let i = 0; i < offset; i++) body += '<span></span>';
         for (let d = 1; d <= days; d++) {
           const dt = new Date(y, m, d);
@@ -290,7 +295,7 @@
         body += '</div>';
       } else if (mode === 'months') {
         head = `<button type="button" class="dp-nav" data-a="py" aria-label="السنة السابقة"><i class="ph-bold ph-caret-right"></i></button><div class="dp-title"><button type="button" data-a="years">${y}</button></div><button type="button" class="dp-nav" data-a="ny" aria-label="السنة التالية"><i class="ph-bold ph-caret-left"></i></button>`;
-        body = `<div class="dp-grid dp-months">${AR_MONTHS.map((n, i) => { const dt = new Date(y, i, 1); const o = (min && new Date(y, i + 1, 0) < min) || (max && dt > max); const s = sel && sel.getFullYear() === y && sel.getMonth() === i; return `<button type="button" class="dp-cell ${s ? 'sel' : ''} ${o ? 'off' : ''}" data-m="${i}" ${o ? 'disabled' : ''}>${n}</button>`; }).join('')}</div>`;
+        body = `<div class="dp-grid dp-months">${MONTHS().map((n, i) => { const dt = new Date(y, i, 1); const o = (min && new Date(y, i + 1, 0) < min) || (max && dt > max); const s = sel && sel.getFullYear() === y && sel.getMonth() === i; return `<button type="button" class="dp-cell ${s ? 'sel' : ''} ${o ? 'off' : ''}" data-m="${i}" ${o ? 'disabled' : ''}>${n}</button>`; }).join('')}</div>`;
       } else {
         const start = Math.floor(y / 12) * 12;
         head = `<button type="button" class="dp-nav" data-a="pp" aria-label="السابق"><i class="ph-bold ph-caret-right"></i></button><div class="dp-title"><span>${start} – ${start + 11}</span></div><button type="button" class="dp-nav" data-a="np" aria-label="التالي"><i class="ph-bold ph-caret-left"></i></button>`;
@@ -299,7 +304,7 @@
         body += '</div>';
       }
       menu.innerHTML = `<div class="dp-head">${head}</div><div class="dp-body" data-mode="${mode}">${body}</div>
-        <div class="dp-foot"><button type="button" data-a="clear">مسح</button>${isBirth ? `<span class="muted">${min ? min.getFullYear() : ''} – ${max ? max.getFullYear() : ''}</span>` : `<button type="button" data-a="today">${monthMode ? 'هذا الشهر' : 'اليوم'}</button>`}</div>`;
+        <div class="dp-foot"><button type="button" data-a="clear">${isEn() ? 'Clear' : 'مسح'}</button>${isBirth ? `<span class="muted">${min ? min.getFullYear() : ''} – ${max ? max.getFullYear() : ''}</span>` : `<button type="button" data-a="today">${isEn() ? (monthMode ? 'This month' : 'Today') : (monthMode ? 'هذا الشهر' : 'اليوم')}</button>`}</div>`;
     };
     const commit = () => { input.value = sel ? (monthMode ? `${sel.getFullYear()}-${pad(sel.getMonth() + 1)}` : iso(sel)) : ''; input.dispatchEvent(new Event('change', { bubbles: true })); draw(); btn.classList.add('picked'); setTimeout(() => btn.classList.remove('picked'), 400); };
     const api = {
@@ -381,7 +386,7 @@
     const io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { countUp(en.target); io.unobserve(en.target); } }), { threshold: 0.5 });
     root.querySelectorAll('.s-val, .tile .num').forEach((el) => io.observe(el));
   }
-  window.tlUI = { init, enhanceSelect, enhancePhone, animate };
+  window.tlUI = { init, enhanceSelect, enhancePhone, animate, redrawDates: () => document.querySelectorAll('.dp').forEach((w) => w._redraw && w._redraw()) };
 
   document.addEventListener('DOMContentLoaded', () => {
     init();

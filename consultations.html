@@ -2,13 +2,16 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>الاستشارات التقنية — Teenlancers</title>
+<title>اسأل خبير — Teenlancers</title>
 <link rel="icon" href="assets/img/logo-mark.png">
 <link rel="stylesheet" href="assets/css/style.css">
+<meta name="theme-color" content="#F6F3EC">
+<script>(function(){try{var d=document.documentElement,t=localStorage.getItem('tl_theme'),l=localStorage.getItem('tl_lang');if(!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';d.dataset.theme=t||'light';if(l==='en'){d.lang='en';d.dir='ltr';d.classList.add('i18n-pending');setTimeout(function(){d.classList.remove('i18n-pending')},1500)}}catch(e){}})()</script>
+
 </head>
 <body data-role="teen" data-page="consultations.html">
 <div class="app"><div class="main"><div class="content">
-  <div class="page-head"><div><h1><span class="ph-ic"><i class="ph ph-lightbulb"></i></span>الاستشارات التقنية</h1><p>احجز جلسة 1:1 مع Consultant يساعدك تنفذ مشروعك الخاص.</p></div></div>
+  <div class="page-head"><div><h1><span class="ph-ic"><i class="ph ph-chat-centered-dots"></i></span>اسأل خبير</h1><p>احجز جلسة استشارة 1:1 مع خبير يساعدك تنفذ مشروعك الخاص.</p></div></div>
 
   <div class="tabs" data-tabs="#cons-panels">
     <button class="active" data-tab="c-book"><i class="ph ph-calendar-plus"></i>حجز جديد</button>
@@ -99,6 +102,9 @@
 <script src="assets/js/app.js"></script>
 <script src="assets/js/ui.js"></script>
 <script src="assets/js/platform.js"></script>
+<script src="assets/js/i18n-en.js"></script>
+<script src="assets/js/prefs.js"></script>
+<script src="assets/js/ai.js"></script>
 <script>
   const cal = document.getElementById('cal'); const d = ['ح','ن','ث','ر','خ','ج','س'];
   let h = d.map(x => `<div class="dow">${x}</div>`).join('');

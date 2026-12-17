@@ -5,6 +5,9 @@
 <title>الطلبات المتاحة — Teenlancers</title>
 <link rel="icon" href="assets/img/logo-mark.png">
 <link rel="stylesheet" href="assets/css/style.css">
+<meta name="theme-color" content="#F6F3EC">
+<script>(function(){try{var d=document.documentElement,t=localStorage.getItem('tl_theme'),l=localStorage.getItem('tl_lang');if(!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';d.dataset.theme=t||'light';if(l==='en'){d.lang='en';d.dir='ltr';d.classList.add('i18n-pending');setTimeout(function(){d.classList.remove('i18n-pending')},1500)}}catch(e){}})()</script>
+
 </head>
 <body data-role="teen" data-page="jobs.html">
 <div class="app"><div class="main"><div class="content">
@@ -65,7 +68,7 @@
 
 <div class="modal" id="proposal-modal"><div class="modal-card">
   <div class="mh"><h3>قدّم عرضك</h3><button class="icon-btn" data-close><i class="ph ph-x"></i></button></div>
-  <div class="field"><label>رسالة العرض</label><textarea class="textarea" placeholder="عرّف بنفسك واشرح إزاي هتنفذ المشروع..."></textarea></div>
+  <div class="field"><label style="display:flex;justify-content:space-between;align-items:center">رسالة العرض <button type="button" class="ai-write" data-ai-write="#prop-msg" data-ai-kind="proposal"><i class="ph-fill ph-sparkle"></i>اكتب بالـ AI</button></label><textarea class="textarea" id="prop-msg" placeholder="عرّف بنفسك واشرح إزاي هتنفذ المشروع..."></textarea></div>
   <div class="row"><div class="field"><label>السعر المقترح (ج)</label><div class="input-icon"><i class="ph ph-coins"></i><input class="input" type="number" placeholder="2500"></div></div><div class="field"><label>مدة التنفيذ</label><select class="select" data-icon="ph-timer"><option data-icon="ph-timer">7 أيام</option><option data-icon="ph-calendar-blank">14 يوم</option><option data-icon="ph-calendar">21 يوم</option></select></div></div>
   <div class="field"><label>تقسيم المراحل (Milestones)</label>
     <div class="mock-row"><span>1. التصميم</span><span>30%</span></div>
@@ -79,5 +82,8 @@
 <script src="assets/js/app.js"></script>
 <script src="assets/js/ui.js"></script>
 <script src="assets/js/platform.js"></script>
+<script src="assets/js/i18n-en.js"></script>
+<script src="assets/js/prefs.js"></script>
+<script src="assets/js/ai.js"></script>
 </body>
 </html>

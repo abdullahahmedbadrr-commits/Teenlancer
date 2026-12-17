@@ -5,6 +5,9 @@
 <title>انشر طلبًا — Teenlancers</title>
 <link rel="icon" href="assets/img/logo-mark.png">
 <link rel="stylesheet" href="assets/css/style.css">
+<meta name="theme-color" content="#F6F3EC">
+<script>(function(){try{var d=document.documentElement,t=localStorage.getItem('tl_theme'),l=localStorage.getItem('tl_lang');if(!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';d.dataset.theme=t||'light';if(l==='en'){d.lang='en';d.dir='ltr';d.classList.add('i18n-pending');setTimeout(function(){d.classList.remove('i18n-pending')},1500)}}catch(e){}})()</script>
+
 </head>
 <body data-role="client" data-page="post-job.html">
 <div class="app"><div class="main"><div class="content">
@@ -20,7 +23,7 @@
         <div class="option"><input type="radio" name="cat" id="p4"><label for="p4"><i class="ph ph-robot" style="color:#6345E0"></i>AI والأتمتة</label></div>
         <div class="option"><input type="radio" name="cat" id="p5"><label for="p5"><i class="ph ph-shield-check" style="color:#A87300"></i>Cybersecurity</label></div>
       </div>
-      <div class="field"><label>وصف الطلب</label><textarea class="textarea" style="min-height:160px" placeholder="اشرح المشروع، المطلوب تسليمه، وأي تفاصيل مهمة..."></textarea></div>
+      <div class="field"><label style="display:flex;justify-content:space-between;align-items:center">وصف الطلب <button type="button" class="ai-write" data-ai-write="#job-desc" data-ai-kind="brief"><i class="ph-fill ph-sparkle"></i>اكتب بالـ AI</button></label><textarea class="textarea" id="job-desc" style="min-height:160px" placeholder="اشرح المشروع، المطلوب تسليمه، وأي تفاصيل مهمة..."></textarea></div>
       <div class="row-3">
         <div class="field"><label>نوع الميزانية</label><select class="select" data-icon="ph-tag"><option data-icon="ph-tag" data-desc="مبلغ واحد للمشروع">سعر ثابت</option><option data-icon="ph-arrows-left-right" data-desc="حد أدنى وأقصى">نطاق سعري</option></select></div>
         <div class="field"><label>الميزانية (ج)</label><div class="input-icon"><i class="ph ph-coins"></i><input class="input" type="number" placeholder="3000"></div></div>
@@ -37,7 +40,7 @@
         <div class="timeline">
           <div class="ms current"><div class="ms-dot"><i class="ph ph-note-pencil"></i></div><div class="ms-body"><h5>انشر الطلب</h5></div></div>
           <div class="ms"><div class="ms-dot"><i class="ph ph-paper-plane-tilt"></i></div><div class="ms-body"><h5>استقبل العروض واختار</h5></div></div>
-          <div class="ms"><div class="ms-dot"><i class="ph ph-lock-key"></i></div><div class="ms-body"><h5>ادفع في Escrow</h5></div></div>
+          <div class="ms"><div class="ms-dot"><i class="ph ph-lock-key"></i></div><div class="ms-body"><h5>ادفع بأمان</h5></div></div>
           <div class="ms"><div class="ms-dot"><i class="ph ph-check-square"></i></div><div class="ms-body"><h5>راجع واقبل كل مرحلة</h5></div></div>
         </div>
       </div>
@@ -48,5 +51,8 @@
 <script src="assets/js/app.js"></script>
 <script src="assets/js/ui.js"></script>
 <script src="assets/js/platform.js"></script>
+<script src="assets/js/i18n-en.js"></script>
+<script src="assets/js/prefs.js"></script>
+<script src="assets/js/ai.js"></script>
 </body>
 </html>

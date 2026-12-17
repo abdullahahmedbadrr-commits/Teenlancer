@@ -31,9 +31,19 @@ Open `index.html` in any browser. Everything works offline: the font and icons a
 | `wallet.html` | Teen | Balance, escrow, payouts to the guardian, transactions |
 | `notifications.html` | All | Notification center with filters |
 | `settings.html` | All | Account, public profile, security, notifications, payments, privacy, guardian, preferences |
+| `market.html` | Teen / Client | In-app marketplace |
+| `blog.html`, `blog-post.html` | Public | Blog list and article |
 | `admin.html` | Staff | Overview, users, moderation, contracts, payments ledger, disputes, course, consultations, offer rules, reports, audit log, settings |
 
 Shared pages show the client view with `?as=client`, for example `contract.html?as=client`.
+
+## Highlights
+
+- **Teenlancers AI**: assistant panel in every dashboard (sparkle button, or Ctrl/Cmd+K) plus "Write with AI" in service, proposal and request forms. Demo answers are templates.
+- **Arabic / English**: globe button next to notifications; full English translation (`assets/js/i18n-en.js`) with LTR layout.
+- **Light / dark theme**: moon/sun button; follows the device by default.
+- **Smooth navigation**: pages swap in place with view transitions; sliding sidebar indicator.
+- **Blog**: `blog.html`, `blog-post.html`.
 
 ## Font
 

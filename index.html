@@ -7,6 +7,9 @@
 <meta name="description" content="Teenlancers منصة آمنة تربط خريجي 3C Coding School من المراهقين بعملاء يحتاجون خدمات تقنية: مواقع، تطبيقات، ألعاب، ذكاء اصطناعي وأمن سيبراني.">
 <link rel="icon" href="assets/img/logo-mark.png">
 <link rel="stylesheet" href="assets/css/style.css">
+<meta name="theme-color" content="#F6F3EC">
+<script>(function(){try{var d=document.documentElement,t=localStorage.getItem('tl_theme'),l=localStorage.getItem('tl_lang');if(!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';d.dataset.theme=t||'light';if(l==='en'){d.lang='en';d.dir='ltr';d.classList.add('i18n-pending');setTimeout(function(){d.classList.remove('i18n-pending')},1500)}}catch(e){}})()</script>
+
 </head>
 <body>
 
@@ -19,6 +22,7 @@
       <a href="#how">كيف تعمل</a>
       <a href="#programs">الكورس والاستشارات</a>
       <a href="#safety">الأمان</a>
+      <a href="blog.html">المدونة</a>
       <a href="#faq">الأسئلة الشائعة</a>
     </div>
     <div class="nav-actions">
@@ -28,13 +32,14 @@
     </div>
   </nav>
   <div class="mobile-menu">
-    <a href="marketplace.html">تصفح الخدمات</a><a href="#how">كيف تعمل</a><a href="#programs">الكورس والاستشارات</a><a href="#safety">الأمان</a><a href="#faq">الأسئلة الشائعة</a><a href="login.html">تسجيل الدخول</a>
+    <a href="marketplace.html">تصفح الخدمات</a><a href="#how">كيف تعمل</a><a href="#programs">الكورس والاستشارات</a><a href="#safety">الأمان</a><a href="blog.html">المدونة</a><a href="#faq">الأسئلة الشائعة</a><a href="login.html">تسجيل الدخول</a>
   </div>
 </div>
 
 <!-- HERO -->
 <header class="hero">
   <div class="hero-grid-deco"></div>
+  <div class="hero-blob b1"></div><div class="hero-blob b2"></div>
   <div class="float-user fu-1"><div class="avatar av-amber">م</div><div class="tagname"><i class="ph-fill ph-globe"></i>مريم · مواقع</div></div>
   <div class="float-user fu-2"><div class="tagname"><i class="ph-fill ph-game-controller"></i>عمر · ألعاب</div><div class="avatar av-orange">ع</div></div>
   <div class="float-user fu-3"><i class="ph-fill ph-cursor cursor"></i><div class="avatar av-green">ل</div><div class="tagname"><i class="ph-fill ph-robot"></i>ليلى · AI</div></div>
@@ -52,8 +57,45 @@
     </div>
     <div class="hero-trust">
       <span><i class="ph ph-seal-check"></i>كل المواهب خريجين 3C</span>
-      <span><i class="ph ph-lock-key"></i>دفع آمن عبر Escrow</span>
+      <span><i class="ph ph-lock-key"></i>دفع آمن ومضمون</span>
       <span><i class="ph ph-users"></i>موافقة ولي الأمر</span>
+    </div>
+
+    <div class="hero-preview" id="hero-preview">
+      <div class="hp-frame">
+        <div class="hp-bar"><span></span><span></span><span></span><div class="hp-url"><i class="ph ph-lock-simple"></i>teenlancer.vercel.app</div></div>
+        <div class="hp-body">
+          <div class="hp-side">
+            <img src="assets/img/logo-mark.png" alt="" class="hp-mark">
+            <div class="hp-nav on"><i class="ph ph-house"></i><span>الرئيسية</span></div>
+            <div class="hp-nav"><i class="ph ph-users-four"></i><span>المجتمع</span></div>
+            <div class="hp-nav"><i class="ph ph-briefcase"></i><span>الطلبات</span></div>
+            <div class="hp-nav"><i class="ph ph-chats-circle"></i><span>المحادثات</span></div>
+            <div class="hp-nav"><i class="ph ph-books"></i><span>الكورسات</span></div>
+          </div>
+          <div class="hp-main">
+            <div class="hp-top"><div><small>صباح الخير،</small><b>يوسف، جاهز لمشروع جديد؟</b></div><span class="hp-btn"><i class="ph ph-plus"></i>خدمة جديدة</span></div>
+            <div class="hp-stats">
+              <div class="hp-stat" style="background:var(--blue);color:#fff"><i class="ph ph-wallet"></i><b>6,850 ج</b><small>إجمالي الأرباح</small></div>
+              <div class="hp-stat" style="background:var(--green);color:#0E0F13"><i class="ph ph-lock-key"></i><b>3,200 ج</b><small>محجوز لحين التسليم</small></div>
+              <div class="hp-stat" style="background:linear-gradient(135deg,#8F74EE,#6A4BDB);color:#fff"><i class="ph ph-star"></i><b>4.9</b><small>متوسط التقييم</small></div>
+            </div>
+            <div class="hp-cols">
+              <div class="hp-card"><b><i class="ph ph-flag-checkered"></i>مراحل التسليم</b>
+                <div class="hp-row"><i class="ph-fill ph-check-circle" style="color:#22B673"></i>تصميم الواجهات<span class="badge b-green">تم</span></div>
+                <div class="hp-row"><i class="ph ph-spinner-gap" style="color:var(--blue)"></i>برمجة المتجر<span class="badge b-blue">جارٍ</span></div>
+                <div class="hp-row"><i class="ph ph-circle-dashed" style="color:var(--muted)"></i>الإطلاق والتسليم<span class="badge">قريبًا</span></div>
+              </div>
+              <div class="hp-card hp-ai"><b><i class="ph-fill ph-sparkle" style="color:var(--brand)"></i>Teenlancers AI</b>
+                <div class="hp-bubble me">اقترح سعر لخدمتي</div>
+                <div class="hp-bubble">الأساسية 750 ج · المتوسطة 1,400 ج · المميزة 2,500 ج</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hp-float hp-f1"><div class="li-ic" style="background:var(--green-soft);color:#14945A"><i class="ph ph-coins"></i></div><div><b>تم تحرير 1,080 ج</b><small>لحساب ولي الأمر</small></div></div>
+      <div class="hp-float hp-f2"><div class="li-ic" style="background:var(--brand-soft);color:var(--brand)"><i class="ph-fill ph-sparkle"></i></div><div><b>Proposal جاهز</b><small>اتكتب بالـ AI في ثواني</small></div></div>
     </div>
   </div>
   <div class="hero-scallop"></div>
@@ -81,7 +123,7 @@
         <div><div style="font-size:24px;font-weight:700;line-height:1.3">حوّل اللي اتعلمته في 3C<br>لمشاريع ودخل حقيقي</div></div>
       </div>
       <div class="tile tile-green"><i class="ph ph-video-camera tile-ic"></i><div><div class="num">2</div><div class="lbl">جلسات كورس Live كل شهر</div></div></div>
-      <div class="tile tile-orange wavy"><i class="ph ph-lock-key tile-ic"></i><div><div class="num">100%</div><div class="lbl">من المدفوعات محجوزة في Escrow</div></div></div>
+      <div class="tile tile-orange wavy"><i class="ph ph-lock-key tile-ic"></i><div><div class="num">100%</div><div class="lbl">من المدفوعات محمية لحين التسليم</div></div></div>
       <div class="tile tile-yellow"><i class="ph ph-chat-centered-slash tile-ic"></i><div><div class="num">0</div><div class="lbl">تواصل خارج المنصة</div></div></div>
     </div>
   </div>
@@ -121,7 +163,7 @@
       </div>
       <div class="steps hidden" data-aud-panel="client">
         <div class="step"><div class="n">1</div><div><h4>انشر طلبك أو اشترِ خدمة جاهزة</h4><p>العنوان والوصف والميزانية وموعد التسليم.</p></div></div>
-        <div class="step"><div class="n">2</div><div><h4>اختار أفضل Proposal واعمل عقد</h4><p>حدد النطاق والمراحل، وادفع — المبلغ بيتحجز في Escrow.</p></div></div>
+        <div class="step"><div class="n">2</div><div><h4>اختار أفضل Proposal واعمل عقد</h4><p>حدد النطاق والمراحل، وادفع بأمان — المبلغ بيتحجز لحد ما تستلم.</p></div></div>
         <div class="step"><div class="n">3</div><div><h4>راجع التسليم وقيّم</h4><p>اقبل أو اطلب تعديل، والفلوس متتحررش غير بموافقتك.</p></div></div>
       </div>
     </div>
@@ -136,7 +178,7 @@
         <div class="mock-row"><span><i class="ph ph-circle-dashed muted"></i> الإطلاق والتسليم</span><span class="badge">800 ج</span></div>
         <div style="margin-top:16px"><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px"><span class="muted">تقدم المشروع</span><b>45%</b></div><div class="progress blue"><span style="width:45%"></span></div></div>
       </div>
-      <div class="mock-float" style="top:-22px;inset-inline-start:-10px"><div class="li-ic" style="background:var(--amber-soft);color:#A87300;width:36px;height:36px"><i class="ph ph-lock-key"></i></div>4,000 ج محجوزة في Escrow</div>
+      <div class="mock-float" style="top:-22px;inset-inline-start:-10px"><div class="li-ic" style="background:var(--amber-soft);color:#A87300;width:36px;height:36px"><i class="ph ph-lock-key"></i></div>4,000 ج محجوزة لحين التسليم</div>
       <div class="mock-float" style="bottom:-22px;inset-inline-end:0"><i class="ph-fill ph-star" style="color:var(--amber);font-size:20px"></i>تقييم متبادل بعد التسليم</div>
     </div>
   </div>
@@ -171,6 +213,38 @@
   </div>
 </section>
 
+
+<!-- AI -->
+<section class="section section-alt">
+  <div class="container split">
+    <div data-reveal>
+      <span class="kicker" style="background:var(--brand-soft);color:var(--brand)"><i class="ph-fill ph-sparkle"></i>Teenlancers AI</span>
+      <h2 style="font-size:clamp(28px,3.8vw,44px);line-height:1.25;margin-bottom:14px">مساعد ذكي جوه<br>لوحة التحكم</h2>
+      <p class="muted" style="max-width:460px">بيساعد الـ Teenager يشتغل أسرع ويتعلم أذكى، وبيساعد الـ Client يكتب طلب واضح ويلاقي الموهبة المناسبة.</p>
+      <ul class="check-list">
+        <li><i class="ph-fill ph-check-circle" style="color:var(--brand)"></i>يكتبلك وصف خدمة و Proposal في ثواني</li>
+        <li><i class="ph-fill ph-check-circle" style="color:var(--brand)"></i>يقترح أسعار مناسبة من بيانات السوق</li>
+        <li><i class="ph-fill ph-check-circle" style="color:var(--brand)"></i>يرشحلك الكورس والخطوة الجاية في رحلتك</li>
+      </ul>
+      <a href="register.html?role=teen#teen" class="btn btn-amber"><i class="ph-fill ph-sparkle"></i>جرّبه مجانًا</a>
+    </div>
+    <div data-reveal>
+      <div class="ai-demo">
+        <div class="ai-head" style="border-radius:24px 24px 0 0"><div class="ai-logo"><i class="ph-fill ph-sparkle"></i></div><div style="flex:1"><b>Teenlancers AI</b><small style="color:var(--muted);font-size:12.5px;display:block">مساعدك الذكي للشغل والتعلم</small></div></div>
+        <div class="ai-body" style="padding:18px">
+          <div class="ai-msg me">اكتبلي وصف خدمة Landing Page</div>
+          <div class="ai-msg bot">ده وصف مقترح، عدّله على حسب شغلك:<div class="ai-card">هعملك Landing Page سريعة ومتجاوبة تجيبلك عملاء.
+• تصميم عصري يعرض منتجك بوضوح
+• متجاوبة مع الموبايل والتابلت
+• تسليم الكود كامل مع شرح النشر</div></div>
+          <div class="ai-msg me">واقترح سعر</div>
+          <div class="ai-msg bot"><span class="ai-typing"><i></i><i></i><i></i></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- SAFETY -->
 <section class="section section-dark" id="safety">
   <div class="container">
@@ -181,10 +255,10 @@
     <div class="feat-grid" data-reveal>
       <div class="feat"><div class="cat-ic" style="background:var(--blue);color:#fff"><i class="ph ph-user-check"></i></div><h3>موافقة ولي الأمر</h3><p>ولي الأمر يوافق إلكترونيًا برابط OTP، والموافقة بتتحفظ كسجل ثابت.</p></div>
       <div class="feat"><div class="cat-ic" style="background:var(--green);color:var(--ink)"><i class="ph ph-chat-circle-slash"></i></div><h3>تواصل جوه المنصة بس</h3><p>فلترة آلية تمنع الأرقام والإيميلات والروابط الخارجية، مع زر إبلاغ وحظر.</p></div>
-      <div class="feat"><div class="cat-ic" style="background:var(--amber);color:var(--ink)"><i class="ph ph-vault"></i></div><h3>Escrow ومراحل دفع</h3><p>الفلوس بتتحجز لحد ما الـ Client يقبل التسليم، والمستحقات بتتحول لولي الأمر.</p></div>
+      <div class="feat"><div class="cat-ic" style="background:var(--amber);color:var(--ink)"><i class="ph ph-vault"></i></div><h3>دفع آمن على مراحل</h3><p>الفلوس بتتحجز لحد ما الـ Client يقبل التسليم، والمستحقات بتتحول لولي الأمر.</p></div>
       <div class="feat"><div class="cat-ic" style="background:var(--orange);color:#fff"><i class="ph ph-eye-slash"></i></div><h3>بيانات حساسة مخفية</h3><p>الاسم الكامل والسن والمحافظة مش بتظهر للـ Clients نهائيًا.</p></div>
       <div class="feat"><div class="cat-ic" style="background:var(--purple);color:#fff"><i class="ph ph-magnifying-glass-plus"></i></div><h3>مراجعة بشرية</h3><p>كل خدمة وبروفايل جديد بيتراجع من فريق المنصة قبل ما يظهر.</p></div>
-      <div class="feat"><div class="cat-ic" style="background:#fff;color:var(--ink)"><i class="ph ph-scales"></i></div><h3>حل النزاعات</h3><p>فريق الدعم يراجع المحادثات والتسليمات ويحكم بقرار مسجّل.</p></div>
+      <div class="feat"><div class="cat-ic" style="background:var(--surface);color:var(--ink)"><i class="ph ph-headset"></i></div><h3>تواصل مع الدعم</h3><p>فريق الدعم متاح يساعدك في أي مشكلة أو استفسار، ويرد عليك بسرعة.</p></div>
     </div>
   </div>
 </section>
@@ -195,8 +269,8 @@
     <div class="sec-head center" data-reveal><span class="kicker"><i class="ph ph-tag"></i>الأسعار</span><h2>التسجيل مجاني بالكامل</h2><p>بنكسب بس لما إنت تكسب: عمولة بسيطة على كل مرحلة بتتقبل.</p></div>
     <div class="grid g-3" data-reveal>
       <div class="price-card"><div class="cat-ic" style="background:var(--blue-soft);color:var(--blue);margin-bottom:16px"><i class="ph ph-student"></i></div><h3 style="font-size:20px">Teenager</h3><div style="font-size:44px;font-weight:700;margin:10px 0">مجانًا</div><ul class="check-list"><li><i class="ph-fill ph-check-circle"></i>بروفايل + Portfolio + شارة خريج 3C</li><li><i class="ph-fill ph-check-circle"></i>نشر خدمات وتقديم Proposals</li><li><i class="ph-fill ph-check-circle"></i>عمولة المنصة تُخصم عند تحرير المبلغ فقط</li></ul><a href="register.html?role=teen#teen" class="btn btn-light btn-block">أنشئ حسابك</a></div>
-      <div class="price-card featured"><div class="cat-ic" style="background:var(--amber);color:var(--ink);margin-bottom:16px"><i class="ph ph-graduation-cap"></i></div><h3 style="font-size:20px">برامج النمو</h3><div style="font-size:44px;font-weight:700;margin:10px 0">حسب البرنامج</div><ul class="check-list"><li><i class="ph-fill ph-check-circle" style="color:var(--amber)"></i>كورس Freelance Live مرتين شهريًا</li><li><i class="ph-fill ph-check-circle" style="color:var(--amber)"></i>استشارات تقنية 1:1</li><li><i class="ph-fill ph-check-circle" style="color:var(--amber)"></i>تسجيلات وشهادات حضور</li></ul><a href="course.html" class="btn btn-amber btn-block">اعرف التفاصيل</a></div>
-      <div class="price-card"><div class="cat-ic" style="background:var(--orange-soft);color:#D9461A;margin-bottom:16px"><i class="ph ph-buildings"></i></div><h3 style="font-size:20px">Client</h3><div style="font-size:44px;font-weight:700;margin:10px 0">مجانًا</div><ul class="check-list"><li><i class="ph-fill ph-check-circle"></i>نشر طلبات غير محدودة</li><li><i class="ph-fill ph-check-circle"></i>عقود بمراحل ودفع Escrow</li><li><i class="ph-fill ph-check-circle"></i>دعم وحل نزاعات من فريق المنصة</li></ul><a href="register.html?role=client#client" class="btn btn-light btn-block">انشر أول طلب</a></div>
+      <div class="price-card featured"><div class="cat-ic" style="background:var(--amber);color:var(--ink);margin-bottom:16px"><i class="ph ph-graduation-cap"></i></div><h3 style="font-size:20px">برامج النمو</h3><div style="font-size:44px;font-weight:700;margin:10px 0">حسب البرنامج</div><ul class="check-list"><li><i class="ph-fill ph-check-circle" style="color:var(--brand-2)"></i>كورس Freelance Live مرتين شهريًا</li><li><i class="ph-fill ph-check-circle" style="color:var(--brand-2)"></i>استشارات تقنية 1:1</li><li><i class="ph-fill ph-check-circle" style="color:var(--brand-2)"></i>تسجيلات وشهادات حضور</li></ul><a href="course.html" class="btn btn-amber btn-block">اعرف التفاصيل</a></div>
+      <div class="price-card"><div class="cat-ic" style="background:var(--orange-soft);color:#D9461A;margin-bottom:16px"><i class="ph ph-buildings"></i></div><h3 style="font-size:20px">Client</h3><div style="font-size:44px;font-weight:700;margin:10px 0">مجانًا</div><ul class="check-list"><li><i class="ph-fill ph-check-circle"></i>نشر طلبات غير محدودة</li><li><i class="ph-fill ph-check-circle"></i>عقود بمراحل ودفع آمن</li><li><i class="ph-fill ph-check-circle"></i>دعم مباشر من فريق المنصة</li></ul><a href="register.html?role=client#client" class="btn btn-light btn-block">انشر أول طلب</a></div>
     </div>
   </div>
 </section>
@@ -209,7 +283,7 @@
       <details open><summary>مين يقدر يسجل كـ Teenager؟<i class="ph ph-plus"></i></summary><p>خريجين 3C Coding School تحت 18 سنة. بنتحقق إنك خريج فعلي من قائمة الخريجين الرسمية.</p></details>
       <details><summary>ليه محتاج موافقة ولي الأمر؟<i class="ph ph-plus"></i></summary><p>علشان تقدر تنشر خدمات وتتعاقد وتستلم فلوس. تقدر تتصفح المنصة من أول لحظة، وباقي الخصائص بتتفعل بعد الموافقة.</p></details>
       <details><summary>إزاي بستلم فلوسي؟<i class="ph ph-plus"></i></summary><p>كل مرحلة يقبلها الـ Client بيتحرر مبلغها بعد خصم عمولة المنصة، وبيتحول لحساب ولي أمرك.</p></details>
-      <details><summary>أنا Client، إيه اللي يضمن جودة الشغل؟<i class="ph ph-plus"></i></summary><p>كل المواهب خريجين 3C، وكل خدمة بتتراجع قبل النشر، والفلوس متتحررش غير لما تقبل التسليم. ولو في خلاف، فريق المنصة بيحكم.</p></details>
+      <details><summary>أنا Client، إيه اللي يضمن جودة الشغل؟<i class="ph ph-plus"></i></summary><p>كل المواهب خريجين 3C، وكل خدمة بتتراجع قبل النشر، والفلوس متتحررش غير لما تقبل التسليم. ولو واجهتك أي مشكلة، فريق الدعم معاك.</p></details>
       <details><summary>ينفع أتواصل مع الـ Teenager برا المنصة؟<i class="ph ph-plus"></i></summary><p>لأ. حفاظًا على الأمان، التواصل كله بيتم من خلال الـ Chat الداخلي، ومشاركة أرقام أو إيميلات أو روابط خارجية ممنوعة.</p></details>
     </div>
   </div>
@@ -240,7 +314,7 @@
         <p class="muted" style="max-width:320px;font-size:14.5px">منصة فريلانس آمنة لخريجي 3C Coding School، بتجهّز جيل مصري منافس عالميًا.</p>
         <div class="socials"><a class="icon-btn" href="#" aria-label="Facebook"><i class="ph ph-facebook-logo"></i></a><a class="icon-btn" href="#" aria-label="Instagram"><i class="ph ph-instagram-logo"></i></a><a class="icon-btn" href="#" aria-label="LinkedIn"><i class="ph ph-linkedin-logo"></i></a><a class="icon-btn" href="#" aria-label="YouTube"><i class="ph ph-youtube-logo"></i></a></div>
       </div>
-      <div><h5>المنصة</h5><ul><li><a href="marketplace.html">تصفح الخدمات</a></li><li><a href="register.html?role=client#client">انشر طلب</a></li><li><a href="course.html">كورس الفريلانس</a></li><li><a href="consultations.html">الاستشارات</a></li></ul></div>
+      <div><h5>المنصة</h5><ul><li><a href="marketplace.html">تصفح الخدمات</a></li><li><a href="register.html?role=client#client">انشر طلب</a></li><li><a href="course.html">كورس الفريلانس</a></li><li><a href="consultations.html">الاستشارات</a></li><li><a href="blog.html">المدونة</a></li></ul></div>
       <div><h5>الحسابات</h5><ul><li><a href="login.html?role=teen#teen">دخول Teenager</a></li><li><a href="login.html?role=client#client">دخول Client</a></li><li><a href="login.html?role=admin#admin">دخول فريق المنصة</a></li><li><a href="guardian-consent.html">موافقة ولي الأمر</a></li></ul></div>
       <div><h5>الدعم</h5><ul><li><a href="#faq">الأسئلة الشائعة</a></li><li><a href="#">سياسة الخصوصية</a></li><li><a href="#">الشروط والأحكام</a></li><li><a href="#">Code of Conduct</a></li></ul></div>
     </div>
@@ -251,5 +325,8 @@
 <script src="assets/js/app.js"></script>
 <script src="assets/js/ui.js"></script>
 <script src="assets/js/platform.js"></script>
+<script src="assets/js/i18n-en.js"></script>
+<script src="assets/js/prefs.js"></script>
+<script src="assets/js/ai.js"></script>
 </body>
 </html>
