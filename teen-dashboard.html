@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة التحكم — Teenlancers</title>
+<link rel="icon" href="assets/img/logo-mark.png">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-role="teen" data-page="teen-dashboard.html">
+<div class="app">
+  <div class="main">
+    <div class="content">
+      <div class="page-head">
+        <div><p>صباح الخير،</p><h1>يوسف، جاهز لمشروع جديد؟</h1></div>
+        <div style="display:flex;gap:8px"><a href="jobs.html" class="btn btn-light"><i class="ph ph-briefcase"></i>تصفح الطلبات</a><a href="create-gig.html" class="btn btn-dark"><i class="ph ph-plus"></i>خدمة جديدة</a></div>
+      </div>
+
+      <div class="notice n-amber" style="margin-bottom:16px"><i class="ph ph-hourglass-medium"></i><div style="flex:1"><b>في انتظار موافقة ولي الأمر.</b> بعتنا رابط لـ «الأب» على رقم 010•••789. نشر الخدمات واستلام الفلوس هيتفعلوا بعد الموافقة.</div><a href="#" class="btn btn-xs btn-light" data-toast="تم إعادة إرسال الرابط لولي الأمر">إعادة الإرسال</a></div>
+
+      <div class="offer" style="margin-bottom:20px">
+        <div class="ring"></div>
+        <div class="o-ic"><i class="ph ph-video-camera"></i></div>
+        <div style="position:relative"><h4>كورس Freelance for Teenagers — الجلسة القادمة</h4><p>السبت 19 ديسمبر · 6:00 م بتوقيت القاهرة · فاضل 14 مكان</p></div>
+        <div class="o-act" style="position:relative"><a href="course.html" class="btn btn-amber btn-sm">احجز مكانك</a><button class="btn btn-sm" style="color:#fff" onclick="this.closest('.offer').remove()"><i class="ph ph-x"></i></button></div>
+      </div>
+
+      <div class="grid g-4" style="margin-bottom:16px">
+        <div class="stat" style="background:var(--blue);color:#fff"><div class="s-ic"><i class="ph ph-wallet"></i></div><span class="s-trend"><i class="ph ph-trend-up"></i>+18%</span><div><div class="s-val">6,850 ج</div><div class="s-lbl">إجمالي الأرباح</div></div></div>
+        <div class="stat" style="background:var(--green)"><div class="s-ic"><i class="ph ph-lock-key"></i></div><div><div class="s-val">3,200 ج</div><div class="s-lbl">محجوز في Escrow</div></div></div>
+        <div class="stat" style="background:var(--yellow)"><div class="s-ic"><i class="ph ph-handshake"></i></div><div><div class="s-val">3</div><div class="s-lbl">عقود نشطة</div></div></div>
+        <div class="stat white"><div class="s-ic"><i class="ph ph-star" style="color:var(--amber)"></i></div><div><div class="s-val">4.9</div><div class="s-lbl muted">تقييمك (38)</div></div></div>
+      </div>
+
+      <div class="grid g-main" style="margin-bottom:16px">
+        <div class="card">
+          <div class="card-head"><h3><i class="ph ph-chart-bar"></i>الأرباح الشهرية</h3><div class="tabs-pill" style="padding:3px"><button class="active" style="padding:6px 14px;font-size:13px">6 شهور</button><button style="padding:6px 14px;font-size:13px">سنة</button></div></div>
+          <div class="bars">
+            <div class="b"><span style="height:30%"></span><small>يوليو</small></div>
+            <div class="b"><span style="height:45%"></span><small>أغسطس</small></div>
+            <div class="b"><span style="height:38%"></span><small>سبتمبر</small></div>
+            <div class="b"><span style="height:62%"></span><small>أكتوبر</small></div>
+            <div class="b"><span style="height:55%"></span><small>نوفمبر</small></div>
+            <div class="b hi"><span style="height:88%"></span><small>ديسمبر</small></div>
+          </div>
+          <p class="muted" style="font-size:13px;margin-top:12px"><i class="ph ph-bank"></i> المستحقات بتتحول لحساب ولي الأمر بعد قبول كل مرحلة.</p>
+        </div>
+        <div class="card" style="display:flex;flex-direction:column">
+          <div class="card-head"><h3><i class="ph ph-user-circle"></i>اكتمال البروفايل</h3></div>
+          <div style="display:flex;align-items:center;gap:18px;margin-bottom:16px"><div class="ring-prog" style="--p:68"><b>68%</b></div><p class="muted" style="font-size:14px">البروفايل الكامل بيجيب طلبات أكتر بـ 3 أضعاف.</p></div>
+          <div class="list" style="flex:1">
+            <div class="list-item"><i class="ph-fill ph-check-circle" style="color:#14945A;font-size:20px"></i><div class="grow"><h5>ربط حساب 3C</h5></div></div>
+            <div class="list-item"><i class="ph ph-circle-dashed muted" style="font-size:20px"></i><div class="grow"><h5>أضف 3 مشاريع للـ Portfolio</h5></div><a href="profile.html" class="btn btn-xs btn-light">أضف</a></div>
+            <div class="list-item"><i class="ph ph-circle-dashed muted" style="font-size:20px"></i><div class="grow"><h5>اكتب نبذة عنك</h5></div><a href="profile.html" class="btn btn-xs btn-light">اكتب</a></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid g-main">
+        <div class="card">
+          <div class="card-head"><h3><i class="ph ph-handshake"></i>العقود النشطة</h3><a href="contract.html" class="link">عرض الكل<i class="ph ph-arrow-left"></i></a></div>
+          <div class="table-wrap" style="border:0">
+            <table class="table" style="min-width:560px">
+              <thead><tr><th>المشروع</th><th>الـ Client</th><th>المرحلة</th><th>المبلغ</th><th>الحالة</th></tr></thead>
+              <tbody>
+                <tr onclick="location.href='contract.html'" style="cursor:pointer"><td><b>متجر إلكتروني لمخبز</b></td><td>Nile Digital</td><td>2 من 3</td><td>4,000 ج</td><td><span class="badge b-blue">جارٍ التنفيذ</span></td></tr>
+                <tr onclick="location.href='contract.html'" style="cursor:pointer"><td><b>Landing Page لكافيه</b></td><td>Bean House</td><td>1 من 1</td><td>1,400 ج</td><td><span class="badge b-amber">قيد المراجعة</span></td></tr>
+                <tr onclick="location.href='contract.html'" style="cursor:pointer"><td><b>تحسين سرعة موقع</b></td><td>هالة للتصميم</td><td>1 من 2</td><td>800 ج</td><td><span class="badge b-orange">طلب تعديل</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3><i class="ph ph-calendar"></i>مواعيدك القادمة</h3></div>
+          <div class="list">
+            <div class="list-item"><div class="li-ic" style="background:var(--blue-soft);color:var(--blue)"><i class="ph ph-video-camera"></i></div><div class="grow"><h5>كورس الفريلانس — الجلسة 3</h5><small>السبت 19 ديسمبر · 6:00 م</small></div></div>
+            <div class="list-item"><div class="li-ic" style="background:var(--amber-soft);color:#A87300"><i class="ph ph-lightbulb"></i></div><div class="grow"><h5>استشارة: تسعير المشروع</h5><small>الثلاثاء 22 ديسمبر · 5:00 م</small></div></div>
+            <div class="list-item"><div class="li-ic" style="background:var(--orange-soft);color:#D9461A"><i class="ph ph-flag-checkered"></i></div><div class="grow"><h5>تسليم مرحلة «برمجة المتجر»</h5><small>الخميس 24 ديسمبر</small></div></div>
+          </div>
+          <a href="consultations.html" class="btn btn-light btn-block btn-sm" style="margin-top:10px"><i class="ph ph-plus"></i>احجز استشارة</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة تحكم الـ Client — Teenlancers</title>
+<link rel="icon" href="assets/img/logo-mark.png">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-role="client" data-page="client-dashboard.html">
+<div class="app"><div class="main"><div class="content">
+  <div class="page-head">
+    <div><p>مرحبًا سارة،</p><h1>تابع طلباتك وعقودك</h1></div>
+    <div style="display:flex;gap:8px"><a href="marketplace.html" class="btn btn-light"><i class="ph ph-magnifying-glass"></i>تصفح المواهب</a><a href="post-job.html" class="btn btn-dark"><i class="ph ph-plus"></i>انشر طلبًا</a></div>
+  </div>
+
+  <div class="grid g-4" style="margin-bottom:16px">
+    <div class="stat" style="background:var(--orange);color:#fff"><div class="s-ic"><i class="ph ph-briefcase"></i></div><div><div class="s-val">4</div><div class="s-lbl">طلبات مفتوحة</div></div></div>
+    <div class="stat" style="background:var(--blue);color:#fff"><div class="s-ic"><i class="ph ph-handshake"></i></div><div><div class="s-val">3</div><div class="s-lbl">عقود نشطة</div></div></div>
+    <div class="stat" style="background:var(--yellow)"><div class="s-ic"><i class="ph ph-lock-key"></i></div><div><div class="s-val">6,300 ج</div><div class="s-lbl">محجوز في Escrow</div></div></div>
+    <div class="stat white"><div class="s-ic"><i class="ph ph-paper-plane-tilt" style="color:var(--blue)"></i></div><div><div class="s-val">19</div><div class="s-lbl muted">عرض جديد</div></div></div>
+  </div>
+
+  <div class="grid g-main" style="margin-bottom:16px">
+    <div class="card">
+      <div class="card-head"><h3><i class="ph ph-paper-plane-tilt"></i>عروض على «متجر إلكتروني لمحل ملابس»</h3><span class="badge b-blue">7 عروض</span></div>
+      <div class="list">
+        <div class="list-item" style="flex-wrap:wrap">
+          <div class="avatar av-blue">ي</div>
+          <div class="grow"><h5>يوسف.dev <span class="grad-badge" style="margin-inline-start:6px"><img src="assets/img/logo-mark.png" alt="">3C</span></h5><small><span class="rating"><i class="ph-fill ph-star"></i>4.9</span> · 45 مشروع · 14 يوم</small></div>
+          <b style="font-size:16px">3,200 ج</b>
+          <div style="display:flex;gap:6px"><a href="profile.html" class="btn btn-light btn-xs">البروفايل</a><a href="contract.html?as=client" class="btn btn-dark btn-xs">قبول وتعاقد</a></div>
+        </div>
+        <div class="list-item" style="flex-wrap:wrap">
+          <div class="avatar av-amber">م</div>
+          <div class="grow"><h5>مريم Web <span class="grad-badge" style="margin-inline-start:6px"><img src="assets/img/logo-mark.png" alt="">3C</span></h5><small><span class="rating"><i class="ph-fill ph-star"></i>4.9</span> · 26 مشروع · 12 يوم</small></div>
+          <b style="font-size:16px">3,500 ج</b>
+          <div style="display:flex;gap:6px"><a href="profile.html" class="btn btn-light btn-xs">البروفايل</a><a href="contract.html?as=client" class="btn btn-dark btn-xs">قبول وتعاقد</a></div>
+        </div>
+        <div class="list-item" style="flex-wrap:wrap">
+          <div class="avatar av-dark">ز</div>
+          <div class="grow"><h5>زياد Py <span class="grad-badge" style="margin-inline-start:6px"><img src="assets/img/logo-mark.png" alt="">3C</span></h5><small><span class="rating"><i class="ph-fill ph-star"></i>4.8</span> · 14 مشروع · 18 يوم</small></div>
+          <b style="font-size:16px">2,700 ج</b>
+          <div style="display:flex;gap:6px"><a href="profile.html" class="btn btn-light btn-xs">البروفايل</a><a href="contract.html?as=client" class="btn btn-dark btn-xs">قبول وتعاقد</a></div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3><i class="ph ph-bell"></i>محتاج تتحرك</h3></div>
+      <div class="list">
+        <div class="list-item"><div class="li-ic" style="background:var(--amber-soft);color:#A87300"><i class="ph ph-package"></i></div><div class="grow"><h5>Landing Page لكافيه — تسليم جديد</h5><small>راجع واقبل أو اطلب تعديل</small></div><a href="contract.html?as=client" class="btn btn-xs btn-dark">مراجعة</a></div>
+        <div class="list-item"><div class="li-ic" style="background:var(--blue-soft);color:var(--blue)"><i class="ph ph-chat-circle-dots"></i></div><div class="grow"><h5>رسالتين جداد من يوسف</h5><small>منذ 10 دقائق</small></div><a href="messages.html?as=client" class="btn btn-xs btn-light">رد</a></div>
+        <div class="list-item"><div class="li-ic" style="background:var(--green-soft);color:#14945A"><i class="ph ph-star"></i></div><div class="grow"><h5>قيّم «تحسين سرعة موقع»</h5><small>العقد اتقفل</small></div><button class="btn btn-xs btn-light" data-toast="شكرًا على تقييمك">قيّم</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h3><i class="ph ph-briefcase"></i>طلباتي</h3><a href="post-job.html" class="link">طلب جديد<i class="ph ph-plus"></i></a></div>
+    <div class="table-wrap" style="border:0">
+      <table class="table">
+        <thead><tr><th>الطلب</th><th>التصنيف</th><th>الميزانية</th><th>العروض</th><th>الحالة</th><th></th></tr></thead>
+        <tbody>
+          <tr><td><b>متجر إلكتروني لمحل ملابس</b></td><td>تطوير المواقع</td><td>2,500 – 4,000 ج</td><td>7</td><td><span class="badge b-blue">يستقبل عروض</span></td><td class="actions"><button class="icon-btn"><i class="ph ph-eye"></i></button><button class="icon-btn"><i class="ph ph-pencil-simple"></i></button></td></tr>
+          <tr><td><b>متجر إلكتروني لمخبز «فينو»</b></td><td>تطوير المواقع</td><td>4,000 ج</td><td>—</td><td><span class="badge b-green">عقد نشط</span></td><td class="actions"><a href="contract.html?as=client" class="icon-btn"><i class="ph ph-arrow-up-left"></i></a></td></tr>
+          <tr><td><b>Chatbot لخدمة العملاء</b></td><td>AI والأتمتة</td><td>1,500 ج</td><td>4</td><td><span class="badge b-blue">يستقبل عروض</span></td><td class="actions"><button class="icon-btn"><i class="ph ph-eye"></i></button><button class="icon-btn"><i class="ph ph-pencil-simple"></i></button></td></tr>
+          <tr><td><b>فحص أمان للموقع</b></td><td>Cybersecurity</td><td>700 ج</td><td>3</td><td><span class="badge">مسودة</span></td><td class="actions"><button class="icon-btn"><i class="ph ph-pencil-simple"></i></button></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div></div></div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

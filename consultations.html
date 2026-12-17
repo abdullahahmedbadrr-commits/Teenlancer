@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الاستشارات التقنية — Teenlancers</title>
+<link rel="icon" href="assets/img/logo-mark.png">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-role="teen" data-page="consultations.html">
+<div class="app"><div class="main"><div class="content">
+  <div class="page-head"><div><h1>الاستشارات التقنية</h1><p>احجز جلسة 1:1 مع Consultant يساعدك تنفذ مشروعك الخاص.</p></div></div>
+
+  <div class="tabs" data-tabs="#cons-panels">
+    <button class="active" data-tab="c-book"><i class="ph ph-calendar-plus"></i>حجز جديد</button>
+    <button data-tab="c-mine"><i class="ph ph-list-checks"></i>حجوزاتي</button>
+  </div>
+
+  <div id="cons-panels">
+    <div class="tab-panel active" id="c-book">
+      <div class="grid g-side" style="align-items:start">
+        <div>
+          <div class="card" style="margin-bottom:16px">
+            <div class="card-head"><h3><span class="badge b-dark">1</span>اختار موضوع الاستشارة</h3></div>
+            <div class="option-grid">
+              <div class="option"><input type="radio" name="topic" id="t1" checked><label for="t1"><i class="ph ph-compass" style="color:var(--ink)"></i>تخطيط مشروع</label></div>
+              <div class="option"><input type="radio" name="topic" id="t2"><label for="t2"><i class="ph ph-globe" style="color:var(--blue)"></i>المواقع</label></div>
+              <div class="option"><input type="radio" name="topic" id="t3"><label for="t3"><i class="ph ph-device-mobile" style="color:#14945A"></i>التطبيقات</label></div>
+              <div class="option"><input type="radio" name="topic" id="t4"><label for="t4"><i class="ph ph-game-controller" style="color:#D9461A"></i>الألعاب</label></div>
+              <div class="option"><input type="radio" name="topic" id="t5"><label for="t5"><i class="ph ph-robot" style="color:#6345E0"></i>AI والأتمتة</label></div>
+              <div class="option"><input type="radio" name="topic" id="t6"><label for="t6"><i class="ph ph-shield-check" style="color:#A87300"></i>Cybersecurity</label></div>
+            </div>
+            <div class="field" style="margin-top:16px;margin-bottom:0"><label>وصف مختصر لمشروعك وطلبك</label><textarea class="textarea" placeholder="مثلًا: عندي فكرة تطبيق لمذاكرة الثانوية وعايز أعرف أبدأ منين وأختار أنهي تقنية..."></textarea></div>
+          </div>
+
+          <div class="card" style="margin-bottom:16px">
+            <div class="card-head"><h3><span class="badge b-dark">2</span>اختار الـ Consultant</h3></div>
+            <div class="grid g-3">
+              <div class="option"><input type="radio" name="cons" id="k1" checked><label for="k1" style="align-items:center;text-align:center"><div class="avatar av-lg av-blue">ط</div>م. طارق سامي<small>Full-Stack · 8 سنين خبرة</small><span class="rating"><i class="ph-fill ph-star"></i>4.9</span></label></div>
+              <div class="option"><input type="radio" name="cons" id="k2"><label for="k2" style="align-items:center;text-align:center"><div class="avatar av-lg av-purple">د</div>د. دينا فؤاد<small>AI & Data · 6 سنين</small><span class="rating"><i class="ph-fill ph-star"></i>5.0</span></label></div>
+              <div class="option"><input type="radio" name="cons" id="k3"><label for="k3" style="align-items:center;text-align:center"><div class="avatar av-lg av-orange">ح</div>م. حسام علي<small>Game Dev · 5 سنين</small><span class="rating"><i class="ph-fill ph-star"></i>4.8</span></label></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><h3><span class="badge b-dark">3</span>اختار الموعد</h3><div style="display:flex;align-items:center;gap:8px"><button class="icon-btn" style="width:34px;height:34px"><i class="ph ph-caret-right"></i></button><b>ديسمبر 2026</b><button class="icon-btn" style="width:34px;height:34px"><i class="ph ph-caret-left"></i></button></div></div>
+            <div class="grid g-2" style="gap:24px">
+              <div class="cal" id="cal"></div>
+              <div>
+                <p style="font-weight:600;margin-bottom:10px">المواعيد المتاحة · الثلاثاء 22 ديسمبر</p>
+                <div class="slots">
+                  <button class="slot">3:00 م</button><button class="slot" disabled>4:00 م</button><button class="slot sel">5:00 م</button>
+                  <button class="slot">6:00 م</button><button class="slot" disabled>7:00 م</button><button class="slot">8:00 م</button>
+                </div>
+                <p class="muted" style="font-size:12.5px;margin-top:10px"><i class="ph ph-globe-hemisphere-east"></i> بتوقيت القاهرة · مدة الجلسة 45 دقيقة</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside style="position:sticky;top:90px">
+          <div class="card">
+            <h3 style="font-size:17px;margin-bottom:12px">ملخص الحجز</h3>
+            <div class="kv"><span>الموضوع</span><b>تخطيط مشروع</b></div>
+            <div class="kv"><span>الـ Consultant</span><b>م. طارق سامي</b></div>
+            <div class="kv"><span>الموعد</span><b>الثلاثاء 22 ديسمبر · 5:00 م</b></div>
+            <div class="kv"><span>المدة</span><b>45 دقيقة</b></div>
+            <div class="kv" style="font-size:16px"><span>الإجمالي</span><b>350 ج</b></div>
+            <button class="btn btn-dark btn-block" style="margin-top:14px" data-toast="تم تأكيد الحجز! هيوصلك تأكيد وتذكير"><i class="ph ph-credit-card"></i>ادفع وأكّد الحجز</button>
+            <div class="notice n-blue" style="margin-top:12px;font-size:13px"><i class="ph ph-arrow-u-up-left"></i><div>الإلغاء قبل الموعد بـ 24 ساعة يرجّع المبلغ كامل حسب السياسة.</div></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="c-mine">
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>الموضوع</th><th>الـ Consultant</th><th>الموعد</th><th>الحالة</th><th></th></tr></thead>
+          <tbody>
+            <tr><td><b>تسعير المشروع</b></td><td>م. طارق سامي</td><td>22 ديسمبر · 5:00 م</td><td><span class="badge b-blue">مؤكد</span></td><td><button class="btn btn-xs btn-dark"><i class="ph ph-video-camera"></i>دخول الجلسة</button></td></tr>
+            <tr><td><b>تخطيط تطبيق مذاكرة</b></td><td>د. دينا فؤاد</td><td>10 ديسمبر · 6:00 م</td><td><span class="badge b-green">تمت</span></td><td><button class="btn btn-xs btn-light" data-open="notes-modal"><i class="ph ph-notepad"></i>الملاحظات</button></td></tr>
+            <tr><td><b>اختيار Game Engine</b></td><td>م. حسام علي</td><td>2 ديسمبر · 4:00 م</td><td><span class="badge b-red">ملغية</span></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted" style="font-size:13px;margin-top:12px">حالات الحجز: مطلوب ← مؤكد ← تمت ← ملغية / لم يحضر</p>
+    </div>
+  </div>
+</div></div></div>
+
+<div class="modal" id="notes-modal"><div class="modal-card">
+  <div class="mh"><h3>ملاحظات وتوصيات الجلسة</h3><button class="icon-btn" data-close><i class="ph ph-x"></i></button></div>
+  <p class="muted" style="font-size:14px;margin-bottom:12px">من د. دينا فؤاد · 10 ديسمبر</p>
+  <ul class="check-list" style="margin:0 0 16px"><li><i class="ph-fill ph-check-circle"></i>ابدأ بـ MVP فيه 3 خصائص بس</li><li><i class="ph-fill ph-check-circle"></i>استخدم Flutter + Firebase للنسخة الأولى</li><li><i class="ph-fill ph-check-circle"></i>اعمل استبيان لـ 20 طالب قبل البرمجة</li></ul>
+  <p style="font-weight:600;margin-bottom:6px">قيّم الجلسة</p>
+  <div style="display:flex;gap:4px;font-size:30px;color:var(--amber);margin-bottom:14px"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div>
+  <button class="btn btn-dark btn-block" data-close data-toast="شكرًا على تقييمك">إرسال التقييم</button>
+</div></div>
+<script src="assets/js/app.js"></script>
+<script>
+  const cal = document.getElementById('cal'); const d = ['ح','ن','ث','ر','خ','ج','س'];
+  let h = d.map(x => `<div class="dow">${x}</div>`).join('');
+  for (let i = 0; i < 2; i++) h += '<button class="off"></button>';
+  const avail = [18,20,21,22,24,27,28,29,31];
+  for (let i = 1; i <= 31; i++) h += `<button class="${i < 17 ? 'off' : ''} ${avail.includes(i) ? 'avail' : ''} ${i === 22 ? 'sel' : ''}">${i}</button>`;
+  cal.innerHTML = h;
+</script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تسجيل الدخول — Teenlancers</title>
+<link rel="icon" href="assets/img/logo-mark.png">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="auth">
+  <aside class="auth-side">
+    <div class="ring"></div><div class="orb"></div>
+    <a href="index.html" style="position:relative;z-index:1"><img src="assets/img/logo-light.png" alt="Teenlancers" style="height:30px;width:auto"></a>
+    <div style="position:relative;z-index:1">
+      <span class="badge" style="background:rgba(255,255,255,.1);color:#fff;margin-bottom:18px"><i class="ph ph-seal-check"></i>مجتمع خريجي 3C Coding School</span>
+      <h2>دخول واحد،<br>ثلاث واجهات مصممة لك.</h2>
+      <p style="color:#B9BDC8;margin-top:14px;max-width:420px">Teenager يعرض شغله، Client يلاقي موهبة، وفريق المنصة يحمي الكل.</p>
+    </div>
+    <div class="auth-quote">
+      <div style="display:flex;gap:12px;align-items:center;margin-bottom:12px"><div class="li-ic" style="background:var(--amber);color:var(--ink)"><i class="ph ph-shield-check"></i></div><b>حسابك محمي</b></div>
+      <p style="color:#C3C7D1;font-size:14px">جلسات آمنة، تحقق برسالة OTP، وتشفير كامل لبياناتك. فريق المنصة يستخدم تحقق ثنائي إجباري.</p>
+    </div>
+  </aside>
+
+  <main class="auth-main">
+    <div class="auth-card">
+      <a href="index.html" class="btn btn-ghost btn-sm" style="margin-bottom:18px;padding:0 10px"><i class="ph ph-arrow-right"></i>الرجوع للرئيسية</a>
+      <h1 id="login-title">أهلًا بيك يا بطل</h1>
+      <p class="muted" id="login-sub">سجّل دخولك لحساب الـ Teenager وابدأ تكسب من مهاراتك.</p>
+
+      <div class="role-tabs" role="tablist">
+        <button class="role-tab active" data-role="teen" type="button"><i class="ph ph-student"></i>Teenager</button>
+        <button class="role-tab" data-role="client" type="button"><i class="ph ph-briefcase"></i>Client</button>
+        <button class="role-tab" data-role="admin" type="button"><i class="ph ph-shield-star"></i>فريق المنصة</button>
+      </div>
+
+      <div class="tabs-pill" style="width:100%;margin-bottom:20px">
+        <button class="active" style="flex:1;justify-content:center" data-login-mode="email" type="button"><i class="ph ph-envelope-simple"></i>بالإيميل</button>
+        <button style="flex:1;justify-content:center" data-login-mode="phone" type="button"><i class="ph ph-device-mobile"></i>بالموبايل (OTP)</button>
+      </div>
+
+      <form id="login-form" novalidate>
+        <div id="mode-email">
+          <div class="field"><label for="em">البريد الإلكتروني</label><div class="input-icon"><i class="ph ph-at"></i><input id="em" class="input ltr" type="email" placeholder="name@example.com" style="text-align:right"></div></div>
+          <div class="field"><label for="pw" style="display:flex;justify-content:space-between">كلمة المرور <a href="#" class="muted" style="font-weight:500;font-size:13px">نسيت كلمة المرور؟</a></label><div class="input-icon"><i class="ph ph-lock-simple"></i><input id="pw" class="input" type="password" placeholder="••••••••"><button type="button" class="trail" data-eye aria-label="إظهار"><i class="ph ph-eye"></i></button></div></div>
+        </div>
+        <div id="mode-phone" class="hidden">
+          <div class="field"><label for="ph">رقم الموبايل</label><div class="input-icon"><i class="ph ph-phone"></i><input id="ph" class="input ltr" type="tel" placeholder="01x xxxx xxxx" style="text-align:right"></div><span class="hint">هنبعتلك كود تحقق من 6 أرقام في رسالة SMS.</span></div>
+        </div>
+
+        <div id="mfa-note" class="notice n-blue hidden" style="margin-bottom:16px"><i class="ph ph-fingerprint"></i><div><b>تحقق ثنائي مطلوب</b><br>بعد كلمة المرور هيُطلب منك كود من تطبيق المصادقة.</div></div>
+
+        <label class="checkbox" style="margin-bottom:20px"><input type="checkbox" checked>تذكرني على هذا الجهاز</label>
+        <button class="btn btn-dark btn-block" type="submit">تسجيل الدخول<i class="ph ph-arrow-left"></i></button>
+      </form>
+
+      <div id="social-login">
+        <div class="divider">أو</div>
+        <div class="grid g-2">
+          <button class="btn btn-light" type="button"><i class="ph ph-google-logo"></i>Google</button>
+          <button class="btn btn-light" type="button"><i class="ph ph-apple-logo"></i>Apple</button>
+        </div>
+      </div>
+      <p id="signup-line" class="center muted" style="margin-top:24px;font-size:14.5px">لسه معندكش حساب؟ <a href="register.html" style="color:var(--blue);font-weight:600">أنشئ حساب مجاني</a></p>
+    </div>
+  </main>
+</div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

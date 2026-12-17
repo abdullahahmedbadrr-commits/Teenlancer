@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الطلبات المتاحة — Teenlancers</title>
+<link rel="icon" href="assets/img/logo-mark.png">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-role="teen" data-page="jobs.html">
+<div class="app"><div class="main"><div class="content">
+  <div class="page-head"><div><h1>الطلبات المتاحة</h1><p>طلبات من Clients موثقين، مترشحة حسب مهاراتك.</p></div><span class="pill-stat"><i class="ph ph-paper-plane-tilt"></i>متبقي لك 8 عروض هذا الشهر</span></div>
+  <div class="filter-bar" data-target="#jobs" style="margin-bottom:18px">
+    <button class="chip active" data-filter="all">الكل</button>
+    <button class="chip" data-filter="web"><i class="ph ph-globe"></i>مواقع</button>
+    <button class="chip" data-filter="apps"><i class="ph ph-device-mobile"></i>تطبيقات</button>
+    <button class="chip" data-filter="games"><i class="ph ph-game-controller"></i>ألعاب</button>
+    <button class="chip" data-filter="ai"><i class="ph ph-robot"></i>AI</button>
+    <button class="chip" data-filter="cyber"><i class="ph ph-shield-check"></i>Cybersecurity</button>
+  </div>
+  <div class="grid g-2" id="jobs">
+        <div class="card" data-cat="web" style="display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start"><div><span class="badge b-blue" style="margin-bottom:8px">تطوير المواقع</span><h3 style="font-size:17px;line-height:1.5">متجر إلكتروني لمحل ملابس صغير</h3></div><button class="icon-btn fav" style="flex-shrink:0" aria-label="حفظ"><i class="ph ph-bookmark-simple"></i></button></div>
+          <p class="muted" style="font-size:14px">محتاجين حد يساعدنا ننفذ المشروع ده بجودة عالية وفي الوقت المحدد، مع تواصل مستمر وتسليم على مراحل.</p>
+          <div class="skill-tags"><span class="badge">React</span><span class="badge">Payment</span></div>
+          <div style="display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;color:var(--muted)"><span><i class="ph ph-buildings"></i> Nile Digital</span><span><i class="ph ph-coins"></i> 2,500 – 4,000 ج</span><span><i class="ph ph-clock"></i> 14 يوم</span><span><i class="ph ph-users"></i> 7 عروض</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid var(--line-2)"><small class="muted">منذ ساعتين</small><button class="btn btn-dark btn-sm" data-open="proposal-modal"><i class="ph ph-paper-plane-tilt"></i>قدّم عرضك</button></div>
+        </div>
+        <div class="card" data-cat="ai" style="display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start"><div><span class="badge b-purple" style="margin-bottom:8px">AI والأتمتة</span><h3 style="font-size:17px;line-height:1.5">Chatbot يرد على أسئلة العملاء على الموقع</h3></div><button class="icon-btn fav" style="flex-shrink:0" aria-label="حفظ"><i class="ph ph-bookmark-simple"></i></button></div>
+          <p class="muted" style="font-size:14px">محتاجين حد يساعدنا ننفذ المشروع ده بجودة عالية وفي الوقت المحدد، مع تواصل مستمر وتسليم على مراحل.</p>
+          <div class="skill-tags"><span class="badge">Python</span><span class="badge">OpenAI</span></div>
+          <div style="display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;color:var(--muted)"><span><i class="ph ph-buildings"></i> Smart Clinic</span><span><i class="ph ph-coins"></i> 1,000 – 1,800 ج</span><span><i class="ph ph-clock"></i> 7 أيام</span><span><i class="ph ph-users"></i> 4 عروض</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid var(--line-2)"><small class="muted">منذ 5 ساعات</small><button class="btn btn-dark btn-sm" data-open="proposal-modal"><i class="ph ph-paper-plane-tilt"></i>قدّم عرضك</button></div>
+        </div>
+        <div class="card" data-cat="games" style="display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start"><div><span class="badge b-orange" style="margin-bottom:8px">الألعاب</span><h3 style="font-size:17px;line-height:1.5">لعبة ويب تعليمية لتعليم الحروف للأطفال</h3></div><button class="icon-btn fav" style="flex-shrink:0" aria-label="حفظ"><i class="ph ph-bookmark-simple"></i></button></div>
+          <p class="muted" style="font-size:14px">محتاجين حد يساعدنا ننفذ المشروع ده بجودة عالية وفي الوقت المحدد، مع تواصل مستمر وتسليم على مراحل.</p>
+          <div class="skill-tags"><span class="badge">Phaser</span><span class="badge">JS</span></div>
+          <div style="display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;color:var(--muted)"><span><i class="ph ph-buildings"></i> Kids Academy</span><span><i class="ph ph-coins"></i> 3,000 ج</span><span><i class="ph ph-clock"></i> 21 يوم</span><span><i class="ph ph-users"></i> 11 عروض</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid var(--line-2)"><small class="muted">أمس</small><button class="btn btn-dark btn-sm" data-open="proposal-modal"><i class="ph ph-paper-plane-tilt"></i>قدّم عرضك</button></div>
+        </div>
+        <div class="card" data-cat="apps" style="display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start"><div><span class="badge b-green" style="margin-bottom:8px">التطبيقات</span><h3 style="font-size:17px;line-height:1.5">Prototype لتطبيق توصيل طلبات</h3></div><button class="icon-btn fav" style="flex-shrink:0" aria-label="حفظ"><i class="ph ph-bookmark-simple"></i></button></div>
+          <p class="muted" style="font-size:14px">محتاجين حد يساعدنا ننفذ المشروع ده بجودة عالية وفي الوقت المحدد، مع تواصل مستمر وتسليم على مراحل.</p>
+          <div class="skill-tags"><span class="badge">Flutter</span><span class="badge">Figma</span></div>
+          <div style="display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;color:var(--muted)"><span><i class="ph ph-buildings"></i> FastBite</span><span><i class="ph ph-coins"></i> 1,500 ج</span><span><i class="ph ph-clock"></i> 10 أيام</span><span><i class="ph ph-users"></i> 5 عروض</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid var(--line-2)"><small class="muted">أمس</small><button class="btn btn-dark btn-sm" data-open="proposal-modal"><i class="ph ph-paper-plane-tilt"></i>قدّم عرضك</button></div>
+        </div>
+        <div class="card" data-cat="cyber" style="display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start"><div><span class="badge b-amber" style="margin-bottom:8px">Cybersecurity</span><h3 style="font-size:17px;line-height:1.5">فحص أمان أساسي لموقع ووردبريس</h3></div><button class="icon-btn fav" style="flex-shrink:0" aria-label="حفظ"><i class="ph ph-bookmark-simple"></i></button></div>
+          <p class="muted" style="font-size:14px">محتاجين حد يساعدنا ننفذ المشروع ده بجودة عالية وفي الوقت المحدد، مع تواصل مستمر وتسليم على مراحل.</p>
+          <div class="skill-tags"><span class="badge">OWASP</span><span class="badge">WordPress</span></div>
+          <div style="display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;color:var(--muted)"><span><i class="ph ph-buildings"></i> هالة للتصميم</span><span><i class="ph ph-coins"></i> 700 ج</span><span><i class="ph ph-clock"></i> 3 أيام</span><span><i class="ph ph-users"></i> 3 عروض</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid var(--line-2)"><small class="muted">منذ يومين</small><button class="btn btn-dark btn-sm" data-open="proposal-modal"><i class="ph ph-paper-plane-tilt"></i>قدّم عرضك</button></div>
+        </div>
+        <div class="card" data-cat="web" style="display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start"><div><span class="badge b-blue" style="margin-bottom:8px">تطوير المواقع</span><h3 style="font-size:17px;line-height:1.5">Landing Page لإطلاق كورس أونلاين</h3></div><button class="icon-btn fav" style="flex-shrink:0" aria-label="حفظ"><i class="ph ph-bookmark-simple"></i></button></div>
+          <p class="muted" style="font-size:14px">محتاجين حد يساعدنا ننفذ المشروع ده بجودة عالية وفي الوقت المحدد، مع تواصل مستمر وتسليم على مراحل.</p>
+          <div class="skill-tags"><span class="badge">HTML</span><span class="badge">Tailwind</span></div>
+          <div style="display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;color:var(--muted)"><span><i class="ph ph-buildings"></i> EduSpark</span><span><i class="ph ph-coins"></i> 800 – 1,200 ج</span><span><i class="ph ph-clock"></i> 5 أيام</span><span><i class="ph ph-users"></i> 9 عروض</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid var(--line-2)"><small class="muted">منذ 3 أيام</small><button class="btn btn-dark btn-sm" data-open="proposal-modal"><i class="ph ph-paper-plane-tilt"></i>قدّم عرضك</button></div>
+        </div>
+  </div>
+</div></div></div>
+
+<div class="modal" id="proposal-modal"><div class="modal-card">
+  <div class="mh"><h3>قدّم عرضك</h3><button class="icon-btn" data-close><i class="ph ph-x"></i></button></div>
+  <div class="field"><label>رسالة العرض</label><textarea class="textarea" placeholder="عرّف بنفسك واشرح إزاي هتنفذ المشروع..."></textarea></div>
+  <div class="row"><div class="field"><label>السعر المقترح (ج)</label><input class="input" type="number" placeholder="2500"></div><div class="field"><label>مدة التنفيذ</label><select class="select"><option>7 أيام</option><option>14 يوم</option><option>21 يوم</option></select></div></div>
+  <div class="field"><label>تقسيم المراحل (Milestones)</label>
+    <div class="mock-row"><span>1. التصميم</span><span>30%</span></div>
+    <div class="mock-row"><span>2. البرمجة</span><span>50%</span></div>
+    <div class="mock-row"><span>3. التسليم النهائي</span><span>20%</span></div>
+  </div>
+  <div class="kv"><span>عمولة المنصة (10%)</span><b>250 ج</b></div>
+  <div class="kv"><span>صافي المستحق</span><b>2,250 ج</b></div>
+  <button class="btn btn-dark btn-block" style="margin-top:14px" data-close data-toast="تم إرسال عرضك بنجاح"><i class="ph ph-paper-plane-tilt"></i>إرسال العرض</button>
+</div></div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

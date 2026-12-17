@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>إنشاء حساب — Teenlancers</title>
+<link rel="icon" href="assets/img/logo-mark.png">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>.auth-card{max-width:560px}</style>
+</head>
+<body>
+<div class="auth">
+  <aside class="auth-side">
+    <div class="ring"></div><div class="orb"></div>
+    <a href="index.html" style="position:relative;z-index:1"><img src="assets/img/logo-light.png" alt="Teenlancers" style="height:30px;width:auto"></a>
+    <div style="position:relative;z-index:1">
+      <h2>حسابك المجاني<br>جاهز في دقيقتين.</h2>
+      <ul class="check-list" style="color:#D5D8E0">
+        <li><i class="ph-fill ph-check-circle" style="color:var(--amber)"></i>تصفح المنصة فورًا بعد التسجيل</li>
+        <li><i class="ph-fill ph-check-circle" style="color:var(--amber)"></i>نشر الخدمات والتعاقد بعد موافقة ولي الأمر</li>
+        <li><i class="ph-fill ph-check-circle" style="color:var(--amber)"></i>كل خطوة في البروفايل قصيرة وتقدر تأجلها</li>
+      </ul>
+    </div>
+    <div class="auth-quote"><div style="display:flex;gap:10px;align-items:center"><i class="ph ph-lock-key" style="font-size:24px;color:var(--amber)"></i><b>بنجمع أقل قدر من البيانات، وكل حقل موضح الغرض منه.</b></div></div>
+  </aside>
+
+  <main class="auth-main">
+    <div class="auth-card">
+      <a href="index.html" class="btn btn-ghost btn-sm" style="margin-bottom:12px;padding:0 10px"><i class="ph ph-arrow-right"></i>الرئيسية</a>
+      <h1>أنشئ حسابك</h1>
+      <p class="muted">اختار نوع الحساب المناسب ليك.</p>
+
+      <div class="grid g-2" style="margin:20px 0 6px">
+        <div class="option"><input type="radio" name="acct" id="r-teen" value="teen" checked><label for="r-teen"><i class="ph ph-student" style="color:var(--blue)"></i>Teenager<small>خريج 3C عايز يكسب من مهاراته</small></label></div>
+        <div class="option"><input type="radio" name="acct" id="r-client" value="client"><label for="r-client"><i class="ph ph-briefcase" style="color:var(--orange)"></i>Client<small>شركة أو فرد محتاج خدمة تقنية</small></label></div>
+      </div>
+
+      <!-- TEEN WIZARD -->
+      <form id="wz-teen" data-wizard novalidate>
+        <div style="display:flex;justify-content:space-between;margin-top:18px;font-size:13px"><span class="muted" data-step-label></span><span class="muted">Teenager</span></div>
+        <div class="wizard-steps"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+
+        <div class="wz-panel">
+          <h3 style="font-size:19px;margin-bottom:14px">البيانات الأساسية</h3>
+          <div class="row"><div class="field"><label>الاسم الأول</label><input class="input" placeholder="يوسف"></div><div class="field"><label>اسم العائلة</label><input class="input" placeholder="أحمد"></div></div>
+          <div class="row"><div class="field"><label>تاريخ الميلاد</label><input class="input" type="date"></div>
+            <div class="field"><label>المحافظة</label><select class="select"><option>القاهرة</option><option>الجيزة</option><option>الإسكندرية</option><option>الدقهلية</option><option>الشرقية</option><option>أخرى</option></select></div></div>
+          <div class="field"><label>الإيميل أو رقم الموبايل</label><div class="input-icon"><i class="ph ph-at"></i><input class="input" placeholder="name@example.com أو 01xxxxxxxxx"></div></div>
+          <div class="field"><label>كلمة المرور</label><div class="input-icon"><i class="ph ph-lock-simple"></i><input class="input" type="password" placeholder="8 أحرف على الأقل"><button type="button" class="trail" data-eye><i class="ph ph-eye"></i></button></div></div>
+          <div class="notice n-blue"><i class="ph ph-eye-slash"></i><div>اسمك الكامل وسنك ومحافظتك <b>مش هيظهروا للـ Clients</b>. هيظهر بس اسم العرض اللي هتختاره.</div></div>
+        </div>
+
+        <div class="wz-panel">
+          <div class="center"><div class="cat-ic" style="background:var(--blue-soft);color:var(--blue);margin:0 auto 14px"><i class="ph ph-envelope-open"></i></div><h3 style="font-size:19px">أكّد حسابك</h3><p class="muted" style="margin-bottom:22px">بعتنالك كود من 6 أرقام. اكتبه هنا.</p></div>
+          <div class="otp"><input inputmode="numeric" maxlength="1"><input inputmode="numeric" maxlength="1"><input inputmode="numeric" maxlength="1"><input inputmode="numeric" maxlength="1"><input inputmode="numeric" maxlength="1"><input inputmode="numeric" maxlength="1"></div>
+          <p class="center muted" style="margin-top:18px;font-size:14px">موصلكش الكود؟ <a href="#" data-toast="تم إرسال كود جديد" style="color:var(--blue);font-weight:600">إعادة الإرسال</a></p>
+        </div>
+
+        <div class="wz-panel">
+          <h3 style="font-size:19px;margin-bottom:6px">بيانات ولي الأمر</h3>
+          <p class="muted" style="margin-bottom:16px;font-size:14px">هنبعت لولي أمرك رابط فيه كود OTP علشان يقرأ الشروط ويوافق إلكترونيًا.</p>
+          <div class="field"><label>اسم ولي الأمر</label><input class="input" placeholder="الاسم بالكامل"></div>
+          <div class="row"><div class="field"><label>صلة القرابة</label><select class="select"><option>الأب</option><option>الأم</option><option>وصي قانوني</option></select></div><div class="field"><label>موبايل ولي الأمر</label><input class="input ltr" style="text-align:right" placeholder="01xxxxxxxxx"></div></div>
+          <div class="field"><label>إيميل ولي الأمر <span class="muted">(اختياري)</span></label><input class="input" placeholder="parent@example.com"></div>
+          <div class="notice n-amber"><i class="ph ph-info"></i><div>تقدر تتصفح المنصة فورًا. <b>نشر الخدمات والتعاقد واستلام الفلوس</b> بيتفعلوا بعد موافقة ولي الأمر.</div></div>
+        </div>
+
+        <div class="wz-panel">
+          <h3 style="font-size:19px;margin-bottom:6px">اربط حسابك بـ 3C Coding School</h3>
+          <p class="muted" style="margin-bottom:16px;font-size:14px">علشان تاخد شارة «خريج 3C» ونتأكد من قائمة الخريجين.</p>
+          <div class="field"><label>كود الطالب في 3C</label><div class="input-icon"><i class="ph ph-identification-card"></i><input class="input ltr" style="text-align:right" placeholder="3C-2025-00000"></div></div>
+          <div class="row"><div class="field"><label>الكورس اللي خلصته</label><select class="select"><option>Web Development</option><option>Mobile Apps</option><option>Game Development</option><option>AI &amp; Python</option><option>Cybersecurity</option></select></div><div class="field"><label>الدفعة / تاريخ التخرج</label><input class="input" type="month"></div></div>
+          <div class="field"><label>اسم المدرب <span class="muted">(اختياري)</span></label><input class="input" placeholder="م. ..."></div>
+          <div class="notice n-green"><i class="ph ph-seal-check"></i><div>بعد التحقق هتظهر الشارة دي على بروفايلك: <span class="grad-badge" style="margin-inline-start:4px"><img src="assets/img/logo-mark.png" alt="">خريج 3C</span></div></div>
+        </div>
+
+        <div class="wz-panel">
+          <h3 style="font-size:19px;margin-bottom:6px">مهاراتك واهتماماتك</h3>
+          <p class="muted" style="margin-bottom:16px;font-size:14px">اختار التصنيفات اللي بتشتغل فيها (تقدر تختار أكتر من واحد).</p>
+          <div class="option-grid" style="margin-bottom:18px">
+            <div class="option"><input type="checkbox" id="c1" checked><label for="c1"><i class="ph ph-globe" style="color:var(--blue)"></i>تطوير المواقع</label></div>
+            <div class="option"><input type="checkbox" id="c2"><label for="c2"><i class="ph ph-device-mobile" style="color:#14945A"></i>التطبيقات</label></div>
+            <div class="option"><input type="checkbox" id="c3"><label for="c3"><i class="ph ph-game-controller" style="color:#D9461A"></i>الألعاب</label></div>
+            <div class="option"><input type="checkbox" id="c4"><label for="c4"><i class="ph ph-robot" style="color:#6345E0"></i>AI والأتمتة</label></div>
+            <div class="option"><input type="checkbox" id="c5"><label for="c5"><i class="ph ph-shield-check" style="color:#A87300"></i>Cybersecurity</label></div>
+          </div>
+          <div class="field"><label>التقنيات</label><input class="input ltr" style="text-align:right" placeholder="HTML, CSS, JavaScript, React..."></div>
+          <label style="font-weight:600;font-size:14px;display:block;margin-bottom:8px">مستوى خبرتك</label>
+          <div class="grid g-3">
+            <div class="option"><input type="radio" name="lvl" id="l1"><label for="l1">مبتدئ</label></div>
+            <div class="option"><input type="radio" name="lvl" id="l2" checked><label for="l2">متوسط</label></div>
+            <div class="option"><input type="radio" name="lvl" id="l3"><label for="l3">متقدم</label></div>
+          </div>
+        </div>
+
+        <div class="wz-panel">
+          <h3 style="font-size:19px;margin-bottom:6px">أهدافك</h3>
+          <p class="muted" style="margin-bottom:16px;font-size:14px">بيساعدنا نرشحلك الكورس أو الاستشارة المناسبة في الوقت المناسب.</p>
+          <div class="grid" style="gap:10px;margin-bottom:18px">
+            <div class="option"><input type="checkbox" id="g1" checked><label for="g1" style="flex-direction:row;align-items:center"><i class="ph ph-coins"></i>أكسب من الفريلانس</label></div>
+            <div class="option"><input type="checkbox" id="g2"><label for="g2" style="flex-direction:row;align-items:center"><i class="ph ph-book-open-text"></i>أتعلم أكتر</label></div>
+            <div class="option"><input type="checkbox" id="g3"><label for="g3" style="flex-direction:row;align-items:center"><i class="ph ph-rocket-launch"></i>أبني مشروعي الخاص</label></div>
+          </div>
+          <div class="field"><label>عندك فكرة مشروع خاص؟</label><select class="select"><option>لأ، لسه</option><option>عندي فكرة بس</option><option>بدأت أنفذ</option><option>عندي نسخة أولية</option></select></div>
+          <label class="checkbox"><input type="checkbox" checked>أوافق على <a href="#" style="color:var(--blue)">الشروط</a> و<a href="#" style="color:var(--blue)">سياسة الخصوصية</a> و<a href="#" style="color:var(--blue)">Code of Conduct</a></label>
+        </div>
+
+        <div class="wz-nav">
+          <button class="btn btn-light" data-prev type="button"><i class="ph ph-arrow-right"></i>السابق</button>
+          <div style="display:flex;gap:8px"><button class="btn btn-ghost" data-skip type="button">تأجيل</button><button class="btn btn-dark" data-next type="button">التالي<i class="ph ph-arrow-left"></i></button></div>
+        </div>
+        <a href="teen-dashboard.html" class="btn btn-blue btn-block" style="margin-top:10px" id="teen-finish" data-finish><i class="ph ph-check"></i>إنهاء والذهاب للوحة التحكم</a>
+      </form>
+
+      <!-- CLIENT WIZARD -->
+      <form id="wz-client" data-wizard class="hidden" novalidate>
+        <div style="display:flex;justify-content:space-between;margin-top:18px;font-size:13px"><span class="muted" data-step-label></span><span class="muted">Client</span></div>
+        <div class="wizard-steps"><span></span><span></span><span></span></div>
+        <div class="wz-panel">
+          <h3 style="font-size:19px;margin-bottom:14px">بيانات الحساب</h3>
+          <div class="field"><label>الاسم بالكامل</label><input class="input" placeholder="سارة محمود"></div>
+          <div class="field"><label>البريد الإلكتروني</label><div class="input-icon"><i class="ph ph-at"></i><input class="input" placeholder="you@company.com"></div></div>
+          <div class="field"><label>رقم الموبايل</label><div class="input-icon"><i class="ph ph-phone"></i><input class="input" placeholder="01xxxxxxxxx"></div></div>
+          <div class="field"><label>كلمة المرور</label><div class="input-icon"><i class="ph ph-lock-simple"></i><input class="input" type="password" placeholder="8 أحرف على الأقل"><button type="button" class="trail" data-eye><i class="ph ph-eye"></i></button></div></div>
+        </div>
+        <div class="wz-panel">
+          <h3 style="font-size:19px;margin-bottom:14px">نوع الحساب</h3>
+          <div class="grid g-2" style="margin-bottom:16px">
+            <div class="option"><input type="radio" name="ct" id="ct1"><label for="ct1"><i class="ph ph-user"></i>فرد</label></div>
+            <div class="option"><input type="radio" name="ct" id="ct2" checked><label for="ct2"><i class="ph ph-buildings"></i>شركة</label></div>
+          </div>
+          <div class="field"><label>اسم الشركة</label><input class="input" placeholder="Nile Digital"></div>
+          <div class="row"><div class="field"><label>المجال</label><select class="select"><option>تجارة إلكترونية</option><option>تعليم</option><option>مطاعم وكافيهات</option><option>خدمات</option><option>أخرى</option></select></div><div class="field"><label>حجم الفريق</label><select class="select"><option>1-10</option><option>11-50</option><option>50+</option></select></div></div>
+          <div class="notice n-blue"><i class="ph ph-info"></i><div>للمبالغ الكبيرة هنطلب بيانات السجل التجاري للتحقق من الشركة.</div></div>
+        </div>
+        <div class="wz-panel">
+          <div class="center"><div class="cat-ic" style="background:var(--orange-soft);color:#D9461A;margin:0 auto 14px"><i class="ph ph-device-mobile-speaker"></i></div><h3 style="font-size:19px">تأكيد الموبايل والإيميل</h3><p class="muted" style="margin-bottom:22px">اكتب الكود اللي وصلك.</p></div>
+          <div class="otp"><input inputmode="numeric" maxlength="1"><input inputmode="numeric" maxlength="1"><input inputmode="numeric" maxlength="1"><input inputmode="numeric" maxlength="1"><input inputmode="numeric" maxlength="1"><input inputmode="numeric" maxlength="1"></div>
+          <label class="checkbox" style="margin-top:22px"><input type="checkbox" checked>أوافق على الشروط وسياسة الخصوصية وCode of Conduct الخاص بالتعامل مع مستخدمين تحت 18 سنة.</label>
+        </div>
+        <div class="wz-nav">
+          <button class="btn btn-light" data-prev type="button"><i class="ph ph-arrow-right"></i>السابق</button>
+          <button class="btn btn-dark" data-next type="button">التالي<i class="ph ph-arrow-left"></i></button>
+        </div>
+        <a href="client-dashboard.html" class="btn btn-blue btn-block" style="margin-top:10px" data-finish><i class="ph ph-check"></i>إنهاء والذهاب للوحة التحكم</a>
+      </form>
+
+      <p class="center muted" style="margin-top:22px;font-size:14.5px">عندك حساب؟ <a href="login.html" style="color:var(--blue);font-weight:600">سجّل دخولك</a></p>
+    </div>
+  </main>
+</div>
+<script src="assets/js/app.js"></script>
+<script>
+  const sw = r => { document.getElementById('wz-teen').classList.toggle('hidden', r !== 'teen'); document.getElementById('wz-client').classList.toggle('hidden', r !== 'client'); };
+  document.querySelectorAll('[name=acct]').forEach(i => i.addEventListener('change', () => sw(i.value)));
+  const q = new URLSearchParams(location.search).get('role') || location.hash.slice(1);
+  if (q === 'client') { document.getElementById('r-client').checked = true; sw('client'); }
+</script>
+</body>
+</html>

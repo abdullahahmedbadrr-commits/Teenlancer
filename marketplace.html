@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تصفح الخدمات — Teenlancers</title>
+<link rel="icon" href="assets/img/logo-mark.png">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="nav-wrap container">
+  <nav class="navbar">
+    <a href="index.html" class="brand"><img src="assets/img/logo-dark.png" alt="Teenlancers"></a>
+    <div class="nav-links">
+      <a href="index.html">الرئيسية</a>
+      <a href="marketplace.html" class="active">تصفح الخدمات</a>
+      <a href="jobs.html">الطلبات المفتوحة</a>
+      <a href="course.html">الكورس</a>
+      <a href="consultations.html">الاستشارات</a>
+    </div>
+    <div class="nav-actions">
+      <a href="login.html" class="btn btn-ghost btn-sm">تسجيل الدخول</a>
+      <a href="register.html" class="btn btn-dark btn-sm">ابدأ مجانًا</a>
+      <button class="icon-btn nav-toggle" data-toggle-menu aria-label="القائمة"><i class="ph ph-list"></i></button>
+    </div>
+  </nav>
+  <div class="mobile-menu"><a href="index.html">الرئيسية</a><a href="marketplace.html">تصفح الخدمات</a><a href="login.html">تسجيل الدخول</a><a href="register.html">إنشاء حساب</a></div>
+</div>
+
+<header class="container" style="padding:56px 0 30px;text-align:center">
+  <span class="kicker"><i class="ph ph-storefront"></i>Marketplace</span>
+  <h1 style="font-size:clamp(30px,4.6vw,52px);line-height:1.25">لاقي الموهبة المناسبة<br>لمشروعك التقني</h1>
+  <p class="muted" style="margin:14px auto 26px;max-width:560px">كل الخدمات مقدمة من خريجين 3C ومراجعة من فريق المنصة قبل النشر.</p>
+  <form class="hero-form" onsubmit="event.preventDefault()" style="max-width:620px">
+    <i class="ph ph-magnifying-glass" style="font-size:22px;margin-inline-start:12px;color:var(--muted)"></i>
+    <input placeholder="مثلًا: Landing Page، Chatbot، لعبة 2D...">
+    <button class="btn btn-dark">بحث</button>
+  </form>
+</header>
+
+<main class="container" style="padding-bottom:80px">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:22px">
+    <div class="filter-bar" data-target="#gig-grid">
+      <button class="chip active" data-filter="all"><i class="ph ph-squares-four"></i>الكل</button>
+      <button class="chip" data-filter="web"><i class="ph ph-globe"></i>تطوير المواقع</button>
+      <button class="chip" data-filter="apps"><i class="ph ph-device-mobile"></i>التطبيقات</button>
+      <button class="chip" data-filter="games"><i class="ph ph-game-controller"></i>الألعاب</button>
+      <button class="chip" data-filter="ai"><i class="ph ph-robot"></i>AI والأتمتة</button>
+      <button class="chip" data-filter="cyber"><i class="ph ph-shield-check"></i>Cybersecurity</button>
+    </div>
+    <div style="display:flex;gap:8px">
+      <select class="select" style="height:42px;border-radius:999px;width:auto"><option>الأعلى تقييمًا</option><option>الأحدث</option><option>السعر: من الأقل</option><option>السعر: من الأعلى</option></select>
+      <button class="btn btn-light btn-sm"><i class="ph ph-sliders-horizontal"></i>فلاتر</button>
+    </div>
+  </div>
+
+  <div class="gig-grid" id="gig-grid">
+      <a href="gig.html" class="gig" data-cat="web">
+        <div class="gig-cover cv-blue"><div class="pattern"></div><span class="badge cat" style="background:rgba(255,255,255,.9);color:var(--ink)">مواقع</span><span class="fav"><i class="ph ph-heart"></i></span><i class="ph ph-browsers"></i></div>
+        <div class="gig-body">
+          <div class="gig-seller"><div class="avatar av-sm av-blue">ي</div>يوسف.dev<span class="grad-badge" style="margin-inline-start:auto"><img src="assets/img/logo-mark.png" alt="">3C</span></div>
+          <div class="gig-title">هبنيلك Landing Page احترافية ومتجاوبة لمشروعك</div>
+          <div class="gig-foot"><span class="rating"><i class="ph-fill ph-star"></i>4.9 <small class="muted">(38)</small></span><span class="price"><small>يبدأ من</small> 750 ج</span></div>
+        </div>
+      </a>
+      <a href="gig.html" class="gig" data-cat="ai">
+        <div class="gig-cover cv-purple"><div class="pattern"></div><span class="badge cat" style="background:rgba(255,255,255,.9);color:var(--ink)">AI والأتمتة</span><span class="fav"><i class="ph ph-heart"></i></span><i class="ph ph-robot"></i></div>
+        <div class="gig-body">
+          <div class="gig-seller"><div class="avatar av-sm av-green">ل</div>ليلى AI<span class="grad-badge" style="margin-inline-start:auto"><img src="assets/img/logo-mark.png" alt="">3C</span></div>
+          <div class="gig-title">Chatbot ذكي لصفحة نشاطك يرد على العملاء تلقائيًا</div>
+          <div class="gig-foot"><span class="rating"><i class="ph-fill ph-star"></i>5.0 <small class="muted">(21)</small></span><span class="price"><small>يبدأ من</small> 1,200 ج</span></div>
+        </div>
+      </a>
+      <a href="gig.html" class="gig" data-cat="games">
+        <div class="gig-cover cv-orange"><div class="pattern"></div><span class="badge cat" style="background:rgba(255,255,255,.9);color:var(--ink)">ألعاب</span><span class="fav"><i class="ph ph-heart"></i></span><i class="ph ph-game-controller"></i></div>
+        <div class="gig-body">
+          <div class="gig-seller"><div class="avatar av-sm av-orange">ع</div>عمر Games<span class="grad-badge" style="margin-inline-start:auto"><img src="assets/img/logo-mark.png" alt="">3C</span></div>
+          <div class="gig-title">هعملك لعبة 2D بسيطة على الويب بـ Unity أو Phaser</div>
+          <div class="gig-foot"><span class="rating"><i class="ph-fill ph-star"></i>4.8 <small class="muted">(17)</small></span><span class="price"><small>يبدأ من</small> 1,500 ج</span></div>
+        </div>
+      </a>
+      <a href="gig.html" class="gig" data-cat="apps">
+        <div class="gig-cover cv-green"><div class="pattern"></div><span class="badge cat" style="background:rgba(255,255,255,.9);color:var(--ink)">تطبيقات</span><span class="fav"><i class="ph ph-heart"></i></span><i class="ph ph-device-mobile"></i></div>
+        <div class="gig-body">
+          <div class="gig-seller"><div class="avatar av-sm av-blue">ك</div>كريم Apps<span class="grad-badge" style="margin-inline-start:auto"><img src="assets/img/logo-mark.png" alt="">3C</span></div>
+          <div class="gig-title">Prototype تفاعلي لتطبيق موبايل على Figma و Flutter</div>
+          <div class="gig-foot"><span class="rating"><i class="ph-fill ph-star"></i>4.9 <small class="muted">(12)</small></span><span class="price"><small>يبدأ من</small> 1,800 ج</span></div>
+        </div>
+      </a>
+      <a href="gig.html" class="gig" data-cat="cyber">
+        <div class="gig-cover cv-dark"><div class="pattern"></div><span class="badge cat" style="background:rgba(255,255,255,.9);color:var(--ink)">Cybersecurity</span><span class="fav"><i class="ph ph-heart"></i></span><i class="ph ph-shield-check"></i></div>
+        <div class="gig-body">
+          <div class="gig-seller"><div class="avatar av-sm av-purple">ن</div>نور Sec<span class="grad-badge" style="margin-inline-start:auto"><img src="assets/img/logo-mark.png" alt="">3C</span></div>
+          <div class="gig-title">مراجعة أمان أساسية لموقعك وتقرير بالثغرات والحلول</div>
+          <div class="gig-foot"><span class="rating"><i class="ph-fill ph-star"></i>4.7 <small class="muted">(9)</small></span><span class="price"><small>يبدأ من</small> 900 ج</span></div>
+        </div>
+      </a>
+      <a href="gig.html" class="gig" data-cat="web">
+        <div class="gig-cover cv-amber"><div class="pattern"></div><span class="badge cat" style="background:rgba(255,255,255,.9);color:var(--ink)">مواقع</span><span class="fav"><i class="ph ph-heart"></i></span><i class="ph ph-shopping-cart"></i></div>
+        <div class="gig-body">
+          <div class="gig-seller"><div class="avatar av-sm av-amber">م</div>مريم Web<span class="grad-badge" style="margin-inline-start:auto"><img src="assets/img/logo-mark.png" alt="">3C</span></div>
+          <div class="gig-title">متجر إلكتروني بسيط بلوحة تحكم للمنتجات والطلبات</div>
+          <div class="gig-foot"><span class="rating"><i class="ph-fill ph-star"></i>4.9 <small class="muted">(26)</small></span><span class="price"><small>يبدأ من</small> 3,500 ج</span></div>
+        </div>
+      </a>
+      <a href="gig.html" class="gig" data-cat="ai">
+        <div class="gig-cover cv-blue"><div class="pattern"></div><span class="badge cat" style="background:rgba(255,255,255,.9);color:var(--ink)">AI والأتمتة</span><span class="fav"><i class="ph ph-heart"></i></span><i class="ph ph-flow-arrow"></i></div>
+        <div class="gig-body">
+          <div class="gig-seller"><div class="avatar av-sm av-dark">ز</div>زياد Py<span class="grad-badge" style="margin-inline-start:auto"><img src="assets/img/logo-mark.png" alt="">3C</span></div>
+          <div class="gig-title">أتمتة مهامك المتكررة بـ Python و Google Sheets</div>
+          <div class="gig-foot"><span class="rating"><i class="ph-fill ph-star"></i>4.8 <small class="muted">(14)</small></span><span class="price"><small>يبدأ من</small> 650 ج</span></div>
+        </div>
+      </a>
+      <a href="gig.html" class="gig" data-cat="web">
+        <div class="gig-cover cv-green"><div class="pattern"></div><span class="badge cat" style="background:rgba(255,255,255,.9);color:var(--ink)">مواقع</span><span class="fav"><i class="ph ph-heart"></i></span><i class="ph ph-wrench"></i></div>
+        <div class="gig-body">
+          <div class="gig-seller"><div class="avatar av-sm av-blue">ي</div>يوسف.dev<span class="grad-badge" style="margin-inline-start:auto"><img src="assets/img/logo-mark.png" alt="">3C</span></div>
+          <div class="gig-title">تعديل وتحسين سرعة موقعك الحالي وإصلاح المشاكل</div>
+          <div class="gig-foot"><span class="rating"><i class="ph-fill ph-star"></i>5.0 <small class="muted">(31)</small></span><span class="price"><small>يبدأ من</small> 400 ج</span></div>
+        </div>
+      </a>
+      <a href="gig.html" class="gig" data-cat="apps">
+        <div class="gig-cover cv-purple"><div class="pattern"></div><span class="badge cat" style="background:rgba(255,255,255,.9);color:var(--ink)">تطبيقات</span><span class="fav"><i class="ph ph-heart"></i></span><i class="ph ph-app-window"></i></div>
+        <div class="gig-body">
+          <div class="gig-seller"><div class="avatar av-sm av-orange">س</div>سلمى Apps<span class="grad-badge" style="margin-inline-start:auto"><img src="assets/img/logo-mark.png" alt="">3C</span></div>
+          <div class="gig-title">Mini App لحجز المواعيد لعيادة أو صالون</div>
+          <div class="gig-foot"><span class="rating"><i class="ph-fill ph-star"></i>4.6 <small class="muted">(8)</small></span><span class="price"><small>يبدأ من</small> 2,200 ج</span></div>
+        </div>
+      </a>
+      <a href="gig.html" class="gig" data-cat="games">
+        <div class="gig-cover cv-blue"><div class="pattern"></div><span class="badge cat" style="background:rgba(255,255,255,.9);color:var(--ink)">ألعاب</span><span class="fav"><i class="ph ph-heart"></i></span><i class="ph ph-joystick"></i></div>
+        <div class="gig-body">
+          <div class="gig-seller"><div class="avatar av-sm av-orange">ع</div>عمر Games<span class="grad-badge" style="margin-inline-start:auto"><img src="assets/img/logo-mark.png" alt="">3C</span></div>
+          <div class="gig-title">Prototype لعبة تعليمية للأطفال بمراحل وأصوات</div>
+          <div class="gig-foot"><span class="rating"><i class="ph-fill ph-star"></i>4.9 <small class="muted">(11)</small></span><span class="price"><small>يبدأ من</small> 2,000 ج</span></div>
+        </div>
+      </a>
+      <a href="gig.html" class="gig" data-cat="cyber">
+        <div class="gig-cover cv-amber"><div class="pattern"></div><span class="badge cat" style="background:rgba(255,255,255,.9);color:var(--ink)">Cybersecurity</span><span class="fav"><i class="ph ph-heart"></i></span><i class="ph ph-chalkboard-teacher"></i></div>
+        <div class="gig-body">
+          <div class="gig-seller"><div class="avatar av-sm av-purple">ن</div>نور Sec<span class="grad-badge" style="margin-inline-start:auto"><img src="assets/img/logo-mark.png" alt="">3C</span></div>
+          <div class="gig-title">ورشة توعية أمن سيبراني لفريق عملك أونلاين</div>
+          <div class="gig-foot"><span class="rating"><i class="ph-fill ph-star"></i>5.0 <small class="muted">(6)</small></span><span class="price"><small>يبدأ من</small> 1,100 ج</span></div>
+        </div>
+      </a>
+      <a href="gig.html" class="gig" data-cat="ai">
+        <div class="gig-cover cv-orange"><div class="pattern"></div><span class="badge cat" style="background:rgba(255,255,255,.9);color:var(--ink)">AI والأتمتة</span><span class="fav"><i class="ph ph-heart"></i></span><i class="ph ph-plugs-connected"></i></div>
+        <div class="gig-body">
+          <div class="gig-seller"><div class="avatar av-sm av-green">ل</div>ليلى AI<span class="grad-badge" style="margin-inline-start:auto"><img src="assets/img/logo-mark.png" alt="">3C</span></div>
+          <div class="gig-title">ربط أدواتك (WhatsApp Business، Sheets، CRM) ببعض</div>
+          <div class="gig-foot"><span class="rating"><i class="ph-fill ph-star"></i>4.8 <small class="muted">(15)</small></span><span class="price"><small>يبدأ من</small> 1,400 ج</span></div>
+        </div>
+      </a>
+  </div>
+
+  <div class="cta-band" style="margin-top:56px">
+    <div class="ring"></div><div class="orb"></div>
+    <div style="position:relative"><h2>مش لاقي اللي محتاجه؟</h2><p style="color:#B9BDC8;margin-top:10px">انشر طلبك والـ Teenagers يقدّموا عروضهم خلال ساعات.</p></div>
+    <div style="position:relative"><a href="post-job.html" class="btn btn-amber"><i class="ph ph-plus-circle"></i>انشر طلبًا مجانًا</a></div>
+  </div>
+</main>
+<script src="assets/js/app.js"></script>
+<script>
+  const h = location.hash.slice(1); const c = document.querySelector('.chip[data-filter="'+h+'"]'); if (c) c.click();
+</script>
+</body>
+</html>

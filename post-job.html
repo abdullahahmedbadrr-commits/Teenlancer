@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>انشر طلبًا — Teenlancers</title>
+<link rel="icon" href="assets/img/logo-mark.png">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-role="client" data-page="post-job.html">
+<div class="app"><div class="main"><div class="content">
+  <div class="page-head"><div><h1>انشر طلبًا جديدًا</h1><p>الـ Teenagers المناسبين هيقدّموا عروضهم خلال ساعات.</p></div></div>
+  <div class="grid g-side" style="align-items:start">
+    <form class="card" style="padding:28px" onsubmit="event.preventDefault()">
+      <div class="field"><label>عنوان الطلب</label><input class="input" placeholder="مثلًا: متجر إلكتروني لمحل ملابس"></div>
+      <label style="font-weight:600;font-size:14px;display:block;margin-bottom:8px">التصنيف</label>
+      <div class="option-grid" style="margin-bottom:16px">
+        <div class="option"><input type="radio" name="cat" id="p1" checked><label for="p1"><i class="ph ph-globe" style="color:var(--blue)"></i>تطوير المواقع</label></div>
+        <div class="option"><input type="radio" name="cat" id="p2"><label for="p2"><i class="ph ph-device-mobile" style="color:#14945A"></i>التطبيقات</label></div>
+        <div class="option"><input type="radio" name="cat" id="p3"><label for="p3"><i class="ph ph-game-controller" style="color:#D9461A"></i>الألعاب</label></div>
+        <div class="option"><input type="radio" name="cat" id="p4"><label for="p4"><i class="ph ph-robot" style="color:#6345E0"></i>AI والأتمتة</label></div>
+        <div class="option"><input type="radio" name="cat" id="p5"><label for="p5"><i class="ph ph-shield-check" style="color:#A87300"></i>Cybersecurity</label></div>
+      </div>
+      <div class="field"><label>وصف الطلب</label><textarea class="textarea" style="min-height:160px" placeholder="اشرح المشروع، المطلوب تسليمه، وأي تفاصيل مهمة..."></textarea></div>
+      <div class="row-3">
+        <div class="field"><label>نوع الميزانية</label><select class="select"><option>سعر ثابت</option><option>نطاق سعري</option></select></div>
+        <div class="field"><label>الميزانية (ج)</label><input class="input" type="number" placeholder="3000"></div>
+        <div class="field"><label>موعد التسليم</label><input class="input" type="date"></div>
+      </div>
+      <div class="field"><label>مرفقات <span class="muted">(اختياري)</span></label><label class="upload"><i class="ph ph-paperclip"></i>ارفع ملفات توضيحية (PDF، صور، ZIP)<input type="file" hidden multiple></label></div>
+      <div class="field"><label>دعوة Teenager معين <span class="muted">(اختياري)</span></label><div class="input-icon"><i class="ph ph-user-plus"></i><input class="input" placeholder="ابحث باسم العرض..."></div></div>
+      <div class="notice n-blue" style="margin-bottom:18px"><i class="ph ph-shield-check"></i><div>بنشر الطلب، بتوافق على التواصل داخل المنصة فقط وعلى Code of Conduct الخاص بالتعامل مع مستخدمين تحت 18 سنة.</div></div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap"><button class="btn btn-light" type="button" data-toast="تم حفظ المسودة"><i class="ph ph-floppy-disk"></i>حفظ كمسودة</button><button class="btn btn-dark" type="button" data-toast="تم نشر طلبك بنجاح"><i class="ph ph-rocket-launch"></i>نشر الطلب</button></div>
+    </form>
+    <aside>
+      <div class="card" style="margin-bottom:16px">
+        <h3 style="font-size:17px;margin-bottom:14px">إزاي بتشتغل؟</h3>
+        <div class="timeline">
+          <div class="ms current"><div class="ms-dot"><i class="ph ph-note-pencil"></i></div><div class="ms-body"><h5>انشر الطلب</h5></div></div>
+          <div class="ms"><div class="ms-dot"><i class="ph ph-paper-plane-tilt"></i></div><div class="ms-body"><h5>استقبل العروض واختار</h5></div></div>
+          <div class="ms"><div class="ms-dot"><i class="ph ph-lock-key"></i></div><div class="ms-body"><h5>ادفع في Escrow</h5></div></div>
+          <div class="ms"><div class="ms-dot"><i class="ph ph-check-square"></i></div><div class="ms-body"><h5>راجع واقبل كل مرحلة</h5></div></div>
+        </div>
+      </div>
+      <div class="notice n-amber"><i class="ph ph-lightbulb"></i><div>الطلبات اللي فيها وصف واضح وميزانية محددة بتاخد عروض أكتر بـ 2×.</div></div>
+    </aside>
+  </div>
+</div></div></div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

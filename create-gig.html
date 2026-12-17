@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>خدماتي — Teenlancers</title>
+<link rel="icon" href="assets/img/logo-mark.png">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-role="teen" data-page="create-gig.html">
+<div class="app"><div class="main"><div class="content">
+  <div class="page-head"><div><h1>خدماتي</h1><p>انشر خدماتك وتابع حالة المراجعة.</p></div></div>
+
+  <div class="tabs" data-tabs="#gig-panels">
+    <button class="active" data-tab="t-list"><i class="ph ph-storefront"></i>خدماتي (4)</button>
+    <button data-tab="t-new"><i class="ph ph-plus-circle"></i>إنشاء خدمة جديدة</button>
+  </div>
+
+  <div id="gig-panels">
+    <div class="tab-panel active" id="t-list">
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>الخدمة</th><th>التصنيف</th><th>يبدأ من</th><th>الطلبات</th><th>الحالة</th><th></th></tr></thead>
+          <tbody>
+            <tr><td><div class="cell-user"><div class="li-ic cv-blue" style="color:#fff"><i class="ph ph-browsers"></i></div><b>Landing Page احترافية ومتجاوبة</b></div></td><td>تطوير المواقع</td><td>750 ج</td><td>38</td><td><span class="badge b-green"><i class="ph-fill ph-circle"></i>منشورة</span></td><td class="actions"><a href="gig.html" class="icon-btn"><i class="ph ph-eye"></i></a><button class="icon-btn"><i class="ph ph-pencil-simple"></i></button></td></tr>
+            <tr><td><div class="cell-user"><div class="li-ic cv-green"><i class="ph ph-wrench"></i></div><b>تعديل وتحسين سرعة موقعك</b></div></td><td>تطوير المواقع</td><td>400 ج</td><td>31</td><td><span class="badge b-green"><i class="ph-fill ph-circle"></i>منشورة</span></td><td class="actions"><a href="gig.html" class="icon-btn"><i class="ph ph-eye"></i></a><button class="icon-btn"><i class="ph ph-pencil-simple"></i></button></td></tr>
+            <tr><td><div class="cell-user"><div class="li-ic cv-amber"><i class="ph ph-shopping-cart"></i></div><b>متجر إلكتروني بسيط</b></div></td><td>تطوير المواقع</td><td>3,000 ج</td><td>—</td><td><span class="badge b-amber"><i class="ph ph-hourglass"></i>قيد المراجعة</span></td><td class="actions"><button class="icon-btn"><i class="ph ph-pencil-simple"></i></button></td></tr>
+            <tr><td><div class="cell-user"><div class="li-ic cv-purple" style="color:#fff"><i class="ph ph-app-window"></i></div><div><b>تطبيق موبايل كامل</b><small style="color:var(--red)">السبب: الوصف محتاج توضيح النطاق والتقنيات</small></div></div></td><td>التطبيقات</td><td>5,000 ج</td><td>—</td><td><span class="badge b-red"><i class="ph ph-x-circle"></i>مرفوضة</span></td><td class="actions"><button class="icon-btn"><i class="ph ph-pencil-simple"></i></button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="t-new">
+      <div class="grid g-side" style="align-items:start">
+        <form class="card" data-wizard novalidate style="padding:28px">
+          <div style="display:flex;justify-content:space-between;font-size:13px"><span class="muted" data-step-label></span></div>
+          <div class="wizard-steps"><span></span><span></span><span></span><span></span></div>
+
+          <div class="wz-panel">
+            <h3 style="font-size:19px;margin-bottom:14px">تفاصيل الخدمة</h3>
+            <div class="field"><label>عنوان الخدمة</label><input class="input" placeholder="هعملك ... "><span class="hint">ابدأ بـ «هعملك» أو «هصممك» واذكر النتيجة اللي الـ Client هياخدها.</span></div>
+            <div class="row"><div class="field"><label>التصنيف</label><select class="select"><option>تطوير المواقع</option><option>التطبيقات</option><option>تطوير الألعاب</option><option>الذكاء الاصطناعي والأتمتة</option><option>الأمن السيبراني</option></select></div><div class="field"><label>الخدمة الفرعية</label><select class="select"><option>Landing Page</option><option>موقع تعريفي</option><option>متجر إلكتروني بسيط</option><option>تعديل على موقع قائم</option></select></div></div>
+            <div class="field"><label>الوصف</label><textarea class="textarea" placeholder="اشرح الخدمة، اللي هتسلّمه، والتقنيات اللي هتستخدمها..."></textarea></div>
+            <div class="field"><label>الكلمات المفتاحية</label><input class="input" placeholder="React, Landing Page, Responsive"></div>
+          </div>
+
+          <div class="wz-panel">
+            <h3 style="font-size:19px;margin-bottom:14px">الباقات والأسعار</h3>
+            <div class="table-wrap">
+              <table class="table" style="min-width:520px">
+                <thead><tr><th></th><th>Basic</th><th>Standard</th><th>Premium</th></tr></thead>
+                <tbody>
+                  <tr><td><b>السعر (ج)</b></td><td><input class="input" style="height:40px" value="750"></td><td><input class="input" style="height:40px" value="1400"></td><td><input class="input" style="height:40px" value="2500"></td></tr>
+                  <tr><td><b>مدة التسليم</b></td><td><select class="select" style="height:40px"><option>3 أيام</option></select></td><td><select class="select" style="height:40px"><option>5 أيام</option></select></td><td><select class="select" style="height:40px"><option>7 أيام</option></select></td></tr>
+                  <tr><td><b>التعديلات</b></td><td><select class="select" style="height:40px"><option>1</option></select></td><td><select class="select" style="height:40px"><option>3</option></select></td><td><select class="select" style="height:40px"><option>غير محدود</option></select></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="wz-panel">
+            <h3 style="font-size:19px;margin-bottom:14px">أمثلة أعمال</h3>
+            <label class="upload"><i class="ph ph-cloud-arrow-up"></i><b style="color:var(--ink)">اسحب الصور هنا أو اضغط للرفع</b><br><small>PNG أو JPG حتى 5MB · الملفات بتتفحص تلقائيًا</small><input type="file" hidden multiple accept="image/*"></label>
+            <div class="field" style="margin-top:16px"><label>رابط مشروع منشور <span class="muted">(اختياري)</span></label><input class="input ltr" style="text-align:right" placeholder="https://"></div>
+          </div>
+
+          <div class="wz-panel">
+            <h3 style="font-size:19px;margin-bottom:10px">مراجعة وإرسال</h3>
+            <div class="notice n-blue" style="margin-bottom:14px"><i class="ph ph-magnifying-glass-plus"></i><div>كل خدمة جديدة بتتراجع من فريق المنصة قبل النشر، وعادةً بتاخد أقل من 24 ساعة.</div></div>
+            <label class="checkbox" style="margin-bottom:10px"><input type="checkbox" checked>أؤكد إن كل الأعمال المعروضة من تنفيذي.</label>
+            <label class="checkbox"><input type="checkbox" checked>ألتزم بالتواصل داخل المنصة فقط وفقًا لـ Code of Conduct.</label>
+            <button class="btn btn-blue btn-block" style="margin-top:20px" type="button" data-toast="تم إرسال الخدمة للمراجعة"><i class="ph ph-paper-plane-tilt"></i>إرسال للمراجعة</button>
+          </div>
+
+          <div class="wz-nav"><button class="btn btn-light" data-prev type="button"><i class="ph ph-arrow-right"></i>السابق</button><button class="btn btn-dark" data-next type="button">التالي<i class="ph ph-arrow-left"></i></button></div>
+        </form>
+        <aside class="card" style="background:var(--ink);color:#fff;border:0">
+          <div class="cat-ic" style="background:var(--amber);color:var(--ink);margin-bottom:14px"><i class="ph ph-lightbulb"></i></div>
+          <h3 style="font-size:18px;margin-bottom:10px">نصايح لخدمة بتبيع</h3>
+          <ul class="check-list" style="color:#C3C7D1;font-size:14px;margin:0">
+            <li><i class="ph-fill ph-check-circle" style="color:var(--amber)"></i>عنوان واضح بيقول النتيجة</li>
+            <li><i class="ph-fill ph-check-circle" style="color:var(--amber)"></i>3 باقات بفرق واضح في القيمة</li>
+            <li><i class="ph-fill ph-check-circle" style="color:var(--amber)"></i>صور حقيقية من شغلك</li>
+            <li><i class="ph-fill ph-check-circle" style="color:var(--amber)"></i>ابدأ بسعر تنافسي وزوّده مع التقييمات</li>
+          </ul>
+          <a href="consultations.html" class="btn btn-amber btn-sm btn-block" style="margin-top:18px">استشارة لتحسين البروفايل</a>
+        </aside>
+      </div>
+    </div>
+  </div>
+</div></div></div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
