@@ -1403,3 +1403,19 @@ html[data-theme=dark] .b-brand{color:#B9A5FF}
 img[src*="logo-dark"],img[src*="logo-light"],img[src*="logo-mark"]{max-width:none;object-fit:contain;flex-shrink:0}
 .navbar .brand img{height:26px;width:auto}
 @media (max-width:420px){.navbar .brand img{height:22px}.navbar{padding-inline-start:16px}.nav-actions .btn-ghost{display:none}}
+
+/* Compact navbar (~70%) — everything fits inside the bar */
+.nav-wrap{top:10px;padding-top:10px}
+.navbar{padding:5px;padding-inline-start:16px;gap:10px;min-height:0}
+.navbar .brand img{height:19px!important;width:auto}
+.nav-links{gap:2px;flex:1;justify-content:center;min-width:0}
+.nav-links a{padding:6px 11px;font-size:13px}
+.nav-actions{gap:6px;flex-shrink:0}
+.navbar .btn-sm{height:34px;padding:0 14px;font-size:13px}
+.navbar .prefs{padding:2px}
+.navbar .prefs button{height:28px;min-width:28px;padding:0 8px;font-size:12px}
+.navbar .prefs button i{font-size:15px}
+.navbar .prefs .lang-btn{padding:0 9px 0 8px;gap:4px}
+.navbar .prefs .sep{height:14px}
+.navbar .nav-toggle{width:34px;height:34px;font-size:17px}
+@media (max-width:1180px){.navbar{padding-inline-start:14px}}
