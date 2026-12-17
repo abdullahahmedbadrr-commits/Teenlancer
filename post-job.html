@@ -8,10 +8,10 @@
 </head>
 <body data-role="client" data-page="post-job.html">
 <div class="app"><div class="main"><div class="content">
-  <div class="page-head"><div><h1>انشر طلبًا جديدًا</h1><p>الـ Teenagers المناسبين هيقدّموا عروضهم خلال ساعات.</p></div></div>
+  <div class="page-head"><div><h1><span class="ph-ic"><i class="ph ph-plus-circle"></i></span>انشر طلبًا جديدًا</h1><p>الـ Teenagers المناسبين هيقدّموا عروضهم خلال ساعات.</p></div></div>
   <div class="grid g-side" style="align-items:start">
     <form class="card" style="padding:28px" onsubmit="event.preventDefault()">
-      <div class="field"><label>عنوان الطلب</label><input class="input" placeholder="مثلًا: متجر إلكتروني لمحل ملابس"></div>
+      <div class="field"><label>عنوان الطلب</label><div class="input-icon"><i class="ph ph-text-t"></i><input class="input" placeholder="مثلًا: متجر إلكتروني لمحل ملابس"></div></div>
       <label style="font-weight:600;font-size:14px;display:block;margin-bottom:8px">التصنيف</label>
       <div class="option-grid" style="margin-bottom:16px">
         <div class="option"><input type="radio" name="cat" id="p1" checked><label for="p1"><i class="ph ph-globe" style="color:var(--blue)"></i>تطوير المواقع</label></div>
@@ -22,9 +22,9 @@
       </div>
       <div class="field"><label>وصف الطلب</label><textarea class="textarea" style="min-height:160px" placeholder="اشرح المشروع، المطلوب تسليمه، وأي تفاصيل مهمة..."></textarea></div>
       <div class="row-3">
-        <div class="field"><label>نوع الميزانية</label><select class="select"><option>سعر ثابت</option><option>نطاق سعري</option></select></div>
-        <div class="field"><label>الميزانية (ج)</label><input class="input" type="number" placeholder="3000"></div>
-        <div class="field"><label>موعد التسليم</label><input class="input" type="date"></div>
+        <div class="field"><label>نوع الميزانية</label><select class="select" data-icon="ph-tag"><option data-icon="ph-tag" data-desc="مبلغ واحد للمشروع">سعر ثابت</option><option data-icon="ph-arrows-left-right" data-desc="حد أدنى وأقصى">نطاق سعري</option></select></div>
+        <div class="field"><label>الميزانية (ج)</label><div class="input-icon"><i class="ph ph-coins"></i><input class="input" type="number" placeholder="3000"></div></div>
+        <div class="field"><label>موعد التسليم</label><div class="input-icon"><i class="ph ph-calendar-blank"></i><input class="input" type="date"></div></div>
       </div>
       <div class="field"><label>مرفقات <span class="muted">(اختياري)</span></label><label class="upload"><i class="ph ph-paperclip"></i>ارفع ملفات توضيحية (PDF، صور، ZIP)<input type="file" hidden multiple></label></div>
       <div class="field"><label>دعوة Teenager معين <span class="muted">(اختياري)</span></label><div class="input-icon"><i class="ph ph-user-plus"></i><input class="input" placeholder="ابحث باسم العرض..."></div></div>
@@ -46,5 +46,6 @@
   </div>
 </div></div></div>
 <script src="assets/js/app.js"></script>
+<script src="assets/js/ui.js"></script>
 </body>
 </html>

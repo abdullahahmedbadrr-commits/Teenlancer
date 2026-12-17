@@ -9,17 +9,24 @@
 <body>
 <div class="auth">
   <aside class="auth-side">
-    <div class="ring"></div><div class="orb"></div>
-    <a href="index.html" style="position:relative;z-index:1"><img src="assets/img/logo-light.png" alt="Teenlancers" style="height:30px;width:auto"></a>
-    <div style="position:relative;z-index:1">
-      <span class="badge" style="background:rgba(255,255,255,.1);color:#fff;margin-bottom:18px"><i class="ph ph-seal-check"></i>مجتمع خريجي 3C Coding School</span>
-      <h2>دخول واحد،<br>ثلاث واجهات مصممة لك.</h2>
-      <p style="color:#B9BDC8;margin-top:14px;max-width:420px">Teenager يعرض شغله، Client يلاقي موهبة، وفريق المنصة يحمي الكل.</p>
+    <div class="auth-grid"></div><div class="auth-glow"></div>
+    <a href="index.html" class="auth-logo"><img src="assets/img/logo-light.png" alt="Teenlancers"></a>
+    <div class="auth-hero">
+      <span class="auth-pill"><img src="assets/img/logo-mark.png" alt="">مجتمع خريجي 3C Coding School</span>
+      <h2>دخول واحد،<br><span>ثلاث واجهات</span> مصممة لك.</h2>
+      <p>Teenager يعرض شغله، Client يلاقي موهبة موثوقة، وفريق المنصة يحمي الكل.</p>
     </div>
-    <div class="auth-quote">
-      <div style="display:flex;gap:12px;align-items:center;margin-bottom:12px"><div class="li-ic" style="background:var(--amber);color:var(--ink)"><i class="ph ph-shield-check"></i></div><b>حسابك محمي</b></div>
-      <p style="color:#C3C7D1;font-size:14px">جلسات آمنة، تحقق برسالة OTP، وتشفير كامل لبياناتك. فريق المنصة يستخدم تحقق ثنائي إجباري.</p>
+    <div class="auth-mock">
+      <div class="am-card am-main">
+        <div class="am-head"><div class="avatar av-sm av-blue">ي</div><div><b>يوسف.dev</b><small>خريج 3C · تطوير المواقع</small></div><span class="am-badge"><i class="ph-fill ph-seal-check"></i>موثّق</span></div>
+        <div class="am-row"><span><i class="ph-fill ph-check-circle" style="color:#3FD68F"></i>تصميم الواجهات</span><b>1,200 ج</b></div>
+        <div class="am-row"><span><i class="ph ph-spinner-gap" style="color:#7AA2FF"></i>برمجة المتجر</span><b>2,000 ج</b></div>
+        <div class="am-bar"><span style="width:45%"></span></div>
+      </div>
+      <div class="am-card am-float am-f1"><i class="ph ph-lock-key"></i><div><small>محجوز في Escrow</small><b>2,800 ج</b></div></div>
+      <div class="am-card am-float am-f2"><i class="ph-fill ph-star"></i><div><small>التقييم</small><b>4.9</b></div></div>
     </div>
+    <div class="auth-trust"><span><i class="ph ph-shield-check"></i>تشفير كامل</span><span><i class="ph ph-users"></i>موافقة ولي الأمر</span><span><i class="ph ph-vault"></i>دفع محمي</span></div>
   </aside>
 
   <main class="auth-main">
@@ -34,31 +41,46 @@
         <button class="role-tab" data-role="admin" type="button"><i class="ph ph-shield-star"></i>فريق المنصة</button>
       </div>
 
-      <div class="tabs-pill" style="width:100%;margin-bottom:20px">
+      <div class="tabs-pill" style="width:100%;margin-bottom:20px" id="mode-tabs">
         <button class="active" style="flex:1;justify-content:center" data-login-mode="email" type="button"><i class="ph ph-envelope-simple"></i>بالإيميل</button>
         <button style="flex:1;justify-content:center" data-login-mode="phone" type="button"><i class="ph ph-device-mobile"></i>بالموبايل (OTP)</button>
       </div>
 
       <form id="login-form" novalidate>
         <div id="mode-email">
-          <div class="field"><label for="em">البريد الإلكتروني</label><div class="input-icon"><i class="ph ph-at"></i><input id="em" class="input ltr" type="email" placeholder="name@example.com" style="text-align:right"></div></div>
-          <div class="field"><label for="pw" style="display:flex;justify-content:space-between">كلمة المرور <a href="#" class="muted" style="font-weight:500;font-size:13px">نسيت كلمة المرور؟</a></label><div class="input-icon"><i class="ph ph-lock-simple"></i><input id="pw" class="input" type="password" placeholder="••••••••"><button type="button" class="trail" data-eye aria-label="إظهار"><i class="ph ph-eye"></i></button></div></div>
+          <div class="field"><label for="em"><i class="ph ph-envelope-simple"></i>البريد الإلكتروني</label><div class="input-icon"><i class="ph ph-at"></i><input id="em" class="input ltr" type="email" autocomplete="email" placeholder="name@example.com" style="text-align:right"></div></div>
+          <div class="field"><label for="pw" style="display:flex;justify-content:space-between;align-items:center"><span><i class="ph ph-lock-key"></i>كلمة المرور</span><a href="#" class="muted" style="font-weight:500;font-size:13px" data-toast="أرسلنا رابط إعادة تعيين كلمة المرور لإيميلك">نسيت كلمة المرور؟</a></label><div class="input-icon"><i class="ph ph-lock-simple"></i><input id="pw" class="input" type="password" autocomplete="current-password" placeholder="••••••••"><button type="button" class="trail" data-eye aria-label="إظهار كلمة المرور"><i class="ph ph-eye"></i></button></div></div>
         </div>
         <div id="mode-phone" class="hidden">
-          <div class="field"><label for="ph">رقم الموبايل</label><div class="input-icon"><i class="ph ph-phone"></i><input id="ph" class="input ltr" type="tel" placeholder="01x xxxx xxxx" style="text-align:right"></div><span class="hint">هنبعتلك كود تحقق من 6 أرقام في رسالة SMS.</span></div>
+          <div id="phone-step">
+            <div class="field"><label for="ph"><i class="ph ph-device-mobile"></i>رقم الموبايل</label>
+              <div class="phone-field" data-phone data-default="eg"><input id="ph" name="phone"><span class="ok-ic"><i class="ph-fill ph-check-circle"></i></span></div>
+              <span class="hint"><i class="ph ph-chat-centered-dots"></i> هنبعتلك كود تحقق من 6 أرقام في رسالة SMS أو WhatsApp.</span>
+            </div>
+            <div class="grid g-2" style="gap:8px;margin-bottom:16px">
+              <div class="option"><input type="radio" name="otpch" id="ch-sms" checked><label for="ch-sms" style="flex-direction:row;align-items:center;padding:12px 14px"><i class="ph ph-chat-text" style="font-size:20px"></i>SMS</label></div>
+              <div class="option"><input type="radio" name="otpch" id="ch-wa"><label for="ch-wa" style="flex-direction:row;align-items:center;padding:12px 14px"><i class="ph ph-whatsapp-logo" style="font-size:20px;color:#25D366"></i>WhatsApp</label></div>
+            </div>
+          </div>
+          <div id="otp-step" class="otp-step hidden">
+            <div class="center"><div class="cat-ic" style="background:var(--blue-soft);color:var(--blue);margin:0 auto 12px"><i class="ph ph-shield-check"></i></div><b style="font-size:17px">اكتب كود التحقق</b><p class="muted" style="font-size:14px;margin:4px 0 12px">أرسلنا كود من 6 أرقام إلى</p></div>
+            <div class="sent-to"><span id="sent-flag"></span><span dir="ltr" id="sent-num"></span><button type="button" id="edit-num" aria-label="تعديل الرقم" style="color:var(--blue)"><i class="ph ph-pencil-simple"></i></button></div>
+            <div class="otp"><input inputmode="numeric" maxlength="1" aria-label="رقم 1"><input inputmode="numeric" maxlength="1" aria-label="رقم 2"><input inputmode="numeric" maxlength="1" aria-label="رقم 3"><input inputmode="numeric" maxlength="1" aria-label="رقم 4"><input inputmode="numeric" maxlength="1" aria-label="رقم 5"><input inputmode="numeric" maxlength="1" aria-label="رقم 6"></div>
+            <div class="resend"><span>موصلكش الكود؟</span><button type="button" id="resend" disabled>إعادة الإرسال بعد <b id="cd">0:45</b></button></div>
+          </div>
         </div>
 
         <div id="mfa-note" class="notice n-blue hidden" style="margin-bottom:16px"><i class="ph ph-fingerprint"></i><div><b>تحقق ثنائي مطلوب</b><br>بعد كلمة المرور هيُطلب منك كود من تطبيق المصادقة.</div></div>
 
-        <label class="checkbox" style="margin-bottom:20px"><input type="checkbox" checked>تذكرني على هذا الجهاز</label>
-        <button class="btn btn-dark btn-block" type="submit">تسجيل الدخول<i class="ph ph-arrow-left"></i></button>
+        <label class="checkbox" style="margin-bottom:20px" id="remember"><input type="checkbox" checked>تذكرني على هذا الجهاز</label>
+        <button class="btn btn-dark btn-block" type="submit" id="login-submit"><span id="submit-txt">تسجيل الدخول</span><i class="ph ph-arrow-left"></i></button>
       </form>
 
       <div id="social-login">
         <div class="divider">أو</div>
         <div class="grid g-2">
-          <button class="btn btn-light" type="button"><i class="ph ph-google-logo"></i>Google</button>
-          <button class="btn btn-light" type="button"><i class="ph ph-apple-logo"></i>Apple</button>
+          <button class="btn btn-light" type="button" data-toast="تسجيل الدخول بـ Google متاح بعد ربط الحساب"><i class="ph ph-google-logo"></i>Google</button>
+          <button class="btn btn-light" type="button" data-toast="تسجيل الدخول بـ Apple متاح بعد ربط الحساب"><i class="ph ph-apple-logo"></i>Apple</button>
         </div>
       </div>
       <p id="signup-line" class="center muted" style="margin-top:24px;font-size:14.5px">لسه معندكش حساب؟ <a href="register.html" style="color:var(--blue);font-weight:600">أنشئ حساب مجاني</a></p>
@@ -66,5 +88,6 @@
   </main>
 </div>
 <script src="assets/js/app.js"></script>
+<script src="assets/js/ui.js"></script>
 </body>
 </html>

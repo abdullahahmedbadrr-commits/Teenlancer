@@ -8,7 +8,7 @@
 </head>
 <body data-role="teen" data-page="consultations.html">
 <div class="app"><div class="main"><div class="content">
-  <div class="page-head"><div><h1>الاستشارات التقنية</h1><p>احجز جلسة 1:1 مع Consultant يساعدك تنفذ مشروعك الخاص.</p></div></div>
+  <div class="page-head"><div><h1><span class="ph-ic"><i class="ph ph-lightbulb"></i></span>الاستشارات التقنية</h1><p>احجز جلسة 1:1 مع Consultant يساعدك تنفذ مشروعك الخاص.</p></div></div>
 
   <div class="tabs" data-tabs="#cons-panels">
     <button class="active" data-tab="c-book"><i class="ph ph-calendar-plus"></i>حجز جديد</button>
@@ -97,6 +97,7 @@
   <button class="btn btn-dark btn-block" data-close data-toast="شكرًا على تقييمك">إرسال التقييم</button>
 </div></div>
 <script src="assets/js/app.js"></script>
+<script src="assets/js/ui.js"></script>
 <script>
   const cal = document.getElementById('cal'); const d = ['ح','ن','ث','ر','خ','ج','س'];
   let h = d.map(x => `<div class="dow">${x}</div>`).join('');

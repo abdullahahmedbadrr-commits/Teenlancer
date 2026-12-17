@@ -8,7 +8,7 @@
 </head>
 <body data-role="teen" data-page="jobs.html">
 <div class="app"><div class="main"><div class="content">
-  <div class="page-head"><div><h1>الطلبات المتاحة</h1><p>طلبات من Clients موثقين، مترشحة حسب مهاراتك.</p></div><span class="pill-stat"><i class="ph ph-paper-plane-tilt"></i>متبقي لك 8 عروض هذا الشهر</span></div>
+  <div class="page-head"><div><h1><span class="ph-ic"><i class="ph ph-briefcase"></i></span>الطلبات المتاحة</h1><p>طلبات من Clients موثقين، مترشحة حسب مهاراتك.</p></div><span class="pill-stat"><i class="ph ph-paper-plane-tilt"></i>متبقي لك 8 عروض هذا الشهر</span></div>
   <div class="filter-bar" data-target="#jobs" style="margin-bottom:18px">
     <button class="chip active" data-filter="all">الكل</button>
     <button class="chip" data-filter="web"><i class="ph ph-globe"></i>مواقع</button>
@@ -66,7 +66,7 @@
 <div class="modal" id="proposal-modal"><div class="modal-card">
   <div class="mh"><h3>قدّم عرضك</h3><button class="icon-btn" data-close><i class="ph ph-x"></i></button></div>
   <div class="field"><label>رسالة العرض</label><textarea class="textarea" placeholder="عرّف بنفسك واشرح إزاي هتنفذ المشروع..."></textarea></div>
-  <div class="row"><div class="field"><label>السعر المقترح (ج)</label><input class="input" type="number" placeholder="2500"></div><div class="field"><label>مدة التنفيذ</label><select class="select"><option>7 أيام</option><option>14 يوم</option><option>21 يوم</option></select></div></div>
+  <div class="row"><div class="field"><label>السعر المقترح (ج)</label><div class="input-icon"><i class="ph ph-coins"></i><input class="input" type="number" placeholder="2500"></div></div><div class="field"><label>مدة التنفيذ</label><select class="select" data-icon="ph-timer"><option data-icon="ph-timer">7 أيام</option><option data-icon="ph-calendar-blank">14 يوم</option><option data-icon="ph-calendar">21 يوم</option></select></div></div>
   <div class="field"><label>تقسيم المراحل (Milestones)</label>
     <div class="mock-row"><span>1. التصميم</span><span>30%</span></div>
     <div class="mock-row"><span>2. البرمجة</span><span>50%</span></div>
@@ -77,5 +77,6 @@
   <button class="btn btn-dark btn-block" style="margin-top:14px" data-close data-toast="تم إرسال عرضك بنجاح"><i class="ph ph-paper-plane-tilt"></i>إرسال العرض</button>
 </div></div>
 <script src="assets/js/app.js"></script>
+<script src="assets/js/ui.js"></script>
 </body>
 </html>

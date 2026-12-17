@@ -48,7 +48,7 @@
       <button class="chip" data-filter="cyber"><i class="ph ph-shield-check"></i>Cybersecurity</button>
     </div>
     <div style="display:flex;gap:8px">
-      <select class="select" style="height:42px;border-radius:999px;width:auto"><option>الأعلى تقييمًا</option><option>الأحدث</option><option>السعر: من الأقل</option><option>السعر: من الأعلى</option></select>
+      <select class="select" style="height:42px;border-radius:999px;width:auto"><option data-icon="ph-star" data-desc="حسب تقييم العملاء">الأعلى تقييمًا</option><option data-icon="ph-sparkle" data-desc="آخر الخدمات المنشورة">الأحدث</option><option data-icon="ph-sort-ascending">السعر: من الأقل</option><option data-icon="ph-sort-descending">السعر: من الأعلى</option></select>
       <button class="btn btn-light btn-sm"><i class="ph ph-sliders-horizontal"></i>فلاتر</button>
     </div>
   </div>
@@ -159,6 +159,7 @@
   </div>
 </main>
 <script src="assets/js/app.js"></script>
+<script src="assets/js/ui.js"></script>
 <script>
   const h = location.hash.slice(1); const c = document.querySelector('.chip[data-filter="'+h+'"]'); if (c) c.click();
 </script>

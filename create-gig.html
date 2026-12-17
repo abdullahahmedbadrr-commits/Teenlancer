@@ -8,7 +8,7 @@
 </head>
 <body data-role="teen" data-page="create-gig.html">
 <div class="app"><div class="main"><div class="content">
-  <div class="page-head"><div><h1>خدماتي</h1><p>انشر خدماتك وتابع حالة المراجعة.</p></div></div>
+  <div class="page-head"><div><h1><span class="ph-ic"><i class="ph ph-storefront"></i></span>خدماتي</h1><p>انشر خدماتك وتابع حالة المراجعة.</p></div></div>
 
   <div class="tabs" data-tabs="#gig-panels">
     <button class="active" data-tab="t-list"><i class="ph ph-storefront"></i>خدماتي (4)</button>
@@ -38,10 +38,10 @@
 
           <div class="wz-panel">
             <h3 style="font-size:19px;margin-bottom:14px">تفاصيل الخدمة</h3>
-            <div class="field"><label>عنوان الخدمة</label><input class="input" placeholder="هعملك ... "><span class="hint">ابدأ بـ «هعملك» أو «هصممك» واذكر النتيجة اللي الـ Client هياخدها.</span></div>
-            <div class="row"><div class="field"><label>التصنيف</label><select class="select"><option>تطوير المواقع</option><option>التطبيقات</option><option>تطوير الألعاب</option><option>الذكاء الاصطناعي والأتمتة</option><option>الأمن السيبراني</option></select></div><div class="field"><label>الخدمة الفرعية</label><select class="select"><option>Landing Page</option><option>موقع تعريفي</option><option>متجر إلكتروني بسيط</option><option>تعديل على موقع قائم</option></select></div></div>
+            <div class="field"><label>عنوان الخدمة</label><div class="input-icon"><i class="ph ph-text-t"></i><input class="input" placeholder="هعملك ... "></div><span class="hint">ابدأ بـ «هعملك» أو «هصممك» واذكر النتيجة اللي الـ Client هياخدها.</span></div>
+            <div class="row"><div class="field"><label>التصنيف</label><select class="select" data-icon="ph-squares-four"><option data-icon="ph-globe">تطوير المواقع</option><option data-icon="ph-device-mobile">التطبيقات</option><option data-icon="ph-game-controller">تطوير الألعاب</option><option data-icon="ph-robot">الذكاء الاصطناعي والأتمتة</option><option data-icon="ph-shield-check">الأمن السيبراني</option></select></div><div class="field"><label>الخدمة الفرعية</label><select class="select" data-icon="ph-stack"><option data-icon="ph-browser">Landing Page</option><option data-icon="ph-identification-badge">موقع تعريفي</option><option data-icon="ph-shopping-cart">متجر إلكتروني بسيط</option><option data-icon="ph-wrench">تعديل على موقع قائم</option></select></div></div>
             <div class="field"><label>الوصف</label><textarea class="textarea" placeholder="اشرح الخدمة، اللي هتسلّمه، والتقنيات اللي هتستخدمها..."></textarea></div>
-            <div class="field"><label>الكلمات المفتاحية</label><input class="input" placeholder="React, Landing Page, Responsive"></div>
+            <div class="field"><label>الكلمات المفتاحية</label><div class="input-icon"><i class="ph ph-hash"></i><input class="input" placeholder="React, Landing Page, Responsive"></div></div>
           </div>
 
           <div class="wz-panel">
@@ -51,8 +51,8 @@
                 <thead><tr><th></th><th>Basic</th><th>Standard</th><th>Premium</th></tr></thead>
                 <tbody>
                   <tr><td><b>السعر (ج)</b></td><td><input class="input" style="height:40px" value="750"></td><td><input class="input" style="height:40px" value="1400"></td><td><input class="input" style="height:40px" value="2500"></td></tr>
-                  <tr><td><b>مدة التسليم</b></td><td><select class="select" style="height:40px"><option>3 أيام</option></select></td><td><select class="select" style="height:40px"><option>5 أيام</option></select></td><td><select class="select" style="height:40px"><option>7 أيام</option></select></td></tr>
-                  <tr><td><b>التعديلات</b></td><td><select class="select" style="height:40px"><option>1</option></select></td><td><select class="select" style="height:40px"><option>3</option></select></td><td><select class="select" style="height:40px"><option>غير محدود</option></select></td></tr>
+                  <tr><td><b>مدة التسليم</b></td><td><select class="select" style="height:40px"><option data-icon="ph-timer">3 أيام</option></select></td><td><select class="select" style="height:40px"><option data-icon="ph-timer">5 أيام</option></select></td><td><select class="select" style="height:40px"><option data-icon="ph-timer">7 أيام</option></select></td></tr>
+                  <tr><td><b>التعديلات</b></td><td><select class="select" style="height:40px"><option data-icon="ph-arrows-clockwise">1</option></select></td><td><select class="select" style="height:40px"><option data-icon="ph-arrows-clockwise">3</option></select></td><td><select class="select" style="height:40px"><option data-icon="ph-infinity">غير محدود</option></select></td></tr>
                 </tbody>
               </table>
             </div>
@@ -61,7 +61,7 @@
           <div class="wz-panel">
             <h3 style="font-size:19px;margin-bottom:14px">أمثلة أعمال</h3>
             <label class="upload"><i class="ph ph-cloud-arrow-up"></i><b style="color:var(--ink)">اسحب الصور هنا أو اضغط للرفع</b><br><small>PNG أو JPG حتى 5MB · الملفات بتتفحص تلقائيًا</small><input type="file" hidden multiple accept="image/*"></label>
-            <div class="field" style="margin-top:16px"><label>رابط مشروع منشور <span class="muted">(اختياري)</span></label><input class="input ltr" style="text-align:right" placeholder="https://"></div>
+            <div class="field" style="margin-top:16px"><label>رابط مشروع منشور <span class="muted">(اختياري)</span></label><div class="input-icon"><i class="ph ph-link"></i><input class="input ltr" style="text-align:right" placeholder="https://"></div></div>
           </div>
 
           <div class="wz-panel">
@@ -90,5 +90,6 @@
   </div>
 </div></div></div>
 <script src="assets/js/app.js"></script>
+<script src="assets/js/ui.js"></script>
 </body>
 </html>

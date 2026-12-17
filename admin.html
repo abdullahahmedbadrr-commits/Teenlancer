@@ -17,7 +17,7 @@
 
   <!-- OVERVIEW -->
   <section class="tab-panel active" id="overview">
-    <div class="page-head"><div><h1>نظرة عامة</h1><p>أداء المنصة خلال آخر 30 يوم</p></div><div style="display:flex;gap:8px"><select class="select" style="height:42px;border-radius:999px;width:auto"><option>آخر 30 يوم</option><option>آخر 7 أيام</option><option>هذا العام</option></select><button class="btn btn-dark btn-sm"><i class="ph ph-download-simple"></i>تصدير</button></div></div>
+    <div class="page-head"><div><h1><span class="ph-ic"><i class="ph ph-chart-pie-slice"></i></span>نظرة عامة</h1><p>أداء المنصة خلال آخر 30 يوم</p></div><div style="display:flex;gap:8px"><select class="select" style="height:42px;border-radius:999px;width:auto"><option data-icon="ph-calendar-dots">آخر 30 يوم</option><option data-icon="ph-calendar-blank">آخر 7 أيام</option><option data-icon="ph-calendar">هذا العام</option></select><button class="btn btn-dark btn-sm"><i class="ph ph-download-simple"></i>تصدير</button></div></div>
     <div class="grid g-4" style="margin-bottom:16px">
       <div class="stat" style="background:var(--blue);color:#fff"><div class="s-ic"><i class="ph ph-users-three"></i></div><span class="s-trend"><i class="ph ph-trend-up"></i>+24%</span><div><div class="s-val">1,284</div><div class="s-lbl">مستخدم جديد</div></div></div>
       <div class="stat" style="background:var(--green)"><div class="s-ic"><i class="ph ph-coins"></i></div><span class="s-trend"><i class="ph ph-trend-up"></i>+12%</span><div><div class="s-val">184K ج</div><div class="s-lbl">حجم المعاملات</div></div></div>
@@ -51,7 +51,7 @@
 
   <!-- USERS -->
   <section class="tab-panel" id="users">
-    <div class="page-head"><div><h1>المستخدمين</h1><p>إدارة حسابات الـ Teenagers والـ Clients</p></div></div>
+    <div class="page-head"><div><h1><span class="ph-ic"><i class="ph ph-users-three"></i></span>المستخدمين</h1><p>إدارة حسابات الـ Teenagers والـ Clients</p></div></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px" class="filter-bar" data-target="#users-tbody"><button class="chip active" data-filter="all">الكل (2,940)</button><button class="chip" data-filter="teen">Teenagers</button><button class="chip" data-filter="client">Clients</button></div>
     <div class="table-wrap">
       <table class="table">
@@ -69,7 +69,7 @@
 
   <!-- MODERATION -->
   <section class="tab-panel" id="moderation">
-    <div class="page-head"><div><h1>مراجعة المحتوى</h1><p>الموافقة على الخدمات والبروفايلات الجديدة قبل ظهورها</p></div><span class="badge b-amber">8 بانتظار</span></div>
+    <div class="page-head"><div><h1><span class="ph-ic"><i class="ph ph-check-square-offset"></i></span>مراجعة المحتوى</h1><p>الموافقة على الخدمات والبروفايلات الجديدة قبل ظهورها</p></div><span class="badge b-amber">8 بانتظار</span></div>
     <div class="grid g-2">
       <div class="card">
         <div style="display:flex;gap:12px;align-items:center;margin-bottom:12px"><div class="li-ic cv-amber"><i class="ph ph-shopping-cart"></i></div><div class="grow"><b>متجر إلكتروني بسيط</b><br><small class="muted">خدمة · يوسف.dev · تطوير المواقع · من 3,000 ج</small></div><span class="badge">منذ 3 ساعات</span></div>
@@ -96,7 +96,7 @@
 
   <!-- ORDERS -->
   <section class="tab-panel" id="orders">
-    <div class="page-head"><div><h1>الطلبات والعقود</h1><p>متابعة كل العقود والـ Milestones وحالة الـ Escrow</p></div></div>
+    <div class="page-head"><div><h1><span class="ph-ic"><i class="ph ph-receipt"></i></span>الطلبات والعقود</h1><p>متابعة كل العقود والـ Milestones وحالة الـ Escrow</p></div></div>
     <div class="table-wrap">
       <table class="table">
         <thead><tr><th>العقد</th><th>Teenager</th><th>Client</th><th>القيمة</th><th>المراحل</th><th>Escrow</th><th>الحالة</th></tr></thead>
@@ -112,7 +112,7 @@
 
   <!-- PAYMENTS -->
   <section class="tab-panel" id="payments">
-    <div class="page-head"><div><h1>المدفوعات</h1><p>الدفعات الواردة، المحجوز، الـ Payouts، العمولات والمرتجعات (Ledger)</p></div></div>
+    <div class="page-head"><div><h1><span class="ph-ic"><i class="ph ph-wallet"></i></span>المدفوعات</h1><p>الدفعات الواردة، المحجوز، الـ Payouts، العمولات والمرتجعات (Ledger)</p></div></div>
     <div class="grid g-4" style="margin-bottom:16px">
       <div class="stat white"><div class="s-ic"><i class="ph ph-arrow-down-left" style="color:#14945A"></i></div><div><div class="s-val">62.4K ج</div><div class="s-lbl muted">دفعات واردة</div></div></div>
       <div class="stat white"><div class="s-ic"><i class="ph ph-lock-key" style="color:#A87300"></i></div><div><div class="s-val">41.8K ج</div><div class="s-lbl muted">محجوز في Escrow</div></div></div>
@@ -134,7 +134,7 @@
 
   <!-- DISPUTES -->
   <section class="tab-panel" id="disputes">
-    <div class="page-head"><div><h1>النزاعات</h1><p>مراجعة المحادثات والتسليمات واتخاذ قرار نهائي مسجّل</p></div></div>
+    <div class="page-head"><div><h1><span class="ph-ic"><i class="ph ph-scales"></i></span>النزاعات</h1><p>مراجعة المحادثات والتسليمات واتخاذ قرار نهائي مسجّل</p></div></div>
     <div class="grid g-main">
       <div class="card">
         <div class="card-head"><h3><i class="ph ph-scales"></i>نزاع <span class="ltr">#DP-311</span> · Chatbot عيادة</h3><span class="badge b-red">مفتوح · 18 ساعة</span></div>
@@ -148,7 +148,7 @@
         <div class="field" style="margin-top:16px"><label>القرار</label>
           <div class="grid g-3"><div class="option"><input type="radio" name="dec" id="d1"><label for="d1"><i class="ph ph-user"></i>تحرير للـ Teenager</label></div><div class="option"><input type="radio" name="dec" id="d2"><label for="d2"><i class="ph ph-buildings"></i>إرجاع للـ Client</label></div><div class="option"><input type="radio" name="dec" id="d3" checked><label for="d3"><i class="ph ph-arrows-split"></i>تقسيم المبلغ</label></div></div>
         </div>
-        <div class="row"><div class="field"><label>للـ Teenager (ج)</label><input class="input" value="600"></div><div class="field"><label>للـ Client (ج)</label><input class="input" value="300"></div></div>
+        <div class="row"><div class="field"><label>للـ Teenager (ج)</label><div class="input-icon"><i class="ph ph-user"></i><input class="input" value="600"></div></div><div class="field"><label>للـ Client (ج)</label><div class="input-icon"><i class="ph ph-buildings"></i><input class="input" value="300"></div></div></div>
         <div class="field"><label>مبرر القرار</label><textarea class="textarea" placeholder="اكتب أسباب القرار..."></textarea></div>
         <button class="btn btn-dark" data-toast="تم تسجيل القرار وإبلاغ الطرفين"><i class="ph ph-gavel"></i>اعتماد القرار (نهائي)</button>
       </div>
@@ -165,7 +165,7 @@
 
   <!-- COURSE -->
   <section class="tab-panel" id="course">
-    <div class="page-head"><div><h1>الكورس</h1><p>جلسات Freelance for Teenagers · قالب متكرر مرتين شهريًا</p></div><button class="btn btn-dark" data-open="session-modal"><i class="ph ph-plus"></i>جلسة جديدة</button></div>
+    <div class="page-head"><div><h1><span class="ph-ic"><i class="ph ph-video-camera"></i></span>الكورس</h1><p>جلسات Freelance for Teenagers · قالب متكرر مرتين شهريًا</p></div><button class="btn btn-dark" data-open="session-modal"><i class="ph ph-plus"></i>جلسة جديدة</button></div>
     <div class="grid g-3" style="margin-bottom:16px">
       <div class="stat white"><div class="s-ic"><i class="ph ph-ticket" style="color:var(--blue)"></i></div><div><div class="s-val">36/50</div><div class="s-lbl muted">مسجلين في الجلسة القادمة</div></div></div>
       <div class="stat white"><div class="s-ic"><i class="ph ph-user-check" style="color:#14945A"></i></div><div><div class="s-val">87%</div><div class="s-lbl muted">متوسط نسبة الحضور</div></div></div>
@@ -179,7 +179,7 @@
 
   <!-- CONSULT -->
   <section class="tab-panel" id="consult">
-    <div class="page-head"><div><h1>الاستشارات</h1><p>إدارة الـ Consultants ومواعيدهم والحجوزات</p></div><button class="btn btn-dark"><i class="ph ph-user-plus"></i>إضافة Consultant</button></div>
+    <div class="page-head"><div><h1><span class="ph-ic"><i class="ph ph-lightbulb"></i></span>الاستشارات</h1><p>إدارة الـ Consultants ومواعيدهم والحجوزات</p></div><button class="btn btn-dark"><i class="ph ph-user-plus"></i>إضافة Consultant</button></div>
     <div class="grid g-3" style="margin-bottom:16px">
       <div class="card" style="display:flex;gap:12px;align-items:center"><div class="avatar av-blue">ط</div><div class="grow"><b>م. طارق سامي</b><br><small class="muted">Full-Stack · 12 جلسة هذا الشهر</small></div><span class="badge b-green">متاح</span></div>
       <div class="card" style="display:flex;gap:12px;align-items:center"><div class="avatar av-purple">د</div><div class="grow"><b>د. دينا فؤاد</b><br><small class="muted">AI & Data · 9 جلسات</small></div><span class="badge b-green">متاح</span></div>
@@ -195,7 +195,7 @@
 
   <!-- OFFERS -->
   <section class="tab-panel" id="offers">
-    <div class="page-head"><div><h1>قواعد العروض (Rules Engine)</h1><p>تحديد إمتى يظهر كل عرض للـ Teenager</p></div><button class="btn btn-dark"><i class="ph ph-plus"></i>قاعدة جديدة</button></div>
+    <div class="page-head"><div><h1><span class="ph-ic"><i class="ph ph-megaphone"></i></span>قواعد العروض (Rules Engine)</h1><p>تحديد إمتى يظهر كل عرض للـ Teenager</p></div><button class="btn btn-dark"><i class="ph ph-plus"></i>قاعدة جديدة</button></div>
     <div class="rule"><div class="li-ic" style="background:var(--blue-soft);color:var(--blue)"><i class="ph ph-user-plus"></i></div><div class="grow"><b>سجّل ومعملش كورس Freelance</b></div><i class="ph ph-arrow-left arrow"></i><span class="badge b-blue">كورس Freelance (الجلسة القادمة)</span><span class="muted" style="font-size:13px">CTR 22%</span><label class="switch"><input type="checkbox" checked><span></span></label></div>
     <div class="rule"><div class="li-ic" style="background:var(--orange-soft);color:#D9461A"><i class="ph ph-hourglass"></i></div><div class="grow"><b>نشر خدمة ومجاتلوش طلبات بعد 14 يوم</b></div><i class="ph ph-arrow-left arrow"></i><span class="badge b-orange">كورس + استشارة بروفايل</span><span class="muted" style="font-size:13px">CTR 17%</span><label class="switch"><input type="checkbox" checked><span></span></label></div>
     <div class="rule"><div class="li-ic" style="background:var(--amber-soft);color:#A87300"><i class="ph ph-rocket-launch"></i></div><div class="grow"><b>قال إن عنده مشروع خاص</b></div><i class="ph ph-arrow-left arrow"></i><span class="badge b-amber">حجز استشارة تقنية</span><span class="muted" style="font-size:13px">CTR 31%</span><label class="switch"><input type="checkbox" checked><span></span></label></div>
@@ -205,7 +205,7 @@
 
   <!-- REPORTS -->
   <section class="tab-panel" id="reports">
-    <div class="page-head"><div><h1>البلاغات والأمان</h1><p>بلاغات المحادثات والمستخدمين والرسائل المحجوبة بالفلتر</p></div></div>
+    <div class="page-head"><div><h1><span class="ph-ic"><i class="ph ph-flag"></i></span>البلاغات والأمان</h1><p>بلاغات المحادثات والمستخدمين والرسائل المحجوبة بالفلتر</p></div></div>
     <div class="table-wrap"><table class="table"><thead><tr><th>البلاغ</th><th>المبلّغ</th><th>ضد</th><th>الأولوية</th><th>الحالة</th><th></th></tr></thead><tbody>
       <tr><td><b>طلب تواصل خارج المنصة بشكل متكرر</b><br><small class="muted">محادثة · 3 رسائل محجوبة</small></td><td>عمر Games</td><td>QuickApps Ltd</td><td><span class="badge b-red"><i class="ph ph-warning"></i>سلامة طفل</span></td><td><span class="badge b-amber">قيد المراجعة</span></td><td><button class="btn btn-xs btn-danger" data-toast="تم تصعيد البلاغ وإيقاف الحساب">تصعيد</button></td></tr>
       <tr><td><b>رسالة تحتوي رقم موبايل</b><br><small class="muted">فلتر آلي</small></td><td>النظام</td><td>Client جديد</td><td><span class="badge b-amber">متوسطة</span></td><td><span class="badge">جديد</span></td><td><button class="btn btn-xs btn-light">مراجعة</button></td></tr>
@@ -215,7 +215,7 @@
 
   <!-- AUDIT -->
   <section class="tab-panel" id="audit">
-    <div class="page-head"><div><h1>Audit Log</h1><p>سجل ثابت لكل إجراء حساس على بيانات المستخدمين أو الأموال</p></div><button class="btn btn-light btn-sm"><i class="ph ph-download-simple"></i>تصدير CSV</button></div>
+    <div class="page-head"><div><h1><span class="ph-ic"><i class="ph ph-clock-counter-clockwise"></i></span>Audit Log</h1><p>سجل ثابت لكل إجراء حساس على بيانات المستخدمين أو الأموال</p></div><button class="btn btn-light btn-sm"><i class="ph ph-download-simple"></i>تصدير CSV</button></div>
     <div class="table-wrap"><table class="table"><thead><tr><th>الوقت</th><th>الموظف</th><th>الدور</th><th>الإجراء</th><th>الهدف</th><th>IP</th></tr></thead><tbody>
       <tr><td>17 ديسمبر · 07:02</td><td>م. أحمد خلاف</td><td>Admin</td><td>تعديل نسبة العمولة 12% ← 10%</td><td>الإعدادات</td><td class="ltr">41.33.x.x</td></tr>
       <tr><td>16 ديسمبر · 21:40</td><td>منى (Support)</td><td>Moderator</td><td>رفض خدمة مع سبب</td><td>Gig #4412</td><td class="ltr">156.20.x.x</td></tr>
@@ -226,13 +226,13 @@
 
   <!-- SETTINGS -->
   <section class="tab-panel" id="settings">
-    <div class="page-head"><div><h1>الإعدادات</h1><p>العمولات، التصنيفات، الأسعار، والنصوص القانونية</p></div></div>
+    <div class="page-head"><div><h1><span class="ph-ic"><i class="ph ph-gear-six"></i></span>الإعدادات</h1><p>العمولات، التصنيفات، الأسعار، والنصوص القانونية</p></div></div>
     <div class="grid g-2">
       <div class="card">
         <div class="card-head"><h3><i class="ph ph-percent"></i>العمولات والأسعار</h3></div>
-        <div class="field"><label>نسبة عمولة المنصة (%)</label><input class="input" value="10"></div>
-        <div class="row"><div class="field"><label>سعر جلسة الكورس (ج)</label><input class="input" value="150"></div><div class="field"><label>سعر الاستشارة (ج)</label><input class="input" value="350"></div></div>
-        <div class="field"><label>مهلة الإلغاء المسترد (ساعة)</label><input class="input" value="24"></div>
+        <div class="field"><label>نسبة عمولة المنصة (%)</label><div class="input-icon"><i class="ph ph-percent"></i><input class="input" value="10"></div></div>
+        <div class="row"><div class="field"><label>سعر جلسة الكورس (ج)</label><div class="input-icon"><i class="ph ph-ticket"></i><input class="input" value="150"></div></div><div class="field"><label>سعر الاستشارة (ج)</label><div class="input-icon"><i class="ph ph-lightbulb"></i><input class="input" value="350"></div></div></div>
+        <div class="field"><label>مهلة الإلغاء المسترد (ساعة)</label><div class="input-icon"><i class="ph ph-hourglass"></i><input class="input" value="24"></div></div>
         <button class="btn btn-dark btn-sm" data-toast="تم حفظ الإعدادات وتسجيلها في Audit Log">حفظ</button>
       </div>
       <div class="card">
@@ -270,18 +270,19 @@
 
 <div class="modal" id="reject-modal"><div class="modal-card">
   <div class="mh"><h3>رفض مع سبب</h3><button class="icon-btn" data-close><i class="ph ph-x"></i></button></div>
-  <div class="field"><label>السبب</label><select class="select"><option>الوصف غير واضح أو ناقص</option><option>يحتوي على وسيلة تواصل خارجية</option><option>أعمال غير أصلية</option><option>سعر غير منطقي</option><option>أخرى</option></select></div>
+  <div class="field"><label>السبب</label><select class="select" data-icon="ph-warning-circle"><option data-icon="ph-text-aa">الوصف غير واضح أو ناقص</option><option data-icon="ph-link-break">يحتوي على وسيلة تواصل خارجية</option><option data-icon="ph-copy">أعمال غير أصلية</option><option data-icon="ph-currency-circle-dollar">سعر غير منطقي</option><option data-icon="ph-dots-three-circle">أخرى</option></select></div>
   <div class="field"><label>ملاحظة للمستخدم</label><textarea class="textarea" placeholder="وضّح المطلوب تعديله..."></textarea></div>
   <button class="btn btn-danger btn-block" data-close data-toast="تم الرفض وإبلاغ المستخدم">تأكيد الرفض</button>
 </div></div>
 <div class="modal" id="session-modal"><div class="modal-card">
   <div class="mh"><h3>جلسة كورس جديدة</h3><button class="icon-btn" data-close><i class="ph ph-x"></i></button></div>
-  <div class="field"><label>العنوان</label><input class="input" placeholder="الجلسة 4: ..."></div>
-  <div class="row"><div class="field"><label>التاريخ</label><input class="input" type="date"></div><div class="field"><label>الوقت (القاهرة)</label><input class="input" type="time" value="18:00"></div></div>
-  <div class="row"><div class="field"><label>السعة القصوى</label><input class="input" type="number" value="50"></div><div class="field"><label>Instructor</label><select class="select"><option>م. منة الله</option></select></div></div>
+  <div class="field"><label>العنوان</label><div class="input-icon"><i class="ph ph-text-t"></i><input class="input" placeholder="الجلسة 4: ..."></div></div>
+  <div class="row"><div class="field"><label>التاريخ</label><div class="input-icon"><i class="ph ph-calendar-blank"></i><input class="input" type="date"></div></div><div class="field"><label>الوقت (القاهرة)</label><div class="input-icon"><i class="ph ph-clock"></i><input class="input" type="time" value="18:00"></div></div></div>
+  <div class="row"><div class="field"><label>السعة القصوى</label><div class="input-icon"><i class="ph ph-users"></i><input class="input" type="number" value="50"></div></div><div class="field"><label>Instructor</label><select class="select" data-icon="ph-chalkboard-teacher"><option data-icon="ph-chalkboard-teacher">م. منة الله</option></select></div></div>
   <label class="checkbox" style="margin-bottom:16px"><input type="checkbox" checked>تكرار تلقائي مرتين شهريًا</label>
   <button class="btn btn-dark btn-block" data-close data-toast="تم إنشاء الجلسة">إنشاء</button>
 </div></div>
 <script src="assets/js/app.js"></script>
+<script src="assets/js/ui.js"></script>
 </body>
 </html>

@@ -71,6 +71,7 @@
     const role = new URLSearchParams(location.search).get('as') || (shared && stored) || body.dataset.role;
     try { if (!shared) sessionStorage.setItem('tl_role', body.dataset.role); else sessionStorage.setItem('tl_role', role); } catch (e) {}
     if (!role || !NAV[role]) return;
+    body.dataset.activeRole = role;
     const cfg = NAV[role];
     const page = body.dataset.page || location.pathname.split('/').pop();
     const hash = location.hash;
@@ -139,8 +140,252 @@
   }
   window.tlToast = toast;
 
+  function initPage(root) {
+    // Generic tabs: [data-tabs] container with buttons[data-tab] → #id panels
+    root.querySelectorAll('[data-tabs]').forEach(group => {
+      group.addEventListener('click', e => {
+        const b = e.target.closest('button[data-tab]'); if (!b) return;
+        group.querySelectorAll('button[data-tab]').forEach(x => x.classList.toggle('active', x === b));
+        const scope = document.querySelector(group.dataset.tabs) || document;
+        scope.querySelectorAll(':scope > .tab-panel').forEach(p => p.classList.toggle('active', p.id === b.dataset.tab));
+        if (group.dataset.hash !== undefined) history.replaceState(null, '', '#' + b.dataset.tab);
+      });
+    });
+
+    // OTP auto-advance
+    root.querySelectorAll('.otp').forEach(box => {
+      const ins = [...box.querySelectorAll('input')];
+      ins.forEach((inp, i) => {
+        inp.addEventListener('input', () => { inp.value = inp.value.replace(/\D/g, '').slice(-1); if (inp.value && ins[i + 1]) ins[i + 1].focus(); });
+        inp.addEventListener('keydown', e => { if (e.key === 'Backspace' && !inp.value && ins[i - 1]) ins[i - 1].focus(); });
+      });
+    });
+
+    // Wizard
+    root.querySelectorAll('[data-wizard]').forEach(wz => {
+      const panels = [...wz.querySelectorAll('.wz-panel')];
+      const bars = [...wz.querySelectorAll('.wizard-steps span')];
+      const label = wz.querySelector('[data-step-label]');
+      let i = 0;
+      const show = () => {
+        panels.forEach((p, k) => p.classList.toggle('active', k === i));
+        bars.forEach((b, k) => { b.className = k < i ? 'done' : k === i ? 'current' : ''; });
+        if (label) label.textContent = `الخطوة ${i + 1} من ${panels.length}`;
+        wz.querySelectorAll('[data-prev]').forEach(b => b.style.visibility = i === 0 ? 'hidden' : 'visible');
+        const last = i === panels.length - 1;
+        wz.querySelectorAll('[data-next],[data-skip]').forEach(b => b.style.display = last ? 'none' : '');
+        wz.querySelectorAll('[data-finish]').forEach(b => b.style.display = last ? '' : 'none');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+      wz.addEventListener('click', e => {
+        if (e.target.closest('[data-next]')) { e.preventDefault(); if (i < panels.length - 1) { i++; show(); } }
+        if (e.target.closest('[data-prev]')) { e.preventDefault(); if (i > 0) { i--; show(); } }
+        if (e.target.closest('[data-skip]')) { e.preventDefault(); if (i < panels.length - 1) { i++; show(); } }
+      });
+      show();
+    });
+
+    // Admin: open tab from hash
+    const hashTabs = root.querySelector('[data-tabs][data-hash]');
+    if (hashTabs) {
+      const go = () => { const h = location.hash.slice(1); const b = hashTabs.querySelector(`[data-tab="${h}"]`); if (b) b.click(); document.querySelectorAll('.side-nav a, .mobile-nav a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === 'admin.html#' + (h || 'overview'))); };
+      window.__hashGo = go; if (!window.__hashBound) { window.__hashBound = true; window.addEventListener('hashchange', () => window.__hashGo && window.__hashGo()); } go();
+    }
+
+    // Package tabs
+    root.querySelectorAll('.pkg-tabs').forEach(t => {
+      t.addEventListener('click', e => {
+        const b = e.target.closest('button'); if (!b) return;
+        t.querySelectorAll('button').forEach(x => x.classList.toggle('active', x === b));
+        const d = JSON.parse(b.dataset.pkg);
+        const box = t.nextElementSibling;
+        box.querySelector('[data-p=price]').textContent = d.price;
+        box.querySelector('[data-p=days]').textContent = d.days;
+        box.querySelector('[data-p=rev]').textContent = d.rev;
+        box.querySelector('[data-p=desc]').textContent = d.desc;
+      });
+    });
+
+    // Chat with contact-info filter (demo of in-platform moderation)
+    const chatForm = root.querySelector('#chat-form');
+    if (chatForm) {
+      const body = document.querySelector('.chat-body');
+      body.scrollTop = body.scrollHeight;
+      chatForm.addEventListener('submit', e => {
+        e.preventDefault();
+        const inp = chatForm.querySelector('input'); const v = inp.value.trim(); if (!v) return;
+        const bad = /(\+?\d[\d\s-]{7,})|([\w.+-]+@[\w-]+\.[\w.]+)|(https?:\/\/|www\.|wa\.me|t\.me|instagram|facebook|whatsapp|واتس)/i.test(v);
+        const m = document.createElement('div');
+        const time = new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+        if (bad) {
+          m.className = 'msg sys'; m.innerHTML = '<i class="ph ph-shield-warning"></i> تم حجب الرسالة: مشاركة أرقام أو إيميلات أو روابط تواصل خارجية غير مسموحة حفاظًا على أمانك.';
+        } else {
+          m.className = 'msg me'; m.textContent = v; const t = document.createElement('time'); t.textContent = time; m.appendChild(t);
+        }
+        body.appendChild(m); inp.value = ''; body.scrollTop = body.scrollHeight;
+      });
+    }
+
+    // Login role tabs
+    const roleTabs = root.querySelector('.role-tabs');
+    if (roleTabs) {
+      const meta = {
+        teen: { t: 'أهلًا بيك يا بطل', s: 'سجّل دخولك لحساب الـ Teenager وابدأ تكسب من مهاراتك.', go: 'teen-dashboard.html', mfa: false },
+        client: { t: 'مرحبًا بعودتك', s: 'ادخل لحساب الـ Client وتابع طلباتك وعقودك.', go: 'client-dashboard.html', mfa: false },
+        admin: { t: 'دخول فريق المنصة', s: 'الدخول مخصص لفريق Teenlancers ويتطلب تحقق ثنائي (MFA).', go: 'admin.html', mfa: true },
+      };
+      const form = document.getElementById('login-form');
+      const set = (r) => {
+        roleTabs.querySelectorAll('.role-tab').forEach(b => b.classList.toggle('active', b.dataset.role === r));
+        document.getElementById('login-title').textContent = meta[r].t;
+        document.getElementById('login-sub').textContent = meta[r].s;
+        document.getElementById('mfa-note').classList.toggle('hidden', !meta[r].mfa);
+        document.getElementById('signup-line').classList.toggle('hidden', meta[r].mfa);
+        document.getElementById('social-login').classList.toggle('hidden', meta[r].mfa);
+        form.dataset.go = meta[r].go;
+        const mt = document.getElementById('mode-tabs');
+        if (mt) { mt.classList.toggle('hidden', r === 'admin'); if (r === 'admin') mt.querySelector('[data-login-mode="email"]').click(); }
+      };
+      roleTabs.addEventListener('click', e => { const b = e.target.closest('.role-tab'); if (b) set(b.dataset.role); });
+      const qs = new URLSearchParams(location.search).get('role') || location.hash.slice(1); set(meta[qs] ? qs : 'teen');
+      let mode = 'email', step = 'phone', timer = null;
+      const txt = document.getElementById('submit-txt');
+      const btn = document.getElementById('login-submit');
+      const startTimer = () => {
+        let t = 45; const rs = document.getElementById('resend'), cd = document.getElementById('cd');
+        rs.disabled = true; clearInterval(timer);
+        rs.innerHTML = 'إعادة الإرسال بعد <b id="cd">0:45</b>';
+        timer = setInterval(() => { t--; const c = document.getElementById('cd'); if (c) c.textContent = '0:' + String(t).padStart(2, '0'); if (t <= 0) { clearInterval(timer); rs.disabled = false; rs.textContent = 'إعادة الإرسال'; } }, 1000);
+      };
+      const setStep = (st) => {
+        step = st;
+        document.getElementById('phone-step').classList.toggle('hidden', st !== 'phone');
+        document.getElementById('otp-step').classList.toggle('hidden', st !== 'otp');
+        txt.textContent = mode === 'phone' ? (st === 'phone' ? 'إرسال كود التحقق' : 'تأكيد وتسجيل الدخول') : 'تسجيل الدخول';
+        document.getElementById('remember').classList.toggle('hidden', mode === 'phone' && st === 'otp');
+      };
+      const loading = (cb) => { btn.disabled = true; const o = txt.textContent; txt.textContent = 'جارٍ التحقق...'; btn.querySelector('i').className = 'ph ph-spinner-gap spin'; setTimeout(() => { btn.disabled = false; btn.querySelector('i').className = 'ph ph-arrow-left'; txt.textContent = o; cb(); }, 700); };
+      form.addEventListener('submit', e => {
+        e.preventDefault();
+        if (mode === 'phone' && step === 'phone') {
+          const pf = document.querySelector('#mode-phone .phone-field'), num = document.getElementById('ph').value.trim();
+          if (!num) { pf.classList.add('invalid'); document.getElementById('ph').focus(); window.tlToast && tlToast('اكتب رقم الموبايل الأول', 'ph-warning'); return; }
+          loading(() => {
+            document.getElementById('sent-num').textContent = pf.dataset.dial + ' ' + num;
+            document.getElementById('sent-flag').innerHTML = pf.querySelector('.cc-btn .flag').outerHTML;
+            setStep('otp'); startTimer(); document.querySelector('#otp-step .otp input').focus();
+            window.tlToast && tlToast('تم إرسال كود التحقق');
+          });
+          return;
+        }
+        loading(() => { location.href = form.dataset.go; });
+      });
+      document.getElementById('edit-num').addEventListener('click', () => setStep('phone'));
+      document.getElementById('resend').addEventListener('click', () => { startTimer(); window.tlToast && tlToast('تم إرسال كود جديد'); });
+      root.querySelectorAll('#otp-step .otp input').forEach((inp, i, all) => inp.addEventListener('input', () => { if (i === all.length - 1 && [...all].every(x => x.value)) form.requestSubmit(); }));
+      window.__setLoginMode = (m) => { mode = m; setStep(m === 'phone' ? step : 'phone'); document.getElementById('remember').classList.toggle('hidden', m === 'phone' && step === 'otp'); };
+      root.querySelectorAll('[data-login-mode]').forEach(b => b.addEventListener('click', () => {
+        root.querySelectorAll('[data-login-mode]').forEach(x => x.classList.toggle('active', x === b));
+        document.getElementById('mode-email').classList.toggle('hidden', b.dataset.loginMode !== 'email');
+        document.getElementById('mode-phone').classList.toggle('hidden', b.dataset.loginMode !== 'phone');
+        window.__setLoginMode && window.__setLoginMode(b.dataset.loginMode);
+      }));
+    }
+
+    // Password visibility
+    root.querySelectorAll('[data-eye]').forEach(b => b.addEventListener('click', () => {
+      const i = b.parentElement.querySelector('input'); i.type = i.type === 'password' ? 'text' : 'password';
+      b.querySelector('i').className = 'ph ' + (i.type === 'password' ? 'ph-eye' : 'ph-eye-slash');
+    }));
+
+    // Landing: audience tabs
+    root.querySelectorAll('[data-aud]').forEach(b => b.addEventListener('click', () => {
+      root.querySelectorAll('[data-aud]').forEach(x => x.classList.toggle('active', x === b));
+      root.querySelectorAll('[data-aud-panel]').forEach(p => p.classList.toggle('hidden', p.dataset.audPanel !== b.dataset.aud));
+    }));
+
+    // Reveal on scroll
+    const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.style.opacity = 1; en.target.style.transform = 'none'; io.unobserve(en.target); } }), { threshold: .12 }) : null;
+    root.querySelectorAll('[data-reveal]').forEach(el => { if (!io) return; el.style.opacity = 0; el.style.transform = 'translateY(24px)'; el.style.transition = 'opacity .7s ease, transform .7s ease'; io.observe(el); });
+  }
+  window.tlInitPage = initPage;
+
+  // ---------- Smooth in-app navigation (no full page reload) ----------
+  const SHARED = ['contract.html', 'messages.html'];
+  function currentRole() { return document.body.dataset.activeRole || document.body.dataset.role; }
+  function syncNav(url) {
+    const u = new URL(url, location.href);
+    const file = u.pathname.split('/').pop() || 'index.html';
+    document.querySelectorAll('.side-nav a, .mobile-nav a').forEach(a => {
+      const h = new URL(a.getAttribute('href'), location.href);
+      const f = h.pathname.split('/').pop();
+      let on = f === file;
+      if (on && f === 'admin.html') on = (h.hash || '#overview') === (u.hash || '#overview');
+      a.classList.toggle('active', on);
+    });
+  }
+  let navigating = false;
+  async function navigate(url, push = true) {
+    if (navigating) return;
+    navigating = true;
+    const content = document.querySelector('.content');
+    try {
+      const res = await fetch(url, { credentials: 'same-origin' });
+      if (!res.ok) throw new Error(res.status);
+      const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
+      const nb = doc.body;
+      const nextContent = doc.querySelector('.content');
+      const role = currentRole();
+      const file = new URL(url, location.href).pathname.split('/').pop();
+      const okRole = nb.dataset.role === role || (SHARED.includes(file) && nb.dataset.role);
+      if (!nextContent || !okRole) { location.href = url; return; }
+      content.classList.add('swap-out');
+      await new Promise(r => setTimeout(r, 120));
+      // page-level modals
+      document.querySelectorAll('body > .modal:not(#notif-modal)').forEach(m => m.remove());
+      doc.querySelectorAll('body > .modal').forEach(m => document.body.appendChild(document.importNode(m, true)));
+      content.innerHTML = nextContent.innerHTML;
+      document.title = doc.title;
+      document.body.dataset.page = nb.dataset.page || file;
+      if (push) history.pushState({ tl: 1 }, '', url);
+      syncNav(url);
+      window.scrollTo(0, 0);
+      document.getElementById('sidebar')?.classList.remove('open');
+      document.getElementById('backdrop')?.classList.remove('show');
+      // page scripts (inline only)
+      doc.querySelectorAll('body > script:not([src])').forEach(sc => { const n = document.createElement('script'); n.textContent = '{' + sc.textContent + '}'; document.body.appendChild(n); n.remove(); });
+      initPage(content);
+      document.querySelectorAll('body > .modal:not(#notif-modal)').forEach(m => initPage(m));
+      window.tlUI && tlUI.init(document);
+      window.tlUI && tlUI.animate && tlUI.animate(content);
+      content.classList.remove('swap-out');
+      content.classList.add('swap-in');
+      setTimeout(() => content.classList.remove('swap-in'), 320);
+    } catch (err) {
+      location.href = url;
+    } finally { navigating = false; }
+  }
+  function enablePjax() {
+    if (!document.body.dataset.role || !/^https?:$/.test(location.protocol)) return;
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('a[href]');
+      if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || a.target || a.hasAttribute('download')) return;
+      const href = a.getAttribute('href');
+      if (!href || href.startsWith('#') || /^(mailto|tel|javascript):/.test(href)) return;
+      const u = new URL(href, location.href);
+      if (u.origin !== location.origin || !/\.html$/.test(u.pathname)) return;
+      if (u.pathname === location.pathname && u.search === location.search) return; // same page (hash links)
+      e.preventDefault();
+      navigate(u.href);
+    });
+    window.addEventListener('popstate', () => navigate(location.href, false));
+  }
+
+  // Build the shell right away (script is at the end of <body>) so there is no flash
+  buildShell();
+
   document.addEventListener('DOMContentLoaded', () => {
-    buildShell();
+    enablePjax();
 
     // Sidebar toggle
     document.addEventListener('click', (e) => {
@@ -180,133 +425,6 @@
       if (day) { day.parentElement.querySelectorAll('button').forEach(s => s.classList.remove('sel')); day.classList.add('sel'); }
     });
 
-    // Generic tabs: [data-tabs] container with buttons[data-tab] → #id panels
-    document.querySelectorAll('[data-tabs]').forEach(group => {
-      group.addEventListener('click', e => {
-        const b = e.target.closest('button[data-tab]'); if (!b) return;
-        group.querySelectorAll('button[data-tab]').forEach(x => x.classList.toggle('active', x === b));
-        const scope = document.querySelector(group.dataset.tabs) || document;
-        scope.querySelectorAll(':scope > .tab-panel').forEach(p => p.classList.toggle('active', p.id === b.dataset.tab));
-        if (group.dataset.hash !== undefined) history.replaceState(null, '', '#' + b.dataset.tab);
-      });
-    });
-
-    // OTP auto-advance
-    document.querySelectorAll('.otp').forEach(box => {
-      const ins = [...box.querySelectorAll('input')];
-      ins.forEach((inp, i) => {
-        inp.addEventListener('input', () => { inp.value = inp.value.replace(/\D/g, '').slice(-1); if (inp.value && ins[i + 1]) ins[i + 1].focus(); });
-        inp.addEventListener('keydown', e => { if (e.key === 'Backspace' && !inp.value && ins[i - 1]) ins[i - 1].focus(); });
-      });
-    });
-
-    // Wizard
-    document.querySelectorAll('[data-wizard]').forEach(wz => {
-      const panels = [...wz.querySelectorAll('.wz-panel')];
-      const bars = [...wz.querySelectorAll('.wizard-steps span')];
-      const label = wz.querySelector('[data-step-label]');
-      let i = 0;
-      const show = () => {
-        panels.forEach((p, k) => p.classList.toggle('active', k === i));
-        bars.forEach((b, k) => { b.className = k < i ? 'done' : k === i ? 'current' : ''; });
-        if (label) label.textContent = `الخطوة ${i + 1} من ${panels.length}`;
-        wz.querySelectorAll('[data-prev]').forEach(b => b.style.visibility = i === 0 ? 'hidden' : 'visible');
-        const last = i === panels.length - 1;
-        wz.querySelectorAll('[data-next],[data-skip]').forEach(b => b.style.display = last ? 'none' : '');
-        wz.querySelectorAll('[data-finish]').forEach(b => b.style.display = last ? '' : 'none');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      };
-      wz.addEventListener('click', e => {
-        if (e.target.closest('[data-next]')) { e.preventDefault(); if (i < panels.length - 1) { i++; show(); } }
-        if (e.target.closest('[data-prev]')) { e.preventDefault(); if (i > 0) { i--; show(); } }
-        if (e.target.closest('[data-skip]')) { e.preventDefault(); if (i < panels.length - 1) { i++; show(); } }
-      });
-      show();
-    });
-
-    // Admin: open tab from hash
-    const hashTabs = document.querySelector('[data-tabs][data-hash]');
-    if (hashTabs) {
-      const go = () => { const h = location.hash.slice(1); const b = hashTabs.querySelector(`[data-tab="${h}"]`); if (b) b.click(); document.querySelectorAll('.side-nav a, .mobile-nav a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === 'admin.html#' + (h || 'overview'))); };
-      window.addEventListener('hashchange', go); go();
-    }
-
-    // Package tabs
-    document.querySelectorAll('.pkg-tabs').forEach(t => {
-      t.addEventListener('click', e => {
-        const b = e.target.closest('button'); if (!b) return;
-        t.querySelectorAll('button').forEach(x => x.classList.toggle('active', x === b));
-        const d = JSON.parse(b.dataset.pkg);
-        const box = t.nextElementSibling;
-        box.querySelector('[data-p=price]').textContent = d.price;
-        box.querySelector('[data-p=days]').textContent = d.days;
-        box.querySelector('[data-p=rev]').textContent = d.rev;
-        box.querySelector('[data-p=desc]').textContent = d.desc;
-      });
-    });
-
-    // Chat with contact-info filter (demo of in-platform moderation)
-    const chatForm = document.getElementById('chat-form');
-    if (chatForm) {
-      const body = document.querySelector('.chat-body');
-      body.scrollTop = body.scrollHeight;
-      chatForm.addEventListener('submit', e => {
-        e.preventDefault();
-        const inp = chatForm.querySelector('input'); const v = inp.value.trim(); if (!v) return;
-        const bad = /(\+?\d[\d\s-]{7,})|([\w.+-]+@[\w-]+\.[\w.]+)|(https?:\/\/|www\.|wa\.me|t\.me|instagram|facebook|whatsapp|واتس)/i.test(v);
-        const m = document.createElement('div');
-        const time = new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
-        if (bad) {
-          m.className = 'msg sys'; m.innerHTML = '<i class="ph ph-shield-warning"></i> تم حجب الرسالة: مشاركة أرقام أو إيميلات أو روابط تواصل خارجية غير مسموحة حفاظًا على أمانك.';
-        } else {
-          m.className = 'msg me'; m.textContent = v; const t = document.createElement('time'); t.textContent = time; m.appendChild(t);
-        }
-        body.appendChild(m); inp.value = ''; body.scrollTop = body.scrollHeight;
-      });
-    }
-
-    // Login role tabs
-    const roleTabs = document.querySelector('.role-tabs');
-    if (roleTabs) {
-      const meta = {
-        teen: { t: 'أهلًا بيك يا بطل', s: 'سجّل دخولك لحساب الـ Teenager وابدأ تكسب من مهاراتك.', go: 'teen-dashboard.html', mfa: false },
-        client: { t: 'مرحبًا بعودتك', s: 'ادخل لحساب الـ Client وتابع طلباتك وعقودك.', go: 'client-dashboard.html', mfa: false },
-        admin: { t: 'دخول فريق المنصة', s: 'الدخول مخصص لفريق Teenlancers ويتطلب تحقق ثنائي (MFA).', go: 'admin.html', mfa: true },
-      };
-      const form = document.getElementById('login-form');
-      const set = (r) => {
-        roleTabs.querySelectorAll('.role-tab').forEach(b => b.classList.toggle('active', b.dataset.role === r));
-        document.getElementById('login-title').textContent = meta[r].t;
-        document.getElementById('login-sub').textContent = meta[r].s;
-        document.getElementById('mfa-note').classList.toggle('hidden', !meta[r].mfa);
-        document.getElementById('signup-line').classList.toggle('hidden', meta[r].mfa);
-        document.getElementById('social-login').classList.toggle('hidden', meta[r].mfa);
-        form.dataset.go = meta[r].go;
-      };
-      roleTabs.addEventListener('click', e => { const b = e.target.closest('.role-tab'); if (b) set(b.dataset.role); });
-      const qs = new URLSearchParams(location.search).get('role') || location.hash.slice(1); set(meta[qs] ? qs : 'teen');
-      form.addEventListener('submit', e => { e.preventDefault(); location.href = form.dataset.go; });
-      document.querySelectorAll('[data-login-mode]').forEach(b => b.addEventListener('click', () => {
-        document.querySelectorAll('[data-login-mode]').forEach(x => x.classList.toggle('active', x === b));
-        document.getElementById('mode-email').classList.toggle('hidden', b.dataset.loginMode !== 'email');
-        document.getElementById('mode-phone').classList.toggle('hidden', b.dataset.loginMode !== 'phone');
-      }));
-    }
-
-    // Password visibility
-    document.querySelectorAll('[data-eye]').forEach(b => b.addEventListener('click', () => {
-      const i = b.parentElement.querySelector('input'); i.type = i.type === 'password' ? 'text' : 'password';
-      b.querySelector('i').className = 'ph ' + (i.type === 'password' ? 'ph-eye' : 'ph-eye-slash');
-    }));
-
-    // Landing: audience tabs
-    document.querySelectorAll('[data-aud]').forEach(b => b.addEventListener('click', () => {
-      document.querySelectorAll('[data-aud]').forEach(x => x.classList.toggle('active', x === b));
-      document.querySelectorAll('[data-aud-panel]').forEach(p => p.classList.toggle('hidden', p.dataset.audPanel !== b.dataset.aud));
-    }));
-
-    // Reveal on scroll
-    const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.style.opacity = 1; en.target.style.transform = 'none'; io.unobserve(en.target); } }), { threshold: .12 }) : null;
-    document.querySelectorAll('[data-reveal]').forEach(el => { if (!io) return; el.style.opacity = 0; el.style.transform = 'translateY(24px)'; el.style.transition = 'opacity .7s ease, transform .7s ease'; io.observe(el); });
+    initPage(document);
   });
 })();
