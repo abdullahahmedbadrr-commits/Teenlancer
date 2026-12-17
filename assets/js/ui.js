@@ -233,6 +233,115 @@
     });
   }
 
+
+  /* ---------------- Date picker ---------------- */
+  const AR_MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  const AR_DAYS = ['س','ح','ن','ث','ر','خ','ج']; // week starts Saturday
+  const pad = (n) => String(n).padStart(2, '0');
+  const iso = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const parseISO = (v) => { const m = /^(\d{4})-(\d{2})(?:-(\d{2}))?$/.exec(v || ''); return m ? new Date(+m[1], +m[2] - 1, +(m[3] || 1)) : null; };
+  function enhanceDate(input) {
+    if (input.dataset.enhanced) return;
+    input.dataset.enhanced = '1';
+    const monthMode = input.type === 'month';
+    const wrapIcon = input.closest('.input-icon');
+    const host = wrapIcon || input;
+    const wrap = document.createElement('div');
+    wrap.className = 'dd dp';
+    host.parentNode.insertBefore(wrap, host);
+    const btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'dd-trigger';
+    btn.setAttribute('aria-haspopup', 'dialog');
+    const lbl = wrap.closest('.field')?.querySelector('label');
+    if (lbl) { lbl.id = lbl.id || 'dp-' + Math.random().toString(36).slice(2, 7); btn.setAttribute('aria-labelledby', lbl.id); }
+    wrap.appendChild(btn);
+    wrap.appendChild(host);
+    host.classList.add('dd-native'); input.tabIndex = -1;
+    const icon = (wrapIcon && wrapIcon.querySelector(':scope > i')?.className) || 'ph ph-calendar-blank';
+    const isBirth = /ميلاد/.test(lbl?.textContent || '');
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    const max = parseISO(input.max) || (isBirth ? new Date(today.getFullYear() - 8, 11, 31) : null);
+    const min = parseISO(input.min) || (isBirth ? new Date(today.getFullYear() - 19, 0, 1) : null);
+    let sel = parseISO(input.value);
+    let view = sel ? new Date(sel) : (isBirth ? new Date(today.getFullYear() - 15, 0, 1) : new Date(today));
+    view.setDate(1);
+    let mode = monthMode ? 'months' : 'days';
+    const fmt = (d) => monthMode ? `${AR_MONTHS[d.getMonth()]} ${d.getFullYear()}` : `${d.getDate()} ${AR_MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+    const draw = () => { btn.innerHTML = `<i class="${icon} dd-lead"></i><span class="dd-value${sel ? '' : ' ph-hold'}">${sel ? fmt(sel) : (monthMode ? 'اختر الشهر' : (isBirth ? 'اختر تاريخ ميلادك' : 'اختر التاريخ'))}</span><i class="ph-bold ph-caret-down dd-caret"></i>`; };
+    draw();
+    const menu = document.createElement('div');
+    menu.className = 'dd-menu dp-menu'; menu.setAttribute('role', 'dialog');
+    const out = (d) => (min && d < min) || (max && d > max);
+    const render = () => {
+      const y = view.getFullYear(), m = view.getMonth();
+      let head = '', body = '';
+      if (mode === 'days') {
+        head = `<button type="button" class="dp-nav" data-a="prev" aria-label="الشهر السابق"><i class="ph-bold ph-caret-right"></i></button>
+          <div class="dp-title"><button type="button" data-a="months">${AR_MONTHS[m]}</button><button type="button" data-a="years">${y}</button></div>
+          <button type="button" class="dp-nav" data-a="next" aria-label="الشهر التالي"><i class="ph-bold ph-caret-left"></i></button>`;
+        const first = new Date(y, m, 1), offset = (first.getDay() + 1) % 7, days = new Date(y, m + 1, 0).getDate();
+        body = `<div class="dp-grid dp-days">${AR_DAYS.map((d) => `<span class="dp-dow">${d}</span>`).join('')}`;
+        for (let i = 0; i < offset; i++) body += '<span></span>';
+        for (let d = 1; d <= days; d++) {
+          const dt = new Date(y, m, d);
+          const cls = [sel && +dt === +sel ? 'sel' : '', +dt === +today ? 'today' : '', out(dt) ? 'off' : ''].join(' ');
+          body += `<button type="button" class="dp-day ${cls}" data-d="${d}" ${out(dt) ? 'disabled' : ''}>${d}</button>`;
+        }
+        body += '</div>';
+      } else if (mode === 'months') {
+        head = `<button type="button" class="dp-nav" data-a="py" aria-label="السنة السابقة"><i class="ph-bold ph-caret-right"></i></button><div class="dp-title"><button type="button" data-a="years">${y}</button></div><button type="button" class="dp-nav" data-a="ny" aria-label="السنة التالية"><i class="ph-bold ph-caret-left"></i></button>`;
+        body = `<div class="dp-grid dp-months">${AR_MONTHS.map((n, i) => { const dt = new Date(y, i, 1); const o = (min && new Date(y, i + 1, 0) < min) || (max && dt > max); const s = sel && sel.getFullYear() === y && sel.getMonth() === i; return `<button type="button" class="dp-cell ${s ? 'sel' : ''} ${o ? 'off' : ''}" data-m="${i}" ${o ? 'disabled' : ''}>${n}</button>`; }).join('')}</div>`;
+      } else {
+        const start = Math.floor(y / 12) * 12;
+        head = `<button type="button" class="dp-nav" data-a="pp" aria-label="السابق"><i class="ph-bold ph-caret-right"></i></button><div class="dp-title"><span>${start} – ${start + 11}</span></div><button type="button" class="dp-nav" data-a="np" aria-label="التالي"><i class="ph-bold ph-caret-left"></i></button>`;
+        body = '<div class="dp-grid dp-months">';
+        for (let yy = start; yy < start + 12; yy++) { const o = (min && yy < min.getFullYear()) || (max && yy > max.getFullYear()); body += `<button type="button" class="dp-cell ${sel && sel.getFullYear() === yy ? 'sel' : ''} ${yy === today.getFullYear() ? 'today' : ''} ${o ? 'off' : ''}" data-y="${yy}" ${o ? 'disabled' : ''}>${yy}</button>`; }
+        body += '</div>';
+      }
+      menu.innerHTML = `<div class="dp-head">${head}</div><div class="dp-body" data-mode="${mode}">${body}</div>
+        <div class="dp-foot"><button type="button" data-a="clear">مسح</button>${isBirth ? `<span class="muted">${min ? min.getFullYear() : ''} – ${max ? max.getFullYear() : ''}</span>` : `<button type="button" data-a="today">${monthMode ? 'هذا الشهر' : 'اليوم'}</button>`}</div>`;
+    };
+    const commit = () => { input.value = sel ? (monthMode ? `${sel.getFullYear()}-${pad(sel.getMonth() + 1)}` : iso(sel)) : ''; input.dispatchEvent(new Event('change', { bubbles: true })); draw(); btn.classList.add('picked'); setTimeout(() => btn.classList.remove('picked'), 400); };
+    const api = {
+      menu, anchor: btn,
+      place() { const r = btn.getBoundingClientRect(); const w = 312; menu.style.width = w + 'px'; const mh = menu.offsetHeight; const up = innerHeight - r.bottom < mh + 12 && r.top > innerHeight - r.bottom; menu.classList.toggle('up', up); menu.style.top = (up ? r.top - mh - 8 : r.bottom + 8) + 'px'; let left = r.right - w; left = Math.min(Math.max(8, left), innerWidth - w - 8); menu.style.left = left + 'px'; },
+      open() { closeOpen(); mode = monthMode ? 'months' : (isBirth && !sel ? 'years' : 'days'); render(); document.body.appendChild(menu); api.place(); requestAnimationFrame(() => menu.classList.add('show')); btn.classList.add('open'); openMenu = api; },
+      close() { menu.classList.remove('show'); btn.classList.remove('open'); setTimeout(() => { if (!menu.classList.contains('show')) menu.remove(); }, 160); if (openMenu === api) openMenu = null; },
+    };
+    menu.addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b || b.disabled) return;
+      const a = b.dataset.a;
+      if (a === 'prev') view.setMonth(view.getMonth() - 1);
+      else if (a === 'next') view.setMonth(view.getMonth() + 1);
+      else if (a === 'py') view.setFullYear(view.getFullYear() - 1);
+      else if (a === 'ny') view.setFullYear(view.getFullYear() + 1);
+      else if (a === 'pp') view.setFullYear(view.getFullYear() - 12);
+      else if (a === 'np') view.setFullYear(view.getFullYear() + 12);
+      else if (a === 'months') mode = 'months';
+      else if (a === 'years') mode = 'years';
+      else if (a === 'clear') { sel = null; commit(); api.close(); return; }
+      else if (a === 'today') { sel = monthMode ? new Date(today.getFullYear(), today.getMonth(), 1) : new Date(today); view = new Date(sel); view.setDate(1); commit(); api.close(); return; }
+      else if (b.dataset.y) { view.setFullYear(+b.dataset.y); mode = 'months'; }
+      else if (b.dataset.m) { view.setMonth(+b.dataset.m); if (monthMode) { sel = new Date(view.getFullYear(), +b.dataset.m, 1); commit(); api.close(); return; } mode = 'days'; }
+      else if (b.dataset.d) { sel = new Date(view.getFullYear(), view.getMonth(), +b.dataset.d); commit(); api.close(); btn.focus(); return; }
+      render(); api.place();
+    });
+    menu.addEventListener('keydown', (e) => { if (e.key === 'Escape') { api.close(); btn.focus(); } });
+    btn.addEventListener('click', () => (openMenu === api ? api.close() : api.open()));
+    btn.addEventListener('keydown', (e) => { if (e.key === 'ArrowDown') { e.preventDefault(); api.open(); } if (e.key === 'Escape') api.close(); });
+  }
+
+  /* Time input → custom select of 30-minute slots */
+  function enhanceTime(input) {
+    if (input.dataset.enhanced) return; input.dataset.enhanced = '1';
+    const sel = document.createElement('select'); sel.className = 'select'; sel.dataset.icon = 'ph-clock';
+    for (let h = 8; h < 24; h++) for (const m of [0, 30]) { const v = `${pad(h)}:${pad(m)}`; const o = document.createElement('option'); o.value = v; const hh = h % 12 || 12; o.textContent = `${hh}:${pad(m)} ${h < 12 ? 'ص' : 'م'}`; o.dataset.icon = h < 12 ? 'ph-sun-horizon' : (h < 18 ? 'ph-sun' : 'ph-moon-stars'); if (v === input.value) o.selected = true; sel.appendChild(o); }
+    const host = input.closest('.input-icon') || input;
+    host.parentNode.insertBefore(sel, host); host.remove();
+    sel.addEventListener('change', () => { input.value = sel.value; });
+    enhanceSelect(sel);
+  }
+
   /* ---------------- Count-up numbers ---------------- */
   function countUp(el) {
     const raw = el.textContent.trim();
@@ -262,7 +371,9 @@
   });
 
   function init(root = document) {
+    root.querySelectorAll('input[type=time].input').forEach(enhanceTime);
     root.querySelectorAll('select.select').forEach(enhanceSelect);
+    root.querySelectorAll('input[type=date].input, input[type=month].input').forEach(enhanceDate);
     root.querySelectorAll('[data-phone]').forEach(enhancePhone);
   }
   function animate(root = document) {

@@ -23,6 +23,14 @@ Open `index.html` in any browser. Everything works offline: the font and icons a
 | `consultations.html` | Teen | Pick a topic, consultant, date and time slot, then pay; my bookings and notes |
 | `client-dashboard.html` | Client | Jobs, incoming proposals, actions needed |
 | `post-job.html` | Client | Job post form |
+| `community.html` | All | Community feed: posts with images, code and polls, likes, comments, topics, challenges, leaderboard |
+| `courses.html` | Teen | Course catalog with search, level and category filters |
+| `course-detail.html` | Teen | Course page: promo video (autoplays), curriculum, materials, instructor, reviews, enroll |
+| `learn.html` | Teen | Lesson player: video with custom controls, quizzes, reading materials, Q&A, notes, progress |
+| `my-courses.html` | Teen | In-progress, completed and saved courses, plus certificates |
+| `wallet.html` | Teen | Balance, escrow, payouts to the guardian, transactions |
+| `notifications.html` | All | Notification center with filters |
+| `settings.html` | All | Account, public profile, security, notifications, payments, privacy, guardian, preferences |
 | `admin.html` | Staff | Overview, users, moderation, contracts, payments ledger, disputes, course, consultations, offer rules, reports, audit log, settings |
 
 Shared pages show the client view with `?as=client`, for example `contract.html?as=client`.

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>كورساتي — Teenlancers</title>
+<link rel="icon" href="assets/img/logo-mark.png">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-role="teen" data-page="my-courses.html">
+<div class="app"><div class="main"><div class="content">
+<div class="page-head"><div><h1><span class="ph-ic"><i class="ph ph-bookmarks"></i></span>كورساتي</h1><p>كمّل من مكان ما وقفت، وتابع شهاداتك.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><a href="courses.html" class="btn btn-dark"><i class="ph ph-plus"></i>تصفح كورسات جديدة</a></div></div>
+<div class="grid g-4" style="margin-bottom:18px">
+  <div class="stat" style="background:var(--blue);color:#fff"><div class="s-ic"><i class="ph ph-play-circle"></i></div><div><div class="s-val">3</div><div class="s-lbl">كورسات جارية</div></div></div>
+  <div class="stat" style="background:var(--green)"><div class="s-ic"><i class="ph ph-check-circle"></i></div><div><div class="s-val">2</div><div class="s-lbl">كورسات مكتملة</div></div></div>
+  <div class="stat" style="background:var(--yellow)"><div class="s-ic"><i class="ph ph-clock"></i></div><div><div class="s-val">14.5</div><div class="s-lbl">ساعة تعلم</div></div></div>
+  <div class="stat white"><div class="s-ic"><i class="ph ph-certificate" style="color:var(--orange)"></i></div><div><div class="s-val">2</div><div class="s-lbl muted">شهادات</div></div></div>
+</div>
+<div class="offer" style="margin-bottom:20px"><div class="o-ic"><i class="ph ph-play"></i></div><div style="position:relative"><h4>كمّل: سعّر شغلك (Basic و Standard و Premium)</h4><p>Freelance for Teenagers · الدرس 8 من 10 · فاضل 6 دقايق</p></div><div class="o-act" style="position:relative"><a href="learn.html#l8" class="btn btn-amber btn-sm"><i class="ph-fill ph-play"></i>كمّل المشاهدة</a></div></div>
+<div class="tabs" data-tabs="#my-panels"><button class="active" data-tab="m-prog"><i class="ph ph-play-circle"></i>جارية (3)</button><button data-tab="m-done"><i class="ph ph-check-circle"></i>مكتملة (2)</button><button data-tab="m-saved"><i class="ph ph-bookmark-simple"></i>المحفوظة (2)</button><button data-tab="m-cert"><i class="ph ph-certificate"></i>شهاداتي</button></div>
+<div id="my-panels">
+  <div class="tab-panel active" id="m-prog"><div class="course-grid"><a href="learn.html" class="ccard" data-item data-cat="freelance" data-level="1">
+      <div class="ccover"><img src="assets/media/promo.jpg" alt="" loading="lazy"><span class="badge b-amber tag"><i class="ph-fill ph-fire"></i>الأكثر مبيعًا</span><span class="play"><i class="ph-fill ph-play"></i></span><span class="dur">4.5 ساعة</span></div>
+      <div class="cbody"><h3>Freelance for Teenagers: من الصفر لأول عميل</h3>
+        <div class="inst"><div class="avatar av-sm av-amber">م</div><small class="muted">م. منة الله</small></div>
+        <div class="cmeta"><span><i class="ph ph-play-circle"></i>18 درس</span><span><span class="level" data-l="1"><i></i><i></i><i></i></span>مبتدئ</span><span><i class="ph ph-users"></i>1,240</span></div>
+        <div class="cfoot"><div style="flex:1"><div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:6px"><span class="muted">الدرس 8 من 10</span><b>70%</b></div><div class="progress blue"><span style="width:70%"></span></div></div></div></div></a><a href="learn.html" class="ccard" data-item data-cat="web" data-level="2">
+      <div class="ccover"><img src="assets/media/lesson-2.jpg" alt="" loading="lazy" style="filter:hue-rotate(160deg)"><span class="badge tag" style="background:rgba(255,255,255,.92);color:var(--ink)">تطوير المواقع</span><span class="play"><i class="ph-fill ph-play"></i></span><span class="dur">8 ساعة</span></div>
+      <div class="cbody"><h3>React للمبتدئين: ابنِ تطبيقك الأول</h3>
+        <div class="inst"><div class="avatar av-sm av-blue">ط</div><small class="muted">م. طارق سامي</small></div>
+        <div class="cmeta"><span><i class="ph ph-play-circle"></i>28 درس</span><span><span class="level" data-l="2"><i></i><i></i><i></i></span>متوسط</span><span><i class="ph ph-users"></i>1,105</span></div>
+        <div class="cfoot"><div style="flex:1"><div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:6px"><span class="muted">الدرس 10 من 28</span><b>35%</b></div><div class="progress blue"><span style="width:35%"></span></div></div></div></div></a><a href="learn.html" class="ccard" data-item data-cat="ai" data-level="2">
+      <div class="ccover"><img src="assets/media/lesson-3.jpg" alt="" loading="lazy" style="filter:hue-rotate(220deg)"><span class="badge tag" style="background:rgba(255,255,255,.92);color:var(--ink)">AI والأتمتة</span><span class="play"><i class="ph-fill ph-play"></i></span><span class="dur">8 ساعة</span></div>
+      <div class="cbody"><h3>أساسيات الذكاء الاصطناعي و Python</h3>
+        <div class="inst"><div class="avatar av-sm av-purple">د</div><small class="muted">د. دينا فؤاد</small></div>
+        <div class="cmeta"><span><i class="ph ph-play-circle"></i>26 درس</span><span><span class="level" data-l="2"><i></i><i></i><i></i></span>متوسط</span><span><i class="ph ph-users"></i>1,530</span></div>
+        <div class="cfoot"><div style="flex:1"><div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:6px"><span class="muted">الدرس 3 من 26</span><b>12%</b></div><div class="progress blue"><span style="width:12%"></span></div></div></div></div></a></div></div>
+  <div class="tab-panel" id="m-done"><div class="course-grid"><a href="learn.html" class="ccard" data-item data-cat="freelance" data-level="1">
+      <div class="ccover"><img src="assets/media/promo.jpg" alt="" loading="lazy" style="filter:hue-rotate(280deg)"><span class="badge tag" style="background:rgba(255,255,255,.92);color:var(--ink)">الفريلانس</span><span class="play"><i class="ph-fill ph-play"></i></span><span class="dur">2 ساعة</span></div>
+      <div class="cbody"><h3>ابنِ Portfolio يجيبلك شغل</h3>
+        <div class="inst"><div class="avatar av-sm av-amber">م</div><small class="muted">م. منة الله</small></div>
+        <div class="cmeta"><span><i class="ph ph-play-circle"></i>8 درس</span><span><span class="level" data-l="1"><i></i><i></i><i></i></span>مبتدئ</span><span><i class="ph ph-users"></i>3,210</span></div>
+        <div class="cfoot"><div style="flex:1"><div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:6px"><span class="muted">مكتمل · شهادة متاحة</span><b>100%</b></div><div class="progress green"><span style="width:100%"></span></div></div></div></div></a><a href="learn.html" class="ccard" data-item data-cat="web" data-level="1">
+      <div class="ccover"><img src="assets/media/lesson-2.jpg" alt="" loading="lazy"><span class="badge tag" style="background:rgba(255,255,255,.92);color:var(--ink)">تطوير المواقع</span><span class="play"><i class="ph-fill ph-play"></i></span><span class="dur">9 ساعة</span></div>
+      <div class="cbody"><h3>تطوير المواقع بـ HTML و CSS و JavaScript</h3>
+        <div class="inst"><div class="avatar av-sm av-blue">ط</div><small class="muted">م. طارق سامي</small></div>
+        <div class="cmeta"><span><i class="ph ph-play-circle"></i>32 درس</span><span><span class="level" data-l="1"><i></i><i></i><i></i></span>مبتدئ</span><span><i class="ph ph-users"></i>2,980</span></div>
+        <div class="cfoot"><div style="flex:1"><div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:6px"><span class="muted">مكتمل · شهادة متاحة</span><b>100%</b></div><div class="progress green"><span style="width:100%"></span></div></div></div></div></a></div></div>
+  <div class="tab-panel" id="m-saved"><div class="course-grid"><a href="course-detail.html" class="ccard" data-item data-cat="games" data-level="2">
+      <div class="ccover"><img src="assets/media/lesson-1.jpg" alt="" loading="lazy" style="filter:hue-rotate(320deg)"><span class="badge tag" style="background:rgba(255,255,255,.92);color:var(--ink)">تطوير الألعاب</span><span class="play"><i class="ph-fill ph-play"></i></span><span class="dur">7 ساعة</span></div>
+      <div class="cbody"><h3>تطوير الألعاب بـ Unity 2D</h3>
+        <div class="inst"><div class="avatar av-sm av-orange">ح</div><small class="muted">م. حسام علي</small></div>
+        <div class="cmeta"><span><i class="ph ph-play-circle"></i>24 درس</span><span><span class="level" data-l="2"><i></i><i></i><i></i></span>متوسط</span><span><i class="ph ph-users"></i>940</span></div>
+        <div class="cfoot"><span class="cprice">700 ج</span><span class="rating"><i class="ph-fill ph-star"></i>4.8 <small class="muted">(188)</small></span></div></div></a><a href="course-detail.html" class="ccard" data-item data-cat="cyber" data-level="1">
+      <div class="ccover"><img src="assets/media/lesson-1.jpg" alt="" loading="lazy" style="filter:hue-rotate(180deg)"><span class="badge tag" style="background:rgba(255,255,255,.92);color:var(--ink)">Cybersecurity</span><span class="play"><i class="ph-fill ph-play"></i></span><span class="dur">5 ساعة</span></div>
+      <div class="cbody"><h3>الأمن السيبراني للمبتدئين</h3>
+        <div class="inst"><div class="avatar av-sm av-dark">ن</div><small class="muted">م. نور الدين</small></div>
+        <div class="cmeta"><span><i class="ph ph-play-circle"></i>16 درس</span><span><span class="level" data-l="1"><i></i><i></i><i></i></span>مبتدئ</span><span><i class="ph ph-users"></i>610</span></div>
+        <div class="cfoot"><span class="cprice">550 ج</span><span class="rating"><i class="ph-fill ph-star"></i>4.7 <small class="muted">(97)</small></span></div></div></a></div></div>
+  <div class="tab-panel" id="m-cert"><div class="grid g-2"><div class="card" style="display:flex;gap:16px;align-items:center"><div class="li-ic" style="width:64px;height:64px;border-radius:20px;background:linear-gradient(135deg,var(--amber-soft),var(--blue-soft));font-size:30px;color:#A87300"><i class="ph-fill ph-certificate"></i></div><div style="flex:1"><b>ابنِ Portfolio يجيبلك شغل</b><br><small class="muted">صدرت 2 نوفمبر 2026 · رقم الشهادة <span class="ltr">TL-CRT-1042</span></small></div><button class="btn btn-light btn-sm" data-toast="بدأ تحميل الشهادة PDF"><i class="ph ph-download-simple"></i>PDF</button></div><div class="card" style="display:flex;gap:16px;align-items:center"><div class="li-ic" style="width:64px;height:64px;border-radius:20px;background:linear-gradient(135deg,var(--amber-soft),var(--blue-soft));font-size:30px;color:#A87300"><i class="ph-fill ph-certificate"></i></div><div style="flex:1"><b>تطوير المواقع بـ HTML و CSS و JS</b><br><small class="muted">صدرت 28 سبتمبر 2026 · رقم الشهادة <span class="ltr">TL-CRT-0877</span></small></div><button class="btn btn-light btn-sm" data-toast="بدأ تحميل الشهادة PDF"><i class="ph ph-download-simple"></i>PDF</button></div></div></div>
+</div>
+</div></div></div>
+
+<script src="assets/js/app.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/platform.js"></script>
+</body>
+</html>

@@ -6,22 +6,27 @@
       groups: [
         { title: 'الرئيسية', items: [
           ['teen-dashboard.html', 'ph-squares-four', 'لوحة التحكم'],
+          ['community.html', 'ph-users-four', 'المجتمع', 'جديد'],
           ['jobs.html', 'ph-briefcase', 'الطلبات المتاحة', '12'],
           ['create-gig.html', 'ph-storefront', 'خدماتي'],
           ['contract.html', 'ph-handshake', 'العقود'],
           ['messages.html', 'ph-chats-circle', 'الرسائل', '3'],
         ]},
         { title: 'التعلم والنمو', items: [
-          ['course.html', 'ph-video-camera', 'كورس الفريلانس'],
+          ['courses.html', 'ph-books', 'الكورسات'],
+          ['my-courses.html', 'ph-bookmarks', 'كورساتي'],
+          ['course.html', 'ph-video-camera', 'الجلسات المباشرة'],
           ['consultations.html', 'ph-lightbulb', 'الاستشارات التقنية'],
         ]},
         { title: 'الحساب', items: [
+          ['wallet.html', 'ph-wallet', 'المحفظة'],
+          ['notifications.html', 'ph-bell', 'الإشعارات', '3'],
           ['profile.html', 'ph-user-circle', 'بروفايلي العام'],
-          ['guardian-consent.html', 'ph-shield-check', 'موافقة ولي الأمر'],
+          ['settings.html', 'ph-gear-six', 'الإعدادات'],
         ]},
       ],
       promo: { t: 'الجلسة القادمة من الكورس', p: 'السبت 19 ديسمبر · 6:00 م', a: 'احجز مكانك', h: 'course.html' },
-      mobile: [['teen-dashboard.html','ph-squares-four','الرئيسية'],['jobs.html','ph-briefcase','الطلبات'],['contract.html','ph-handshake','العقود'],['messages.html','ph-chats-circle','الرسائل'],['course.html','ph-video-camera','الكورس']]
+      mobile: [['teen-dashboard.html','ph-squares-four','الرئيسية'],['community.html','ph-users-four','المجتمع'],['jobs.html','ph-briefcase','الطلبات'],['my-courses.html','ph-books','كورساتي'],['messages.html','ph-chats-circle','الرسائل']]
     },
     client: {
       label: 'حساب Client', name: 'سارة محمود', initials: 'س', color: 'av-orange', sub: 'شركة Nile Digital',
@@ -32,6 +37,11 @@
           ['marketplace.html', 'ph-magnifying-glass', 'تصفح المواهب'],
           ['contract.html?as=client', 'ph-handshake', 'العقود والمدفوعات'],
           ['messages.html?as=client', 'ph-chats-circle', 'الرسائل', '2'],
+        ]},
+        { title: 'الحساب', items: [
+          ['community.html?as=client', 'ph-users-four', 'مجتمع المواهب'],
+          ['notifications.html?as=client', 'ph-bell', 'الإشعارات'],
+          ['settings.html?as=client', 'ph-gear-six', 'الإعدادات'],
         ]},
       ],
       promo: { t: 'كل مدفوعاتك محمية', p: 'المبلغ محجوز في Escrow حتى تقبل التسليم.', a: 'كيف يعمل؟', h: 'index.html#safety' },
@@ -52,6 +62,8 @@
           ['admin.html#course', 'ph-video-camera', 'الكورس'],
           ['admin.html#consult', 'ph-lightbulb', 'الاستشارات'],
           ['admin.html#offers', 'ph-megaphone', 'قواعد العروض'],
+          ['courses.html?as=admin', 'ph-books', 'مكتبة الكورسات'],
+          ['community.html?as=admin', 'ph-users-four', 'المجتمع'],
         ]},
         { title: 'النظام', items: [
           ['admin.html#reports', 'ph-flag', 'البلاغات والأمان', '5'],
@@ -64,16 +76,19 @@
     }
   };
 
+  const SHARED_PAGES = ['contract.html', 'messages.html', 'settings.html', 'notifications.html', 'community.html'];
+  const ALIAS = { 'course-detail.html': 'courses.html', 'learn.html': 'my-courses.html' };
   function buildShell() {
     const body = document.body;
-    const shared = ['contract.html','messages.html'].includes(body.dataset.page);
+    const shared = SHARED_PAGES.includes(body.dataset.page);
     let stored = null; try { stored = sessionStorage.getItem('tl_role'); } catch (e) {}
     const role = new URLSearchParams(location.search).get('as') || (shared && stored) || body.dataset.role;
     try { if (!shared) sessionStorage.setItem('tl_role', body.dataset.role); else sessionStorage.setItem('tl_role', role); } catch (e) {}
     if (!role || !NAV[role]) return;
     body.dataset.activeRole = role;
+    body.setAttribute('data-active-role', role);
     const cfg = NAV[role];
-    const page = body.dataset.page || location.pathname.split('/').pop();
+    const page = ALIAS[body.dataset.page] || body.dataset.page || location.pathname.split('/').pop();
     const hash = location.hash;
     const isActive = (href) => {
       const [f0, h] = href.split('#'); const f = f0.split('?')[0];
@@ -83,7 +98,7 @@
 
     const groups = cfg.groups.map(g => `
       <div class="side-label">${g.title}</div>
-      ${g.items.map(([h, ic, t, c]) => `<a href="${h}" class="${isActive(h) ? 'active' : ''}"><i class="ph ${ic}"></i>${t}${c ? `<span class="count">${c}</span>` : ''}</a>`).join('')}
+      ${g.items.map(([h, ic, t, c]) => `<a href="${h}" class="${isActive(h) ? 'active' : ''}"><i class="ph ${ic}"></i>${t}${c ? `<span class="count${isNaN(c) ? ' new' : ''}">${c}</span>` : ''}</a>`).join('')}
     `).join('');
 
     const promo = cfg.promo ? `<div class="side-promo"><div class="ring"></div><h6>${cfg.promo.t}</h6><p>${cfg.promo.p}</p><a href="${cfg.promo.h}" class="btn btn-amber btn-xs">${cfg.promo.a}<i class="ph ph-arrow-left"></i></a></div>` : '';
@@ -106,7 +121,7 @@
       <div class="spacer"></div>
       <button class="icon-btn" aria-label="الإشعارات" data-open="notif-modal"><i class="ph ph-bell"></i><span class="dot"></span></button>
       <a href="messages.html${role !== 'teen' ? '?as=' + role : ''}" class="icon-btn" aria-label="الرسائل"><i class="ph ph-chat-circle-dots"></i></a>
-      <div class="user-pill"><div class="avatar av-sm ${cfg.color}">${cfg.initials}</div><span>${cfg.name}</span></div>`;
+      <a href="${role === 'admin' ? 'admin.html#settings' : 'settings.html' + (role !== 'teen' ? '?as=' + role : '')}" class="user-pill" title="الإعدادات"><div class="avatar av-sm ${cfg.color}">${cfg.initials}</div><span>${cfg.name}</span><i class="ph ph-caret-down" style="font-size:13px;color:var(--muted)"></i></a>`;
 
     const main = document.querySelector('.main');
     main.prepend(topbar);
@@ -126,7 +141,7 @@
         <div class="list-item"><div class="li-ic" style="background:var(--green-soft);color:#14945A"><i class="ph ph-check-circle"></i></div><div class="grow"><h5>تم قبول المرحلة الأولى وتحرير المبلغ</h5><small>منذ 10 دقائق</small></div></div>
         <div class="list-item"><div class="li-ic" style="background:var(--blue-soft);color:var(--blue)"><i class="ph ph-envelope-simple"></i></div><div class="grow"><h5>رسالة جديدة في عقد «متجر إلكتروني»</h5><small>منذ ساعة</small></div></div>
         <div class="list-item"><div class="li-ic" style="background:var(--amber-soft);color:#A87300"><i class="ph ph-calendar-check"></i></div><div class="grow"><h5>تذكير: جلسة الكورس بعد يوم</h5><small>أمس</small></div></div>
-      </div></div>`;
+      </div><a href="notifications.html${role !== 'teen' ? '?as=' + role : ''}" class="btn btn-light btn-block btn-sm" style="margin-top:12px" data-close>عرض كل الإشعارات<i class="ph ph-arrow-left"></i></a></div>`;
     document.body.appendChild(nm);
   }
 
@@ -311,11 +326,12 @@
   window.tlInitPage = initPage;
 
   // ---------- Smooth in-app navigation (no full page reload) ----------
-  const SHARED = ['contract.html', 'messages.html'];
+  const SHARED = SHARED_PAGES;
   function currentRole() { return document.body.dataset.activeRole || document.body.dataset.role; }
   function syncNav(url) {
     const u = new URL(url, location.href);
-    const file = u.pathname.split('/').pop() || 'index.html';
+    const file0 = u.pathname.split('/').pop() || 'index.html';
+    const file = ALIAS[file0] || file0;
     document.querySelectorAll('.side-nav a, .mobile-nav a').forEach(a => {
       const h = new URL(a.getAttribute('href'), location.href);
       const f = h.pathname.split('/').pop();
@@ -358,6 +374,7 @@
       document.querySelectorAll('body > .modal:not(#notif-modal)').forEach(m => initPage(m));
       window.tlUI && tlUI.init(document);
       window.tlUI && tlUI.animate && tlUI.animate(content);
+      window.tlPlatform && tlPlatform.init(document);
       content.classList.remove('swap-out');
       content.classList.add('swap-in');
       setTimeout(() => content.classList.remove('swap-in'), 320);
