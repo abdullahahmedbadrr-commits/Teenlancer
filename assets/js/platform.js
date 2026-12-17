@@ -361,9 +361,14 @@
     if (bs) bs.addEventListener('input', () => { const q = bs.value.trim().toLowerCase(); $$('#blog-grid .bcard').forEach((c) => { c.style.display = !q || c.textContent.toLowerCase().includes(q) ? '' : 'none'; }); });
   }
 
+  function market(root) {
+    const ms = $('#market-search', root); if (!ms || ms.dataset.ready) return; ms.dataset.ready = '1';
+    ms.addEventListener('input', () => { const q = ms.value.trim().toLowerCase(); $$('#gig-grid .gig', root).forEach((g) => { g.style.display = !q || g.textContent.toLowerCase().includes(q) ? '' : 'none'; }); });
+  }
+
   function init(root = document) {
     $$('.vplayer', root).forEach((b) => { if (!b.closest('.learn') && !b.closest('.promo-box')) player(b); });
-    landing(root); learn(root); quiz(root); reviews(root); promo(root); filters(root); community(root); settings(root); notifications(root);
+    landing(root); market(root); learn(root); quiz(root); reviews(root); promo(root); filters(root); community(root); settings(root); notifications(root);
   }
   window.tlPlatform = { init };
   document.addEventListener('DOMContentLoaded', () => init(document));
