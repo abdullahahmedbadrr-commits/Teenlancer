@@ -808,19 +808,20 @@ a.card:hover,.stat:hover,.feat:hover,.price-card:hover{transform:translateY(-3px
 .code-input::placeholder{letter-spacing:1px;font-weight:400}
 @media (max-width:640px){.auth-card{padding:22px;border-radius:22px;border:0;box-shadow:none;background:transparent}.auth-main{padding:20px 16px}}
 
-/* Modern thin scrollbars (site-wide) */
-*{scrollbar-width:thin;scrollbar-color:rgba(14,15,19,.16) transparent}
-*::-webkit-scrollbar{width:6px;height:6px}
-*::-webkit-scrollbar-track{background:transparent}
-*::-webkit-scrollbar-thumb{background:rgba(14,15,19,.14);border-radius:99px;border:1px solid transparent;background-clip:padding-box}
-*::-webkit-scrollbar-thumb:hover{background:rgba(14,15,19,.28);background-clip:padding-box}
-*::-webkit-scrollbar-button{display:none;width:0;height:0}
-*::-webkit-scrollbar-corner{background:transparent}
-.sidebar .side-nav{scrollbar-color:transparent transparent;margin-inline-end:-6px;padding-inline-end:6px}
-.sidebar:hover .side-nav{scrollbar-color:rgba(14,15,19,.14) transparent}
-.sidebar .side-nav::-webkit-scrollbar-thumb{background:transparent}
-.sidebar:hover .side-nav::-webkit-scrollbar-thumb{background:rgba(14,15,19,.14);background-clip:padding-box}
-.section-dark *,.auth-side *{scrollbar-color:rgba(255,255,255,.2) transparent}
+/* Minimal scrollbars: thin pill, no arrows, no track.
+   Chromium ignores ::-webkit-scrollbar when scrollbar-width/color are set, so the
+   standard properties are only used where webkit pseudo-elements don't exist (Firefox). */
+::-webkit-scrollbar{width:6px;height:6px;background:transparent}
+::-webkit-scrollbar-track,::-webkit-scrollbar-track-piece{background:transparent;border:0;box-shadow:none}
+::-webkit-scrollbar-thumb{background-color:rgba(14,15,19,.16);border-radius:99px;border:1.5px solid transparent;background-clip:padding-box;min-height:36px}
+::-webkit-scrollbar-thumb:hover{background-color:rgba(14,15,19,.32)}
+::-webkit-scrollbar-button,::-webkit-scrollbar-button:single-button{display:none;width:0;height:0;background:none}
+::-webkit-scrollbar-corner{background:transparent}
+@supports not selector(::-webkit-scrollbar){*{scrollbar-width:thin;scrollbar-color:rgba(14,15,19,.2) transparent}}
+.sidebar .side-nav::-webkit-scrollbar-thumb{background-color:transparent}
+.sidebar:hover .side-nav::-webkit-scrollbar-thumb{background-color:rgba(14,15,19,.14)}
+.dd-list::-webkit-scrollbar,.ai-body::-webkit-scrollbar,.ls-list::-webkit-scrollbar,.chat-list::-webkit-scrollbar,.chat-body::-webkit-scrollbar{width:4px}
+.auth-side ::-webkit-scrollbar-thumb,.section-dark ::-webkit-scrollbar-thumb{background-color:rgba(255,255,255,.2)}
 
 /* Date picker */
 .dd-value.ph-hold{color:#9a968c;font-weight:400}
@@ -1188,8 +1189,9 @@ html[data-theme=dark] .b-green{color:#3FD68F}html[data-theme=dark] .b-amber{colo
 html[data-theme=dark] .n-blue{color:#9DB9FF}html[data-theme=dark] .n-amber{color:#FFD36B}html[data-theme=dark] .n-green{color:#7BE6B3}html[data-theme=dark] .n-red{color:#FF9A9A}
 html[data-theme=dark] .badge{background:var(--line-2)}
 html[data-theme=dark] .b-blue{background:var(--blue-soft)}html[data-theme=dark] .b-green{background:var(--green-soft)}html[data-theme=dark] .b-amber{background:var(--amber-soft)}html[data-theme=dark] .b-orange{background:var(--orange-soft)}html[data-theme=dark] .b-purple{background:var(--purple-soft)}html[data-theme=dark] .b-red{background:var(--red-soft)}html[data-theme=dark] .b-dark{background:var(--solid)}
-html[data-theme=dark] *{scrollbar-color:rgba(255,255,255,.16) transparent}
-html[data-theme=dark] *::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);background-clip:padding-box}
+html[data-theme=dark] ::-webkit-scrollbar-thumb{background-color:rgba(255,255,255,.16)}
+html[data-theme=dark] ::-webkit-scrollbar-thumb:hover{background-color:rgba(255,255,255,.3)}
+@supports not selector(::-webkit-scrollbar){html[data-theme=dark] *{scrollbar-color:rgba(255,255,255,.2) transparent}}
 html[data-theme=dark] .input:hover,html[data-theme=dark] .textarea:hover,html[data-theme=dark] .dd-trigger:hover,html[data-theme=dark] .option label:hover{border-color:#3a3e4a}
 html[data-theme=dark] .input:focus,html[data-theme=dark] .textarea:focus,html[data-theme=dark] .dd-trigger.open,html[data-theme=dark] .dd-trigger:focus-visible,html[data-theme=dark] .phone-field:focus-within{border-color:var(--blue);box-shadow:0 0 0 4px rgba(47,107,255,.2)}
 html[data-theme=dark] .side-nav a:not(.active):hover{background:rgba(255,255,255,.05)}
