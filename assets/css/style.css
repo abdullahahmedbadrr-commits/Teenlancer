@@ -1404,18 +1404,19 @@ img[src*="logo-dark"],img[src*="logo-light"],img[src*="logo-mark"]{max-width:non
 .navbar .brand img{height:26px;width:auto}
 @media (max-width:420px){.navbar .brand img{height:22px}.navbar{padding-inline-start:16px}.nav-actions .btn-ghost{display:none}}
 
-/* Compact navbar (~70%) — everything fits inside the bar */
-.nav-wrap{top:10px;padding-top:10px}
-.navbar{padding:5px;padding-inline-start:16px;gap:10px;min-height:0}
-.navbar .brand img{height:19px!important;width:auto}
+/* Compact navbar (~85%) — everything fits inside the bar */
+.nav-wrap{top:12px;padding-top:12px}
+.navbar{padding:6px;padding-inline-start:18px;gap:12px;min-height:0}
+.navbar .brand img{height:22px!important;width:auto}
 .nav-links{gap:2px;flex:1;justify-content:center;min-width:0}
-.nav-links a{padding:6px 11px;font-size:13px}
-.nav-actions{gap:6px;flex-shrink:0}
-.navbar .btn-sm{height:34px;padding:0 14px;font-size:13px}
-.navbar .prefs{padding:2px}
-.navbar .prefs button{height:28px;min-width:28px;padding:0 8px;font-size:12px}
-.navbar .prefs button i{font-size:15px}
-.navbar .prefs .lang-btn{padding:0 9px 0 8px;gap:4px}
-.navbar .prefs .sep{height:14px}
-.navbar .nav-toggle{width:34px;height:34px;font-size:17px}
-@media (max-width:1180px){.navbar{padding-inline-start:14px}}
+.nav-links a{padding:8px 13px;font-size:14px}
+.nav-actions{gap:7px;flex-shrink:0}
+.navbar .btn-sm{height:40px;padding:0 17px;font-size:14px}
+.navbar .prefs{padding:3px}
+.navbar .prefs button{height:32px;min-width:32px;padding:0 9px;font-size:12.5px}
+.navbar .prefs button i{font-size:16px}
+.navbar .prefs .lang-btn{padding:0 10px 0 9px;gap:5px}
+.navbar .prefs .sep{height:16px}
+.navbar .nav-toggle{width:38px;height:38px;font-size:18px}
+@media (max-width:1180px){.navbar{padding-inline-start:16px}}
+@media (max-width:480px){.navbar{padding:5px;padding-inline-start:12px;gap:8px}.navbar .brand img{height:19px!important}.nav-actions{gap:5px}.navbar .btn-sm{height:36px;padding:0 13px;font-size:13px}.navbar .prefs button{height:30px;min-width:30px;padding:0 7px}.navbar .nav-toggle{width:36px;height:36px}}
